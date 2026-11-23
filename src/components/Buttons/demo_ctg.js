@@ -1,0 +1,20 @@
+export const categories = [
+  "Fruits & Vegetables",
+  "Dairy & Bakery",
+  "Rice, Atta & Dal",
+  "Oil & Ghee",
+  "Masala & Spices",
+  "Snacks & Namkeen",
+  "Beverages",
+  "Breakfast & Cereals",
+  "Biscuits & Cookies",
+  "Chocolates & Sweets",
+  "Personal Care",
+  "Household Essentials",
+  "Cleaning Supplies",
+  "Baby Care",
+  "Dry Fruits & Nuts",
+  "Frozen Foods",
+  "Meat & Seafood",
+  "Pet Care"
+];

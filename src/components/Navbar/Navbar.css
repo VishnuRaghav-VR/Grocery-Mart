@@ -1,0 +1,66 @@
+nav a.active {
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
+}
+
+nav a {
+  font-weight: var(--font-weight-regular);
+}
+
+nav .logo {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+nav {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 15PX;
+  background-color: var(--bg-secondary);
+}
+
+nav .navlinks-span {
+  gap: 25px;
+  display: flex;
+}
+
+nav .span-2-btn {
+  display: flex;
+  gap: 10px;
+}
+
+nav .ctg-btn {
+  width: 130px;
+  background-color: var(--primary);
+  color: var(--primary-light);
+  height: 35px;
+  border-radius: var(--radius-lg);
+}
+
+nav .nav-inp {
+  width: 380px;
+  border-radius: 20px;
+  padding: 5px;
+  border: none;
+  background:#e7e6e6;
+  color:var(--text-secondary) ;
+  box-shadow: 0 0 0 0.125em rgba(108, 92, 231, 0.25);
+  padding: 10px 10px 10px 40px
+
+}
+
+
+nav .nav-inp-set{
+  position: relative;
+  display: flex;
+  align-items: center;
+
+}
+
+nav .inp-icon{
+  position: absolute;
+  left: 5px;
+  
+}
