@@ -32,7 +32,7 @@
 }
 
 
-.main-nav ..main-nav-inp {
+.main-nav .main-nav-inp {
   width: 380px;
   border-radius: 20px;
   border: none;
@@ -44,7 +44,7 @@
 }
 
 
-.main-nav ..main-nav-inp-set{
+.main-nav .main-nav-inp-set{
   position: relative;
   display: flex;
   align-items: center;
@@ -64,12 +64,12 @@
     gap: 5px;
   }
 
-  .main-nav ..main-navlinks-span{
+  .main-nav .main-navlinks-span{
     gap: 5px;
     
   }
 
-  .main-nav ..main-nav-inp{
+  .main-nav .main-nav-inp{
     padding: 5px 5px 5px 30px;
     width: 200px;
   }
