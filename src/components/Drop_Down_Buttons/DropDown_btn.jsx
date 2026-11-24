@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { categories } from "./demo_ctg";
-
+import "../Navbar/Navbar.css";
 
 const DropDown_btn = () => {
-  const [open, setopen] = useState(false);
+  const [ctgopen, setctgopen] = useState(false);
+  
 
   const btn_click = () => {
-    setopen((currentOpen) => !currentOpen);
+    setctgopen((currentctgopen) => !currentctgopen);
   };
 
 
@@ -22,7 +23,8 @@ const DropDown_btn = () => {
           flexDirection: "column",
         }}
       >
-        <div>
+        
+        <div className="drop_down_div">
           <RiArrowDropDownLine
             style={{
               position: "absolute",
@@ -45,14 +47,14 @@ const DropDown_btn = () => {
             }}
             onClick={btn_click}
             onMouseEnter={() => {
-              setopen(true);
+              setctgopen(true);
             }}
           >
             All Categories
           </button>
         </div>
 
-        {open && (
+        {ctgopen && (
           <div
             style={{
               position: "absolute",
@@ -72,7 +74,7 @@ const DropDown_btn = () => {
             }}
 
             onMouseLeave={() => {
-              setopen(false);
+              setctgopen(false);
             }}
           >
             {categories.map((item) => (

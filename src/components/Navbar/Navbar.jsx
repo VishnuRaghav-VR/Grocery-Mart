@@ -4,8 +4,29 @@ import { RiAccountCircleLine } from "react-icons/ri";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoMdSearch } from "react-icons/io";
 import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
+import { useState } from "react";
+import { useEffect } from "react";
 
 const Navbar = () => {
+  const [issidebar, setissidebar] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setissidebar(true);
+      } else {
+        setissidebar(false);
+      }
+    };
+
+    handleResize(); // Call initially to set the correct state
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
     <>
       <nav className="main-nav">
@@ -37,10 +58,17 @@ const Navbar = () => {
               <RiAccountCircleLine size={30} />
             </button>
             <button>
-              <FaCartShopping  size={27}/>
+              <FaCartShopping size={27} />
             </button>
           </div>
         </div>
+
+
+        {issidebar && (
+          <div className="sidebar">
+            <RiAccountCircleLine size={30} />
+          </div>
+        )}
       </nav>
     </>
   );
