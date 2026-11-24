@@ -1,19 +1,19 @@
-nav a.active {
+.main-nav a.active {
   color: var(--primary);
   font-weight: var(--font-weight-bold);
 }
 
-nav a {
+.main-nav a {
   font-weight: var(--font-weight-regular);
 }
 
-nav .logo {
+.main-nav .logo {
   font-size: 30px;
   font-weight: 800;
   color: var(--text-primary);
 }
 
-nav {
+.main-nav {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -21,18 +21,18 @@ nav {
   background-color: var(--bg-secondary);
 }
 
-nav .navlinks-span {
+.main-nav .main-navlinks-span {
   gap: 25px;
   display: flex;
 }
 
-nav .span-2-btn {
+.main-nav .span-2-btn {
   display: flex;
   gap: 10px;
 }
 
 
-nav .nav-inp {
+.main-nav ..main-nav-inp {
   width: 380px;
   border-radius: 20px;
   border: none;
@@ -44,14 +44,14 @@ nav .nav-inp {
 }
 
 
-nav .nav-inp-set{
+.main-nav ..main-nav-inp-set{
   position: relative;
   display: flex;
   align-items: center;
 
 }
 
-nav .inp-icon{
+.main-nav .inp-icon{
   position: absolute;
   left: 5px;
   
@@ -60,16 +60,16 @@ nav .inp-icon{
 
 @media(max-width:1024px){
 
-  nav{
+  .main-nav{
     gap: 5px;
   }
 
-  nav .navlinks-span{
+  .main-nav ..main-navlinks-span{
     gap: 5px;
     
   }
 
-  nav .nav-inp{
+  .main-nav ..main-nav-inp{
     padding: 5px 5px 5px 30px;
     width: 200px;
   }
