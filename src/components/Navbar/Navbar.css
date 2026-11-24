@@ -31,18 +31,10 @@ nav .span-2-btn {
   gap: 10px;
 }
 
-nav .ctg-btn {
-  width: 130px;
-  background-color: var(--primary);
-  color: var(--primary-light);
-  height: 35px;
-  border-radius: var(--radius-lg);
-}
 
 nav .nav-inp {
   width: 380px;
   border-radius: 20px;
-  padding: 5px;
   border: none;
   background:#e7e6e6;
   color:var(--text-secondary) ;
@@ -62,5 +54,25 @@ nav .nav-inp-set{
 nav .inp-icon{
   position: absolute;
   left: 5px;
+  
+}
+
+
+@media(max-width:1024px){
+
+  nav{
+    gap: 5px;
+  }
+
+  nav .navlinks-span{
+    gap: 5px;
+    
+  }
+
+  nav .nav-inp{
+    padding: 5px 5px 5px 30px;
+    width: 200px;
+  }
+
   
 }

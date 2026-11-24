@@ -2,6 +2,7 @@ import { useState } from "react";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { categories } from "./demo_ctg";
 
+
 const DropDown_btn = () => {
   const [open, setopen] = useState(false);
 
@@ -42,6 +43,7 @@ const DropDown_btn = () => {
               fontWeight: "600",
               cursor: "pointer",
               padding: "10px 10px 10px 30px",
+
             }}
             onClick={btn_click}
             onMouseEnter = {(e)=>{
