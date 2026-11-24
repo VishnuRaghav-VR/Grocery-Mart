@@ -7,7 +7,7 @@ const DropDown_btn = () => {
   const [open, setopen] = useState(false);
 
   const btn_click = () => {
-    setopen(!open);
+    setopen((currentOpen) => !currentOpen);
   };
 
 
@@ -36,22 +36,17 @@ const DropDown_btn = () => {
             style={{
               backgroundColor: "var(--primary)",
               color: "white",
-              padding: "10px 20px",
               border: "none",
               borderRadius: "var(--radius-xl)",
               fontSize: "15px",
               fontWeight: "600",
               cursor: "pointer",
               padding: "10px 10px 10px 30px",
-
             }}
             onClick={btn_click}
-            onMouseEnter = {(e)=>{
-              setopen(true)
+            onMouseEnter={() => {
+              setopen(true);
             }}
-            // onMouseLeave = {(e)=>{
-            //   setopen(false)
-            // }}
           >
             All Categories
           </button>
@@ -76,11 +71,11 @@ const DropDown_btn = () => {
               zIndex: 1000,
             }}
 
-            onMouseLeave={(e)=>{
-              setopen(false)
+            onMouseLeave={() => {
+              setopen(false);
             }}
           >
-            {categories.map((item, index) => (
+            {categories.map((item) => (
               <p
                 style={{
                   padding: "8px 12px",
@@ -97,7 +92,7 @@ const DropDown_btn = () => {
                   e.currentTarget.style.color = "black";
                 }}
 
-                key={index}
+                key={item}
               >
                 {item}
               </p>

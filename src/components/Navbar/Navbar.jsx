@@ -1,17 +1,16 @@
-import React from "react";
 import "./Navbar.css";
 import { NavLink } from "react-router-dom";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoMdSearch } from "react-icons/io";
-import DropDown_btn from "../Buttons/DropDown_btn";
+import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
 
 const Navbar = () => {
   return (
     <>
       <nav className="main-nav">
         <NavLink to={"/"}>
-          <span className="logo">Suraj-Mart</span>
+          <span className="logo">Subh-Mart</span>
         </NavLink>
 
         <div className="link-menu">
