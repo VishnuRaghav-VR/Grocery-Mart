@@ -25,7 +25,7 @@
 
 .hero .hero__content h1 {
   font-size: 60px;
-  color: white;
+  color: var(--text-inverse );
   line-height: 1.05;
 }
 
@@ -125,6 +125,10 @@
 .home-container .category-section .category__content .view-all-link {
   font-size: larger;
   font-weight: 800;
+}
+
+.home-container  .best-deals-section {
+    max-height: 270px;
 }
 
 @media (max-width: 768px) {

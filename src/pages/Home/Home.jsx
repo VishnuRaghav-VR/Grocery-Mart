@@ -1,5 +1,6 @@
 import "./Home.css";
 import { Link } from "react-router-dom";
+import Best_deals from "../../components/Best_Deals/Best_deals";
 
 const categories = [
   {
@@ -66,19 +67,28 @@ const Home = () => {
             </Link>
           </div>
           <div className="category__container">
-            <Link to="/categories">
-              <div className="category__grid">
-                {categories.map((category) => (
-                  <div key={category.id} className="category__card">
+            <div className="category__grid">
+              {categories.map((category) => (
+                <Link
+                  to={`/shop/${category.name.toLowerCase().replaceAll(" ", "-")}`}
+                  key={category.id}
+                >
+                  <div className="category__card">
                     <div className="category__icon" aria-hidden="true">
                       {category.icon}
                     </div>
                     <h3>{category.name}</h3>
                   </div>
-                ))}
-              </div>
-            </Link>
+                </Link>
+              ))}
+            </div>
           </div>
+        </section>
+
+
+        {/* this is best deals section */}
+        <section className="best-deals-section">
+          <Best_deals />
         </section>
       </div>
     </>

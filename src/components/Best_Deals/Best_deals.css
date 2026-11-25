@@ -1,0 +1,93 @@
+.best-deals__content {
+  width: 100%;
+  height: fit-content;
+  overflow: hidden;
+  padding: 18px 46px 22px;
+  overflow: hidden;
+}
+
+.best-deals__content .best-deals__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.best-deals__content .best-deals__header h2 {
+  font-size: x-large;
+  font-weight: 900;
+}
+
+.best-deals__content .best-deals__header .view-all-link {
+  font-size: larger;
+  font-weight: 800;
+}
+
+.best-deals__content .best-deals__container .best-deals__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.best-deals__content .best-deals__container .best-deals__card {
+  display: flex;
+  position: relative;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(29, 73, 37, 0.123);
+  transition: 0.5s;
+}
+
+.best-deals__content .best-deals__container .best-deals__card:hover {
+  box-shadow: 0 4px 12px rgba(29, 73, 37, 0.377);
+  transform: scale(1.02);
+}
+
+.best-deals__content .best-deals__container .best-deals__card-image {
+  width: 50%;
+}
+
+.best-deals__content .best-deals__container .best-deals__card-content {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.best-deals__content
+  .best-deals__container
+  .best-deals__card-content
+  .best-deals__card-price {
+  font-weight: 900;
+}
+
+.best-deals__content .best-deals__container .best-deals__card-content {
+  font-weight: 700;
+}
+
+.best-deals__content .best-deals__container .best-deals__card-button {
+  width: 80%;
+  display: flex;
+  color: var(--text-inverse);
+  background-color: var(--primary);
+  height: 35px;
+  align-items: center;
+  border-radius: 10px;
+  justify-content: center;
+  gap: 10px;
+}
+
+.best-deals__content .best-deals__container .best-deals__card-offer {
+  position: absolute;
+  display: flex;
+  top: 5px;
+  left: 10px;
+  padding: 2px 8px;
+  background-color: red;
+  font-size: small;
+  border-radius: 20px;
+  color: white;
+}
