@@ -1,4 +1,4 @@
-import "./Home.css";
+import "./home.css";
 import { Link } from "react-router-dom";
 import Best_deals from "../../components/Best_Deals/Best_deals";
 
