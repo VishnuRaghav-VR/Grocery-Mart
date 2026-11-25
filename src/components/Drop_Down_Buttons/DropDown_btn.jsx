@@ -5,13 +5,10 @@ import "../Navbar/Navbar.css";
 
 const DropDown_btn = () => {
   const [ctgopen, setctgopen] = useState(false);
-  
 
   const btn_click = () => {
     setctgopen((currentctgopen) => !currentctgopen);
   };
-
-
 
   return (
     <>
@@ -23,7 +20,6 @@ const DropDown_btn = () => {
           flexDirection: "column",
         }}
       >
-        
         <div className="drop_down_div">
           <RiArrowDropDownLine
             style={{
@@ -72,32 +68,32 @@ const DropDown_btn = () => {
               padding: "15px",
               zIndex: 1000,
             }}
-
             onMouseLeave={() => {
               setctgopen(false);
             }}
           >
             {categories.map((item) => (
-              <p
-                style={{
-                  padding: "8px 12px",
-                  cursor: "pointer",
-                  backgroundColor: "white",
-                  borderRadius: "10px",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "#e5e2e2";
-                  e.currentTarget.style.color = "#08cc50";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "white";
-                  e.currentTarget.style.color = "black";
-                }}
-
-                key={item}
-              >
-                {item}
-              </p>
+              <button style={{ backgroundColor: "transparent", border: "none" }} key={item}>
+                <p
+                  style={{
+                    padding: "8px 12px",
+                    cursor: "pointer",
+                    backgroundColor: "white",
+                    borderRadius: "10px",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#e5e2e2";
+                    e.currentTarget.style.color = "#08cc50";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "white";
+                    e.currentTarget.style.color = "black";
+                  }}
+                  key={item}
+                >
+                  {item}
+                </p>
+              </button>
             ))}
           </div>
         )}

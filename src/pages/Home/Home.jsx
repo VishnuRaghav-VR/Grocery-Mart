@@ -1,21 +1,47 @@
 import "./Home.css";
+import { Link } from "react-router-dom";
 
 const categories = [
   {
     id: 1,
-    name: "Fruits",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7SjmFRhyoQ6qxTBjsT00J4nNeKUTo00HW3se6XB-g5w&s=10"
+    name: "Fruits & Vegetables",
+    icon: "🍎",
   },
   {
     id: 2,
-    name: "Vegetables",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7SjmFRhyoQ6qxTBjsT00J4nNeKUTo00HW3se6XB-g5w&s=10"  
+    name: "Dairy & Breakfast",
+    icon: "🥛",
   },
   {
     id: 3,
-    name: "Dairy",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7SjmFRhyoQ6qxTBjsT00J4nNeKUTo00HW3se6XB-g5w&s=10"  
-  }
+    name: "Snacks & Biscuits",
+    icon: "🍪",
+  },
+  {
+    id: 4,
+    name: "Beverages",
+    icon: "🥤",
+  },
+  {
+    id: 5,
+    name: "Personal Care",
+    icon: "🧴",
+  },
+  {
+    id: 6,
+    name: "Home Care",
+    icon: "🧼",
+  },
+  {
+    id: 7,
+    name: "Grains & Pulses",
+    icon: "🌾",
+  },
+  {
+    id: 8,
+    name: "More",
+    icon: "•••",
+  },
 ];
 
 const Home = () => {
@@ -35,15 +61,23 @@ const Home = () => {
         <section className="category-section">
           <div className="category__content">
             <h2>🌿 Shop by Category</h2>
-
-            <div className="category__grid">
-              {categories.map((category) => (
-                <div key={category.id} className="category__card">
-                  <img src={category.image} alt={category.name} />
-                  <h3>{category.name}</h3>
-                </div>
-              ))}
-            </div>
+            <Link to="/categories" className="view-all-link">
+              View All →
+            </Link>
+          </div>
+          <div className="category__container">
+            <Link to="/categories">
+              <div className="category__grid">
+                {categories.map((category) => (
+                  <div key={category.id} className="category__card">
+                    <div className="category__icon" aria-hidden="true">
+                      {category.icon}
+                    </div>
+                    <h3>{category.name}</h3>
+                  </div>
+                ))}
+              </div>
+            </Link>
           </div>
         </section>
       </div>
