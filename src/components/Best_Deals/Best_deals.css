@@ -64,6 +64,18 @@
   font-weight: 900;
 }
 
+.best-deals__content
+  .best-deals__container
+  .best-deals__card-content
+  .best-deals__card-price
+  del {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: line-through;
+}
+
 .best-deals__content .best-deals__container .best-deals__card-content {
   font-weight: 700;
 }
@@ -86,8 +98,20 @@
   top: 5px;
   left: 10px;
   padding: 2px 8px;
-  background-color: red;
+  background-color: rgb(255, 50, 50);
   font-size: small;
   border-radius: 20px;
   color: white;
+}
+
+@media (max-width: 768px) {
+  .best-deals__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .best-deals__grid {
+    grid-template-columns: 1fr;
+  }
 }

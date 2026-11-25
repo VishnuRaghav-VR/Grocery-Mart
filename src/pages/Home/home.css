@@ -127,9 +127,6 @@
   font-weight: 800;
 }
 
-.home-container  .best-deals-section {
-    max-height: 270px;
-}
 
 @media (max-width: 768px) {
   .hero {

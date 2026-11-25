@@ -7,6 +7,7 @@ const deals = [
     name: "Fresh Apples",
     offer: "20%",
     price: "$10.99",
+    oldPrice: "$13.99",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
   },
@@ -15,6 +16,7 @@ const deals = [
     name: "Fresh Apples",
     offer: "29%",
     price: "$10.99",
+    oldPrice: "$13.99",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
   },
@@ -23,6 +25,7 @@ const deals = [
     name: "Fresh Apples",
     offer: "25%",
     price: "$10.99",
+    oldPrice: "$13.99",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
   },
@@ -31,6 +34,7 @@ const deals = [
     name: "Fresh Apples",
     offer: "21%",
     price: "$10.99",
+    oldPrice: "$13.99",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
   },
@@ -57,12 +61,11 @@ const Best_deals = () => {
                     src={deal.image}
                     alt={deal.name}
                   />
-                  
                   <span className="best-deals__card-offer">{deal.offer} OFF</span>
                 </div>
                 <div className="best-deals__card-content">
                   <h3>{deal.name}</h3>
-                  <p className="best-deals__card-price">{deal.price}</p>
+                  <p className="best-deals__card-price">{deal.price} <del>{deal.oldPrice}</del></p>
                   <Link
                     to={`/shop/${deal.id}`}
                     className="best-deals__card-button"
