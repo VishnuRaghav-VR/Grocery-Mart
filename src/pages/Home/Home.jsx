@@ -2,6 +2,7 @@ import "./Home.css";
 import { Link } from "react-router-dom";
 import Best_deals from "../../components/Best_Deals/Best_deals";
 import Benefits from "../../components/Benefits/Benefits";
+import Footer from "../../components/Footer/Footer";
 
 const categories = [
   {
@@ -49,7 +50,6 @@ const categories = [
 const Home = () => {
   return (
     <>
-
       <div className="home-container">
         <section className="hero">
           <div className="hero__content">
@@ -94,6 +94,10 @@ const Home = () => {
 
         <section>
           <Benefits />
+        </section>
+
+        <section>
+          <Footer />
         </section>
       </div>
     </>
