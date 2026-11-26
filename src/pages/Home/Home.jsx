@@ -1,111 +1,15 @@
 import "./Home.css";
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import Best_deals from "../../components/Best_Deals/Best_deals";
 import Benefits from "../../components/Benefits/Benefits";
 import Footer from "../../components/Footer/Footer";
+import Product_Section from "../../components/Product_Section/Product_Section";
+import { categories, productSections } from "../../data/data";
 
-const categories = [
-  {
-    id: 1,
-    name: "Paan Corner",
-    icon: "🍃",
-  },
-  {
-    id: 2,
-    name: "Dairy, Bread & Eggs",
-    icon: "🥛",
-  },
-  {
-    id: 3,
-    name: "Fruits & Vegetables",
-    icon: "🍌",
-  },
-  {
-    id: 4,
-    name: "Cold Drinks & Juices",
-    icon: "🥤",
-  },
-  {
-    id: 5,
-    name: "Snacks & Munchies",
-    icon: "🍟",
-  },
-  {
-    id: 6,
-    name: "Breakfast & Instant Food",
-    icon: "🥣",
-  },
-  {
-    id: 7,
-    name: "Sweet Tooth",
-    icon: "🍫",
-  },
-  {
-    id: 8,
-    name: "Bakery & Biscuits",
-    icon: "🍪",
-  },
-  {
-    id: 9,
-    name: "Tea, Coffee & Milk Drinks",
-    icon: "☕",
-  },
-  {
-    id: 10,
-    name: "Atta, Rice & Dal",
-    icon: "🌾",
-  },
-  {
-    id: 11,
-    name: "Masala, Oil & More",
-    icon: "🌶️",
-  },
-  {
-    id: 12,
-    name: "Sauces & Spreads",
-    icon: "🍯",
-  },
-  {
-    id: 13,
-    name: "Chicken, Meat & Fish",
-    icon: "🍗",
-  },
-  {
-    id: 14,
-    name: "Organic & Healthy Living",
-    icon: "🥬",
-  },
-  {
-    id: 15,
-    name: "Baby Care",
-    icon: "🍼",
-  },
-  {
-    id: 16,
-    name: "Pharma & Wellness",
-    icon: "💊",
-  },
-  {
-    id: 17,
-    name: "Cleaning Essentials",
-    icon: "🧹",
-  },
-  {
-    id: 18,
-    name: "Home & Office",
-    icon: "🧻",
-  },
-  {
-    id: 19,
-    name: "Personal Care",
-    icon: "🧴",
-  },
-  {
-    id: 20,
-    name: "Pet Care",
-    icon: "🐾",
-  },
-];
+const handleAddToCart = (product) => {
+  alert(`${product.name} added to cart.`);
+};
 
 const Home = () => {
   return (
@@ -118,6 +22,10 @@ const Home = () => {
             <span>Premium Quality. Best Price.</span>
             <button>Shop Now →</button>
           </div>
+        </section>
+
+        <section>
+          <Benefits />
         </section>
 
         {/* this is category section */}
@@ -152,10 +60,15 @@ const Home = () => {
           <Best_deals />
         </section>
 
-        <section>
-          <Benefits />
-        </section>
-
+        {productSections.map((section) => (
+          <Product_Section
+            key={section.categoryPath}
+            title={section.title}
+            products={section.products}
+            categoryPath={section.categoryPath}
+            onAddToCart={handleAddToCart}
+          />
+        ))}
       </div>
       <section>
         <Footer />
@@ -164,4 +77,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default memo(Home);

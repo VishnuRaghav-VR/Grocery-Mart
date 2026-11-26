@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { categories } from "./demo_ctg";
+import { dropdownCategories } from "../../data/data";
 import "../Navbar/Navbar.css";
 
 const DropDown_btn = () => {
@@ -72,7 +72,7 @@ const DropDown_btn = () => {
               setctgopen(false);
             }}
           >
-            {categories.map((item) => (
+            {dropdownCategories.map((item) => (
               <button style={{ backgroundColor: "transparent", border: "none" }} key={item}>
                 <p
                   style={{
@@ -102,4 +102,6 @@ const DropDown_btn = () => {
   );
 };
 
-export default DropDown_btn;
+const MemoizedDropDownButton = memo(DropDown_btn);
+
+export default MemoizedDropDownButton;

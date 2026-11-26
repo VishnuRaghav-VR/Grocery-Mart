@@ -1,0 +1,104 @@
+import { memo, useRef } from "react";
+import { Link } from "react-router-dom";
+import { FaChevronLeft, FaChevronRight, FaRegClock } from "react-icons/fa";
+import "./Product_section.css";
+
+const Product_Section = memo(({
+  title,
+  products,
+  categoryPath,
+  onAddToCart,
+}) => {
+  const productListRef = useRef(null);
+  const visibleProducts = products.slice(0, 15);
+  const categorySlug = title
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const seeAllPath = categoryPath || `/shop/${categorySlug}`;
+  const categoryState = { categoryTitle: title, products };
+
+  const scrollProducts = (direction) => {
+    productListRef.current?.scrollBy({
+      left: productListRef.current.clientWidth * 0.75 * direction,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <section className="product-section" aria-label={title}>
+      <div className="product-section__header">
+        <h2>{title}</h2>
+        <Link
+          to={seeAllPath}
+          state={categoryState}
+          className="product-section__see-all"
+        >
+          See all
+        </Link>
+      </div>
+
+      <div className="product-section__carousel">
+        <div
+          className="product-section__list"
+          ref={productListRef}
+          aria-label={`${title} products`}
+        >
+          {visibleProducts.map((product) => (
+            <article className="product-section__card" key={product.id}>
+              <div className="product-section__image">
+                <img src={product.image} alt={product.name} loading="lazy" />
+              </div>
+              <span className="product-section__delivery">
+                <FaRegClock aria-hidden="true" />
+                {product.deliveryTime || "20 MINS"}
+              </span>
+              <h3>{product.name}</h3>
+              <p className="product-section__size">{product.size}</p>
+              <div className="product-section__card-footer">
+                <strong>{product.price}</strong>
+                <button
+                  type="button"
+                  disabled={!onAddToCart}
+                  onClick={() => onAddToCart?.(product)}
+                >
+                  ADD
+                </button>
+              </div>
+            </article>
+          ))}
+
+          <Link
+            to={seeAllPath}
+            state={categoryState}
+            className="product-section__more"
+          >
+            <span>More</span>
+            <FaChevronRight aria-hidden="true" />
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="product-section__previous"
+          aria-label={`Scroll ${title} products left`}
+          onClick={() => scrollProducts(-1)}
+        >
+          <FaChevronLeft aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="product-section__next"
+          aria-label={`Scroll ${title} products right`}
+          onClick={() => scrollProducts(1)}
+        >
+          <FaChevronRight aria-hidden="true" />
+        </button>
+      </div>
+    </section>
+  );
+});
+
+export default Product_Section;

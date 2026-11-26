@@ -4,8 +4,7 @@ import { RiAccountCircleLine } from "react-icons/ri";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoMdSearch } from "react-icons/io";
 import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
-import { useState } from "react";
-import { useEffect } from "react";
+import { memo, useEffect, useState } from "react";
 
 const Navbar = () => {
   const [issidebar, setissidebar] = useState(false);
@@ -74,4 +73,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default memo(Navbar);

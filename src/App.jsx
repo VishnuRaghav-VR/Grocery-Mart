@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar/Navbar";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home/Home";
+import Shop_Category from "./pages/Shop/Shop_Category";
 import "./App.css";
 import Top_Head from "./components/Top_Head/Top_Head";
 
@@ -17,6 +18,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/shop/:categorySlug" element={<Shop_Category />} />
           <Route path="/shop" element={<h1>Shop</h1>} />
           <Route path="/cart" element={<h1>Cart</h1>} />
           <Route path="/offers" element={<h1>Offers</h1>} />

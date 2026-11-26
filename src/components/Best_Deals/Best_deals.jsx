@@ -2,44 +2,7 @@ import "./Best_deals.css";
 import { Link } from "react-router-dom";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { useState } from "react";
-const deals = [
-  {
-    id: 1,
-    name: "Fresh Apples",
-    offer: "20%",
-    price: "$10.99",
-    oldPrice: "$13.99",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
-  },
-  {
-    id: 2,
-    name: "Fresh Apples",
-    offer: "29%",
-    price: "$10.99",
-    oldPrice: "$13.99",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
-  },
-  {
-    id: 3,
-    name: "Fresh Apples",
-    offer: "25%",
-    price: "$10.99",
-    oldPrice: "$13.99",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
-  },
-  {
-    id: 4,
-    name: "Fresh Apples",
-    offer: "21%",
-    price: "$10.99",
-    oldPrice: "$13.99",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
-  },
-];
+import { bestDeals } from "../../data/data";
 
 const Best_deals = () => {
 
@@ -58,7 +21,7 @@ const Best_deals = () => {
 
         <div className="best-deals__container">
           <div className="best-deals__grid">
-            {deals.map((deal) => (
+            {bestDeals.map((deal) => (
               <div className="best-deals__card" key={deal.id}>
                 <div className="best-deals__card-image">
                   <img src={deal.image} alt={deal.name} />
