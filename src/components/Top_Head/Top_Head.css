@@ -1,0 +1,14 @@
+.head-section-content{
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--primary-dark);
+    color: white;
+    padding: 10px 50px;
+}
+
+
+
+.head-section-content .head-section-links{
+    display: flex;
+    gap: 20px;
+}

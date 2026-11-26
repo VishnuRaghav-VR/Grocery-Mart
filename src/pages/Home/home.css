@@ -25,7 +25,7 @@
 
 .hero .hero__content h1 {
   font-size: 60px;
-  color: var(--text-inverse );
+  color: var(--text-inverse);
   line-height: 1.05;
 }
 
@@ -47,9 +47,15 @@
   width: 160px;
   padding: 11px;
   border-radius: 40px;
-  background-color: #e7e700;
+  background-color: #eeee0c;
   color: #0a0909;
   font-weight: 700;
+  border: none;
+  transition: 0.2s;
+}
+
+.hero .hero__content button:hover {
+  background-color: #dddd01;
 }
 
 .home-container .category-section {
@@ -83,7 +89,7 @@
   text-align: center;
   border: 1px solid #edf1eb;
   border-radius: 14px;
-  background: cornsilk;
+  background: beige;
   box-shadow: 0 4px 12px rgba(29, 73, 37, 0.08);
   transition:
     transform 0.2s ease,
@@ -126,7 +132,6 @@
   font-size: larger;
   font-weight: 800;
 }
-
 
 @media (max-width: 768px) {
   .hero {

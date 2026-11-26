@@ -1,6 +1,7 @@
 import "./Best_deals.css";
 import { Link } from "react-router-dom";
 import { AiOutlineShoppingCart } from "react-icons/ai";
+import { useState } from "react";
 const deals = [
   {
     id: 1,
@@ -38,10 +39,13 @@ const deals = [
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqZuoB6e2wqBjKpc3vjADYZUI8Vn0PC8wzerKpPZskw&s=10",
   },
-  
 ];
 
 const Best_deals = () => {
+
+  const [cart, setCart] = useState([]);
+
+
   return (
     <>
       <div className="best-deals__content">
@@ -57,22 +61,26 @@ const Best_deals = () => {
             {deals.map((deal) => (
               <div className="best-deals__card" key={deal.id}>
                 <div className="best-deals__card-image">
-                  <img
-                    src={deal.image}
-                    alt={deal.name}
-                  />
-                  <span className="best-deals__card-offer">{deal.offer} OFF</span>
+                  <img src={deal.image} alt={deal.name} />
+                  <span className="best-deals__card-offer">
+                    {deal.offer} OFF
+                  </span>
                 </div>
                 <div className="best-deals__card-content">
                   <h3>{deal.name}</h3>
-                  <p className="best-deals__card-price">{deal.price} <del>{deal.oldPrice}</del></p>
-                  <Link
-                    to={`/shop/${deal.id}`}
+                  <p className="best-deals__card-price">
+                    {deal.price} <del>{deal.oldPrice}</del>
+                  </p>
+                  <button
                     className="best-deals__card-button"
+                    onClick={() => {
+                      setCart([...cart, deal]);
+                      alert(`Added ${deal.name} to cart!`);
+                    }}
                   >
                     <AiOutlineShoppingCart size={20} />
                     Add to Cart
-                  </Link>
+                  </button>
                 </div>
               </div>
             ))}

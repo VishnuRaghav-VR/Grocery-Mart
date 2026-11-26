@@ -1,12 +1,18 @@
 import Navbar from "./components/Navbar/Navbar";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home/Home";
-import Cart from "./pages/Cart/Cart";
-import Shop from "./pages/Shop/Shop";
+import "./App.css";
+import Top_Head from "./components/Top_Head/Top_Head";
 
 function App() {
+  const { pathname } = useLocation();
+
   return (
     <>
+      {pathname === "/" && (
+        <Top_Head />
+      )}
+
       <Navbar />
       <main>
         <Routes>
