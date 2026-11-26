@@ -7,43 +7,103 @@ import Footer from "../../components/Footer/Footer";
 const categories = [
   {
     id: 1,
-    name: "Fruits & Vegetables",
-    icon: "🍎",
+    name: "Paan Corner",
+    icon: "🍃",
   },
   {
     id: 2,
-    name: "Dairy & Breakfast",
+    name: "Dairy, Bread & Eggs",
     icon: "🥛",
   },
   {
     id: 3,
-    name: "Snacks & Biscuits",
-    icon: "🍪",
+    name: "Fruits & Vegetables",
+    icon: "🍌",
   },
   {
     id: 4,
-    name: "Beverages",
+    name: "Cold Drinks & Juices",
     icon: "🥤",
   },
   {
     id: 5,
+    name: "Snacks & Munchies",
+    icon: "🍟",
+  },
+  {
+    id: 6,
+    name: "Breakfast & Instant Food",
+    icon: "🥣",
+  },
+  {
+    id: 7,
+    name: "Sweet Tooth",
+    icon: "🍫",
+  },
+  {
+    id: 8,
+    name: "Bakery & Biscuits",
+    icon: "🍪",
+  },
+  {
+    id: 9,
+    name: "Tea, Coffee & Milk Drinks",
+    icon: "☕",
+  },
+  {
+    id: 10,
+    name: "Atta, Rice & Dal",
+    icon: "🌾",
+  },
+  {
+    id: 11,
+    name: "Masala, Oil & More",
+    icon: "🌶️",
+  },
+  {
+    id: 12,
+    name: "Sauces & Spreads",
+    icon: "🍯",
+  },
+  {
+    id: 13,
+    name: "Chicken, Meat & Fish",
+    icon: "🍗",
+  },
+  {
+    id: 14,
+    name: "Organic & Healthy Living",
+    icon: "🥬",
+  },
+  {
+    id: 15,
+    name: "Baby Care",
+    icon: "🍼",
+  },
+  {
+    id: 16,
+    name: "Pharma & Wellness",
+    icon: "💊",
+  },
+  {
+    id: 17,
+    name: "Cleaning Essentials",
+    icon: "🧹",
+  },
+  {
+    id: 18,
+    name: "Home & Office",
+    icon: "🧻",
+  },
+  {
+    id: 19,
     name: "Personal Care",
     icon: "🧴",
   },
   {
-    id: 6,
-    name: "Home Care",
-    icon: "🧼",
-  },
-  {
-    id: 7,
-    name: "Grains & Pulses",
-    icon: "🌾",
-  },
-  {
-    id: 8,
-    name: "More",
-    icon: "•••",
+    id: 20,
+    name: "Pet Care",
+    icon: "🐾",
   },
 ];
 
@@ -96,10 +156,10 @@ const Home = () => {
           <Benefits />
         </section>
 
-        <section>
-          <Footer />
-        </section>
       </div>
+      <section>
+        <Footer />
+      </section>
     </>
   );
 };

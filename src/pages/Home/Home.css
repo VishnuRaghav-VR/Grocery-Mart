@@ -1,10 +1,12 @@
 .home-container {
+  width: 80%;
   height: fit-content;
+  margin-inline: auto;
 }
 
 .hero {
   height: 350px;
-  padding: 15px;
+  padding: 15px 0;
   overflow: hidden;
 }
 
@@ -59,7 +61,7 @@
 }
 
 .home-container .category-section {
-  padding: 18px 46px 22px;
+  padding: 18px 0 22px;
 }
 
 .home-container .category-section h2 {
@@ -69,56 +71,49 @@
 
 .home-container .category-section .category__grid {
   display: grid;
-  grid-template-columns: repeat(8, minmax(110px, 1fr));
-  gap: 16px;
-  align-items: stretch;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px 35px;
+  align-items: start;
   width: 100%;
   margin-top: 12px;
 }
 
 .home-container .category-section .category__card {
   min-width: 0;
-  min-height: 150px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  padding: 12px 8px;
-  overflow: hidden;
   text-align: center;
-  border: 1px solid #edf1eb;
-  border-radius: 14px;
-  background: beige;
-  box-shadow: 0 4px 12px rgba(29, 73, 37, 0.08);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .home-container .category-section .category__card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(29, 73, 37, 0.12);
+  transform: translateY(-2px);
 }
 
 .home-container .category-section .category__icon {
-  height: 78px;
+  width: 100%;
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 58px;
+  border-radius: 14px;
+  background: #f0f6fc;
+  font-size: 42px;
   line-height: 1;
   color: #087c24;
 }
 
 .home-container .category-section .category__card h3 {
-  max-width: 120px;
-  min-height: 36px;
+  width: 100%;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  line-height: 1.25;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .home-container .category-section .category__content {
@@ -156,23 +151,12 @@
   }
 
   .home-container .category-section {
-    padding: 20px 24px;
+    padding: 20px 0;
   }
 
   .home-container .category-section .category__grid {
-    grid-template-columns: repeat(4, minmax(120px, 1fr));
-    gap: 12px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-  }
-
-  .home-container .category-section .category__card {
-    min-height: 140px;
-  }
-
-  .home-container .category-section .category__icon {
-    height: 70px;
-    font-size: 52px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px 12px;
   }
 }
 
@@ -199,27 +183,21 @@
   }
 
   .home-container .category-section {
-    padding: 20px 16px;
+    padding: 20px 0;
   }
 
   .home-container .category-section .category__grid {
-    grid-template-columns: repeat(4, 118px);
-    gap: 8px;
-    margin-right: -16px;
-  }
-
-  .home-container .category-section .category__card {
-    min-height: 120px;
-    border-radius: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 10px;
   }
 
   .home-container .category-section .category__icon {
-    height: 58px;
-    font-size: 42px;
+    border-radius: 12px;
+    font-size: 36px;
   }
 
   .home-container .category-section .category__card h3 {
-    padding: 10px 4px;
-    font-size: 14px;
+    min-height: 44px;
+    font-size: 12px;
   }
 }
