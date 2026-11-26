@@ -9,6 +9,8 @@ import {
 } from "react-icons/fa6";
 import "./Footer.css";
 
+const currentYear = new Date().getFullYear();
+
 const Footer = () => {
   return (
     <footer className="footer">
@@ -56,7 +58,7 @@ const Footer = () => {
       </div>
 
       <div className="footer__bottom">
-        <p>© {new Date().getFullYear()} Subh-Mart. All rights reserved.</p>
+        <p>© {currentYear} Subh-Mart. All rights reserved.</p>
         <p>Freshness Delivered Daily 🌿</p>
       </div>
     </footer>
