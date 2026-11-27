@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { FiMinus, FiPlus, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import "./Cart.css";
 
 const previewItems = [
@@ -42,6 +43,7 @@ const previewSummary = {
 const Cart = ({
   isOpen,
   onClose,
+  onProceedToCheckout,
   items = previewItems,
   summary = previewSummary,
 }) => {
@@ -149,10 +151,14 @@ const Cart = ({
               <strong>{summary.finalTotal}</strong>
             </div>
           </div>
-          <button type="button" className="cart-drawer__buy">
-            <span>Buy Now</span>
+          <Link
+            to="/checkout"
+            className="cart-drawer__buy"
+            onClick={onProceedToCheckout}
+          >
+            <span>Proceed to Checkout</span>
             <span>{summary.finalTotal}</span>
-          </button>
+          </Link>
           <p className="cart-drawer__preview-note">
             <FiShoppingBag aria-hidden="true" />
             Cart preview only
