@@ -12,3 +12,16 @@
     display: flex;
     gap: 20px;
 }
+
+@media (max-width: 520px) {
+    .head-section-content {
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .head-section-links {
+        display: none !important;
+    }
+}

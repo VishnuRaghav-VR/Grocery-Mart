@@ -7,6 +7,18 @@ import Footer from "../../components/Footer/Footer";
 import Product_Section from "../../components/Product_Section/Product_Section";
 import { categories, productSections } from "../../data/data";
 
+const mobileCategoryGroups = [
+  { title: "Kitchen", categoryIds: [2, 6, 8, 9, 10, 11, 12] },
+  { title: "Fresh & Daily", categoryIds: [3, 13, 14] },
+  { title: "Snacks & Drinks", categoryIds: [1, 4, 5, 7] },
+  { title: "Home & Personal Care", categoryIds: [15, 16, 17, 18, 19, 20] },
+].map(({ title, categoryIds }) => ({
+  title,
+  categories: categories.filter((category) =>
+    categoryIds.includes(category.id),
+  ),
+}));
+
 const handleAddToCart = (product) => {
   alert(`${product.name} added to cart.`);
 };
@@ -37,7 +49,7 @@ const Home = () => {
             </Link>
           </div>
           <div className="category__container">
-            <div className="category__grid">
+            <div className="category__grid category__grid--desktop">
               {categories.map((category) => (
                 <Link
                   to={`/shop/${category.name.toLowerCase().replaceAll(" ", "-")}`}
@@ -50,6 +62,28 @@ const Home = () => {
                     <h3>{category.name}</h3>
                   </div>
                 </Link>
+              ))}
+            </div>
+            <div className="category-groups">
+              {mobileCategoryGroups.map((group) => (
+                <section className="category-group" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <div className="category-group__grid">
+                    {group.categories.map((category) => (
+                      <Link
+                        to={`/shop/${category.name.toLowerCase().replaceAll(" ", "-")}`}
+                        key={category.id}
+                      >
+                        <div className="category__card">
+                          <div className="category__icon" aria-hidden="true">
+                            {category.icon}
+                          </div>
+                          <h3>{category.name}</h3>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           </div>

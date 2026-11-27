@@ -127,9 +127,18 @@
   font-weight: 800;
 }
 
+.home-container .category-section .category-groups {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  .home-container {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
   .hero {
-    height: 300px;
+    height: 260px;
   }
 
   .hero .hero__content {
@@ -160,43 +169,98 @@
 }
 
 @media (max-width: 520px) {
+  .home-container {
+    padding-inline: 14px;
+  }
+
   .hero {
-    height: 270px;
+    height: 210px;
+    margin-top: 12px;
+    border-radius: 14px;
   }
 
   .hero .hero__content {
-    padding: 24px;
+    gap: 7px;
+    padding: 18px;
+    border-radius: 14px;
+    background-position: 58% center;
   }
 
   .hero .hero__content h1 {
-    max-width: 280px;
-    font-size: 36px;
+    max-width: 250px;
+    font-size: clamp(26px, 8vw, 34px);
   }
 
   .hero .hero__content p {
-    font-size: 16px;
+    padding: 6px 10px;
+    font-size: 12px;
   }
 
   .hero .hero__content span {
-    font-size: 20px;
+    font-size: 16px;
+  }
+
+  .hero .hero__content button {
+    width: 130px;
+    padding: 9px;
+    font-size: 13px;
   }
 
   .home-container .category-section {
-    padding: 20px 0;
+    padding: 18px 0 8px;
+  }
+
+  .home-container .category-section h2,
+  .best-deals__content .best-deals__header h2 {
+    font-size: 18px;
+  }
+
+  .home-container .category-section .category__content .view-all-link,
+  .best-deals__content .best-deals__header .view-all-link {
+    font-size: 14px;
   }
 
   .home-container .category-section .category__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px 10px;
+    display: none;
   }
 
-  .home-container .category-section .category__icon {
+  .home-container .category-section .category-groups {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .home-container .category-section .category-group {
+    padding: 12px;
+    border: 1px solid var(--border-light);
     border-radius: 12px;
-    font-size: 36px;
+    background: var(--bg-secondary);
   }
 
-  .home-container .category-section .category__card h3 {
-    min-height: 44px;
+  .home-container .category-section .category-group > h3 {
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .home-container .category-section .category-group__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+
+  .home-container .category-section .category-group .category__card {
+    gap: 5px;
+  }
+
+  .home-container .category-section .category-group .category__icon {
+    border-radius: 10px;
+    font-size: 28px;
+  }
+
+  .home-container .category-section .category-group .category__card h3 {
+    min-height: 32px;
     font-size: 12px;
   }
 }
