@@ -4,6 +4,7 @@ import { RiAccountCircleLine } from "react-icons/ri";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoMdSearch } from "react-icons/io";
 import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
+import Input from "../Input/Input";
 import { memo, useEffect, useState } from "react";
 
 const Navbar = () => {
@@ -45,10 +46,13 @@ const Navbar = () => {
 
           <div className="nav-inp-set">
             <IoMdSearch className="inp-icon" size={25} />
-            <input
+            <Input
               className="nav-inp"
               type="text"
               placeholder="Search Product"
+              width="100%"
+              height="42px"
+              aria-label="Search products"
             />
           </div>
 

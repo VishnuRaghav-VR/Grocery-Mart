@@ -9,6 +9,11 @@
   font-size: 26px;
 }
 
+.shop-category-page__search {
+  width: min(100%, 420px);
+  margin-bottom: 20px;
+}
+
 .shop-category-page__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));

@@ -19,7 +19,6 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop/:categorySlug" element={<Shop_Category />} />
-          <Route path="/shop" element={<h1>Shop</h1>} />
           <Route path="/cart" element={<h1>Cart</h1>} />
           <Route path="/offers" element={<h1>Offers</h1>} />
           <Route path="/about" element={<h1>About Us</h1>} />

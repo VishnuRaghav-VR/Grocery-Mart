@@ -34,7 +34,6 @@ const Footer = () => {
         <div className="footer__column">
           <h3>Quick Links</h3>
           <Link to="/">Home</Link>
-          <Link to="/shop">Shop</Link>
           <Link to="/offers">Offers</Link>
           <Link to="/about">About Us</Link>
           <Link to="/contact">Contact</Link>
