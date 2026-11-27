@@ -7,7 +7,7 @@ import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
 import Input from "../Input/Input";
 import { memo, useState } from "react";
 
-const Navbar = () => {
+const Navbar = ({ onOpenCart }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
 
@@ -29,9 +29,9 @@ const Navbar = () => {
           <button type="button" aria-label="Account">
             <RiAccountCircleLine size={25} />
           </button>
-          <NavLink to="/cart" aria-label="Cart">
+          <button type="button" aria-label="Open cart" onClick={onOpenCart}>
             <FaCartShopping size={22} />
-          </NavLink>
+          </button>
         </div>
       </div>
 
@@ -64,7 +64,7 @@ const Navbar = () => {
           <button>
             <RiAccountCircleLine size={30} />
           </button>
-          <button>
+          <button type="button" aria-label="Open cart" onClick={onOpenCart}>
             <FaCartShopping size={27} />
           </button>
         </div>
