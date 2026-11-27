@@ -1,0 +1,111 @@
+.orders-page {
+  width: min(1180px, calc(100% - 48px));
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+
+.orders-page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.orders-page__eyebrow {
+  margin-bottom: var(--space-1);
+  color: var(--primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.orders-page__header h1 {
+  color: var(--text-primary);
+  font-size: var(--font-size-3xl);
+}
+
+.orders-page__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px 13px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.orders-page__count svg {
+  color: var(--primary);
+}
+
+.orders-page__filters {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  margin-bottom: var(--space-5);
+  padding: 2px 2px var(--space-2);
+  scrollbar-width: thin;
+}
+
+.orders-page__filters button {
+  min-height: 38px;
+  flex: 0 0 auto;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.orders-page__filters button.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.orders-page__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.orders-page__filters button:focus-visible {
+  outline: 3px solid var(--input-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .orders-page__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .orders-page {
+    width: calc(100% - 28px);
+    padding: var(--space-5) 0 40px;
+  }
+
+  .orders-page__header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .orders-page__count {
+    padding: 7px 10px;
+    font-size: var(--font-size-xs);
+  }
+
+  .orders-page__filters {
+    margin-bottom: var(--space-3);
+  }
+}

@@ -26,9 +26,9 @@ const Navbar = ({ onOpenCart }) => {
           <span className="logo">Subh-Mart</span>
         </NavLink>
         <div className="main-nav__mobile-actions">
-          <button type="button" aria-label="Account">
+          <NavLink to="/account" aria-label="Account">
             <RiAccountCircleLine size={25} />
-          </button>
+          </NavLink>
           <button type="button" aria-label="Open cart" onClick={onOpenCart}>
             <FaCartShopping size={22} />
           </button>
@@ -61,9 +61,9 @@ const Navbar = ({ onOpenCart }) => {
         </div>
 
         <div className="span-2-btn">
-          <button>
+          <NavLink to="/account" aria-label="Account">
             <RiAccountCircleLine size={30} />
-          </button>
+          </NavLink>
           <button type="button" aria-label="Open cart" onClick={onOpenCart}>
             <FaCartShopping size={27} />
           </button>

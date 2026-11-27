@@ -98,13 +98,15 @@
   flex-shrink: 0;
 }
 
-.main-nav .span-2-btn button {
+.main-nav .span-2-btn button,
+.main-nav .span-2-btn a {
   border-radius: 40%;
   padding: 3px;
   display: flex;
   border: none;
   background-color: #b8b8b84d;
   justify-content: center;
+  text-decoration: none;
 }
 
 @media (max-width: 1024px) {
