@@ -61,6 +61,10 @@
   min-width: 160px;
 }
 
+.main-nav .nav-inp-set.mobile-nav__search {
+  display: none;
+}
+
 .main-nav .nav-inp {
   width: 100%;
   padding: 10px 12px 10px 40px;
@@ -162,7 +166,7 @@
     color: var(--text-primary);
   }
 
-  .main-nav .mobile-nav__search {
+  .main-nav .nav-inp-set.mobile-nav__search {
     display: flex;
     width: 100%;
     min-width: 0;
