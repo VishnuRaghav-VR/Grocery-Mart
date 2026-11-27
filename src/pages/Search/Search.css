@@ -1,0 +1,136 @@
+.search-page {
+  width: min(100% - 32px, 1120px);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.search-page__header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.search-page__back {
+  color: var(--primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.search-page__header h1 {
+  font-size: 24px;
+}
+
+.search-page__input {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 26px;
+}
+
+.search-page__icon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.search-page .search-page__field {
+  padding-left: 42px;
+  border-radius: 8px;
+}
+
+.search-page__message,
+.search-page__count {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.search-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.search-page__card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+
+.search-page__card > img {
+  width: 100%;
+  height: 140px;
+  padding: 10px;
+  object-fit: contain;
+  background: var(--bg-secondary);
+}
+
+.search-page__card-details {
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 10px;
+}
+
+.search-page__card-details > span,
+.search-page__card-details > p {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.search-page__card-details h2 {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.search-page__card-details strong {
+  margin-top: auto;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .search-page {
+    width: 100%;
+    padding: 18px 14px 32px;
+  }
+
+  .search-page__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .search-page__header h1 {
+    font-size: 20px;
+  }
+
+  .search-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .search-page__input {
+    margin-bottom: 22px;
+  }
+
+  .search-page__card > img {
+    height: 104px;
+  }
+
+  .search-page__card-details {
+    min-height: 110px;
+    padding: 9px;
+  }
+}

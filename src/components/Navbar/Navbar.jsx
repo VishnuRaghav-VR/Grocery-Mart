@@ -1,13 +1,24 @@
 import "./Navbar.css";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoMdSearch } from "react-icons/io";
 import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
 import Input from "../Input/Input";
-import { memo } from "react";
+import { memo, useState } from "react";
 
 const Navbar = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
+
+  const handleSearchChange = (event) => {
+    setSearchQuery(event.target.value);
+  };
+
+  const openSearchPage = () => {
+    navigate("/search", { state: { initialQuery: searchQuery } });
+  };
+
   return (
     <nav className="main-nav">
       <div className="main-nav__brand-row">
@@ -38,11 +49,14 @@ const Navbar = () => {
           <IoMdSearch className="inp-icon" size={25} />
           <Input
             className="nav-inp"
-            type="text"
-            placeholder="Search Product"
+            type="search"
+            placeholder="Search products"
             width="100%"
             height="42px"
             aria-label="Search products"
+            value={searchQuery}
+            onChange={handleSearchChange}
+            onFocus={openSearchPage}
           />
         </div>
 
@@ -64,6 +78,9 @@ const Navbar = () => {
           width="100%"
           height="42px"
           aria-label="Search products"
+          value={searchQuery}
+          onChange={handleSearchChange}
+          onFocus={openSearchPage}
         />
       </div>
     </nav>
