@@ -23,17 +23,29 @@ const Best_deals = () => {
           <div className="best-deals__grid">
             {bestDeals.map((deal) => (
               <div className="best-deals__card" key={deal.id}>
-                <div className="best-deals__card-image">
-                  <img src={deal.image} alt={deal.name} />
-                  <span className="best-deals__card-offer">
-                    {deal.offer} OFF
-                  </span>
-                </div>
+                <Link
+                  className="best-deals__product-link"
+                  to={`/product/${deal.id}`}
+                  state={{ product: { ...deal, category: "Best Deals" } }}
+                >
+                  <div className="best-deals__card-image">
+                    <img src={deal.image} alt={deal.name} />
+                    <span className="best-deals__card-offer">
+                      {deal.offer} OFF
+                    </span>
+                  </div>
+                </Link>
                 <div className="best-deals__card-content">
-                  <h3>{deal.name}</h3>
-                  <p className="best-deals__card-price">
-                    {deal.price} <del>{deal.oldPrice}</del>
-                  </p>
+                  <Link
+                    className="best-deals__product-link"
+                    to={`/product/${deal.id}`}
+                    state={{ product: { ...deal, category: "Best Deals" } }}
+                  >
+                    <h3>{deal.name}</h3>
+                    <p className="best-deals__card-price">
+                      {deal.price} <del>{deal.oldPrice}</del>
+                    </p>
+                  </Link>
                   <button
                     className="best-deals__card-button"
                     onClick={() => {

@@ -59,14 +59,16 @@
 }
 
 .search-page__card {
+  display: block;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border-light);
   border-radius: 8px;
   background: var(--bg-card);
+  color: inherit;
 }
 
-.search-page__card > img {
+.search-page__card img {
   width: 100%;
   height: 140px;
   padding: 10px;
@@ -125,7 +127,7 @@
     margin-bottom: 22px;
   }
 
-  .search-page__card > img {
+  .search-page__card img {
     height: 104px;
   }
 

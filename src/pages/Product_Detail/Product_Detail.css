@@ -412,6 +412,13 @@
   gap: var(--space-4);
 }
 
+.product-detail__related-link {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
 .product-detail__related-card {
   min-width: 0;
   padding: var(--space-3);

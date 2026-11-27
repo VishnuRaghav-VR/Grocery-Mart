@@ -4,6 +4,7 @@ import Home from "./pages/Home/Home";
 import Search from "./pages/Search/Search";
 import Shop_Category from "./pages/Shop/Shop_Category";
 import Product_Detail from "./pages/Product_Detail/Product_Detail";
+import Wishlist from "./pages/Wishlist/Wishlist";
 import "./App.css";
 import Top_Head from "./components/Top_Head/Top_Head";
 import Cart from "./pages/Cart/Cart";
@@ -33,6 +34,7 @@ function App() {
           <Route path="/search" element={<Search />} />
           <Route path="/shop/:categorySlug" element={<Shop_Category />} />
           <Route path="/product/:productId" element={<Product_Detail />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/offers" element={<h1>Offers</h1>} />
           <Route path="/about" element={<h1>About Us</h1>} />
           <Route path="/contact" element={<h1>Contact</h1>} />

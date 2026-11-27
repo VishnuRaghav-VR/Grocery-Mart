@@ -48,17 +48,29 @@ const Product_Section = memo(({
         >
           {visibleProducts.map((product) => (
             <article className="product-section__card" key={product.id}>
-              <div className="product-section__image">
-                <img src={product.image} alt={product.name} loading="lazy" />
-              </div>
-              <span className="product-section__delivery">
-                <FaRegClock aria-hidden="true" />
-                {product.deliveryTime || "20 MINS"}
-              </span>
-              <h3>{product.name}</h3>
-              <p className="product-section__size">{product.size}</p>
+              <Link
+                className="product-section__product-link"
+                to={`/product/${product.id}`}
+                state={{ product: { ...product, category: title } }}
+              >
+                <div className="product-section__image">
+                  <img src={product.image} alt={product.name} loading="lazy" />
+                </div>
+                <span className="product-section__delivery">
+                  <FaRegClock aria-hidden="true" />
+                  {product.deliveryTime || "20 MINS"}
+                </span>
+                <h3>{product.name}</h3>
+                <p className="product-section__size">{product.size}</p>
+              </Link>
               <div className="product-section__card-footer">
-                <strong>{product.price}</strong>
+                <Link
+                  className="product-section__price-link"
+                  to={`/product/${product.id}`}
+                  state={{ product: { ...product, category: title } }}
+                >
+                  <strong>{product.price}</strong>
+                </Link>
                 <button
                   type="button"
                   disabled={!onAddToCart}

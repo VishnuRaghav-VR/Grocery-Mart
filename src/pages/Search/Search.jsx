@@ -85,8 +85,10 @@ const Search = () => {
             </p>
             <div className="search-page__grid">
               {results.map((product) => (
-                <article
+                <Link
                   className="search-page__card"
+                  to={`/product/${product.id}`}
+                  state={{ product }}
                   key={`${product.category}-${product.id || product.name}`}
                 >
                   <img src={product.image} alt={product.name} loading="lazy" />
@@ -96,7 +98,7 @@ const Search = () => {
                     {product.size && <p>{product.size}</p>}
                     <strong>{product.price}</strong>
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
           </>

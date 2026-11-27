@@ -40,6 +40,15 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.best-deals__product-link {
+  display: block;
+  color: inherit;
+}
+
+.best-deals__card-content .best-deals__product-link {
+  text-decoration: none;
+}
+
 .best-deals__content .best-deals__container .best-deals__card:hover {
   border-color: #b7c8b7;
   box-shadow: 0 3px 10px rgba(29, 73, 37, 0.1);

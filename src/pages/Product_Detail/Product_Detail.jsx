@@ -10,6 +10,7 @@ import {
   FiTruck,
 } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
+import { Link, useLocation } from "react-router-dom";
 import { productSections } from "../../data/data";
 import "./Product_Detail.css";
 
@@ -43,12 +44,42 @@ const previewProduct = {
 };
 
 const relatedProducts = productSections
-  .flatMap((section) => section.products)
+  .flatMap((section) =>
+    section.products.map((product) => ({ ...product, category: section.title })),
+  )
   .filter((product) => product.id !== previewProduct.id)
   .slice(0, 4);
 
-const Product_Detail = ({ product = previewProduct, products = relatedProducts }) => (
-  <div className="product-detail">
+const Product_Detail = ({ product: productProp, products = relatedProducts }) => {
+  const location = useLocation();
+  const selectedProduct = productProp || location.state?.product;
+  const product = selectedProduct
+    ? {
+        ...previewProduct,
+        ...selectedProduct,
+        category: selectedProduct.category || previewProduct.category,
+        size: selectedProduct.size || "",
+        originalPrice:
+          selectedProduct.originalPrice ||
+          selectedProduct.oldPrice ||
+          selectedProduct.price ||
+          previewProduct.originalPrice,
+        discount:
+          selectedProduct.discount ||
+          (selectedProduct.offer
+            ? `${selectedProduct.offer} OFF`
+            : ""),
+        description:
+          selectedProduct.description ||
+          "A quality grocery pick, carefully selected for your everyday needs.",
+        images:
+          selectedProduct.images ||
+          [selectedProduct.image || previewProduct.images[0]],
+      }
+    : previewProduct;
+
+  return (
+    <div className="product-detail">
     <nav className="product-detail__breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li>Home</li>
@@ -62,7 +93,9 @@ const Product_Detail = ({ product = previewProduct, products = relatedProducts }
     <section className="product-detail__overview">
       <div className="product-detail__gallery">
         <div className="product-detail__main-image">
-          <span className="product-detail__discount">{product.discount}</span>
+          {product.discount && (
+            <span className="product-detail__discount">{product.discount}</span>
+          )}
           <img src={product.images[0]} alt={product.name} />
         </div>
         <div className="product-detail__thumbnails" aria-label="Product images">
@@ -82,7 +115,9 @@ const Product_Detail = ({ product = previewProduct, products = relatedProducts }
       <div className="product-detail__info">
         <p className="product-detail__category">{product.category}</p>
         <h1>{product.name}</h1>
-        <p className="product-detail__size">{product.size}</p>
+        {product.size && (
+          <p className="product-detail__size">{product.size}</p>
+        )}
         <div className="product-detail__rating">
           <span className="product-detail__rating-score">
             <FaStar aria-hidden="true" />
@@ -93,8 +128,10 @@ const Product_Detail = ({ product = previewProduct, products = relatedProducts }
 
         <div className="product-detail__price">
           <strong>{product.price}</strong>
-          <del>{product.originalPrice}</del>
-          <span>{product.discount}</span>
+          {product.originalPrice !== product.price && (
+            <del>{product.originalPrice}</del>
+          )}
+          {product.discount && <span>{product.discount}</span>}
         </div>
         <p className="product-detail__tax-note">Inclusive of all taxes</p>
 
@@ -165,10 +202,12 @@ const Product_Detail = ({ product = previewProduct, products = relatedProducts }
               <dt>Category</dt>
               <dd>{product.category}</dd>
             </div>
-            <div>
-              <dt>Pack size</dt>
-              <dd>{product.size}</dd>
-            </div>
+            {product.size && (
+              <div>
+                <dt>Pack size</dt>
+                <dd>{product.size}</dd>
+              </div>
+            )}
             <div>
               <dt>Storage</dt>
               <dd>Keep refrigerated</dd>
@@ -207,18 +246,26 @@ const Product_Detail = ({ product = previewProduct, products = relatedProducts }
       </div>
       <div className="product-detail__related-grid">
         {products.map((relatedProduct) => (
-          <article className="product-detail__related-card" key={relatedProduct.id}>
-            <div className="product-detail__related-image">
-              <img src={relatedProduct.image} alt={relatedProduct.name} />
-            </div>
-            <p>{relatedProduct.size}</p>
-            <h3>{relatedProduct.name}</h3>
-            <strong>{relatedProduct.price}</strong>
-          </article>
+          <Link
+            className="product-detail__related-link"
+            to={`/product/${relatedProduct.id}`}
+            state={{ product: relatedProduct }}
+            key={relatedProduct.id}
+          >
+            <article className="product-detail__related-card">
+              <div className="product-detail__related-image">
+                <img src={relatedProduct.image} alt={relatedProduct.name} />
+              </div>
+              <p>{relatedProduct.size}</p>
+              <h3>{relatedProduct.name}</h3>
+              <strong>{relatedProduct.price}</strong>
+            </article>
+          </Link>
         ))}
       </div>
     </section>
-  </div>
-);
+    </div>
+  );
+};
 
 export default Product_Detail;

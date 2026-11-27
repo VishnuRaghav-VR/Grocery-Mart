@@ -31,6 +31,15 @@
   background: #fff;
 }
 
+.shop-category-page__card-link {
+  display: block;
+  color: inherit;
+}
+
+.shop-category-page__price-link {
+  color: inherit;
+}
+
 .shop-category-page__card img {
   width: 100%;
   height: 150px;

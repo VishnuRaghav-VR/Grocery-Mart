@@ -1,15 +1,27 @@
 import { memo, useCallback, useState } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import Input from "../../components/Input/Input";
 import "./Shop_Category.css";
 
-const ShopProductCard = memo(({ product, onAddToCart }) => (
+const ShopProductCard = memo(({ product, category, onAddToCart }) => (
   <article className="shop-category-page__card">
-    <img src={product.image} alt={product.name} />
-    <h2>{product.name}</h2>
-    <p>{product.size}</p>
+    <Link
+      className="shop-category-page__card-link"
+      to={`/product/${product.id}`}
+      state={{ product: { ...product, category } }}
+    >
+      <img src={product.image} alt={product.name} />
+      <h2>{product.name}</h2>
+      <p>{product.size}</p>
+    </Link>
     <div className="shop-category-page__card-footer">
-      <strong>{product.price}</strong>
+      <Link
+        className="shop-category-page__price-link"
+        to={`/product/${product.id}`}
+        state={{ product: { ...product, category } }}
+      >
+        <strong>{product.price}</strong>
+      </Link>
       <button type="button" onClick={() => onAddToCart(product)}>
         Add to Cart
       </button>
@@ -56,6 +68,7 @@ const Shop_Category = () => {
             <ShopProductCard
               key={product.id ?? `${product.name}-${index}`}
               product={product}
+              category={title}
               onAddToCart={handleAddToCart}
             />
           ))}
