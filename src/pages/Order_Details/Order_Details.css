@@ -12,11 +12,16 @@
   margin-bottom: var(--space-5);
 }
 
-.order-details-page__header > div > p {
+.order-details-page__header > div > a {
+  display: inline-block;
   margin-bottom: var(--space-1);
   color: var(--primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+}
+
+.order-details-page__header > div > a:hover {
+  color: var(--primary-hover);
 }
 
 .order-details-page__header h1 {

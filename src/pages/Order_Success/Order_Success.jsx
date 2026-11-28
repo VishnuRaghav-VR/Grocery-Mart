@@ -72,6 +72,10 @@ const Order_Success = () => (
           Track Order
           <FiArrowRight aria-hidden="true" />
         </Link>
+        <Link to="/orders">
+          View My Orders
+          <FiArrowRight aria-hidden="true" />
+        </Link>
         <Link to="/">Continue Shopping</Link>
         <button type="button">
           <FiDownload aria-hidden="true" />

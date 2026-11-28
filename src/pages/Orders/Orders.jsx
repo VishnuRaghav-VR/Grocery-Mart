@@ -1,6 +1,9 @@
 import { FiPackage } from "react-icons/fi";
 import OrderCard from "../../components/OrderCard/OrderCard";
-import { EmptyState } from "../../components/Customer_UI/Customer_UI";
+import {
+  EmptyState,
+  LoadingSkeleton,
+} from "../../components/Customer_UI/Customer_UI";
 import { customerOrders } from "../../data/Customer_Data";
 import "./Orders.css";
 
@@ -12,7 +15,7 @@ const filters = [
   "Cancelled",
 ];
 
-const Orders = ({ orders = customerOrders }) => (
+const Orders = ({ orders = customerOrders, isLoading = false }) => (
   <section className="orders-page">
     <header className="orders-page__header">
       <div>
@@ -37,7 +40,9 @@ const Orders = ({ orders = customerOrders }) => (
       ))}
     </nav>
 
-    {orders.length > 0 ? (
+    {isLoading ? (
+      <LoadingSkeleton variant="orders" count={3} />
+    ) : orders.length > 0 ? (
       <div className="orders-page__list">
         {orders.map((order) => (
           <OrderCard key={order.id} order={order} />

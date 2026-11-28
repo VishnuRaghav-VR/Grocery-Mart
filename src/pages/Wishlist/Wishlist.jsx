@@ -1,6 +1,11 @@
+import { useState } from "react";
 import { FiHeart } from "react-icons/fi";
 import WishlistCard from "../../components/Wishlist_Card/Wishlist_Card";
-import WishlistEmptyState from "../../components/Wishlist_Empty_State/Wishlist_Empty_State";
+import {
+  ConfirmationModal,
+  EmptyState,
+  OutOfStockCard,
+} from "../../components/Customer_UI/Customer_UI";
 import "./Wishlist.css";
 
 const previewWishlist = [
@@ -50,33 +55,58 @@ const previewWishlist = [
   },
 ];
 
-const Wishlist = ({ products = previewWishlist }) => (
-  <section className="wishlist-page" aria-label="My Wishlist">
-    <header className="wishlist-page__header">
-      <div className="wishlist-page__title">
-        <span className="wishlist-page__title-icon" aria-hidden="true">
-          <FiHeart />
-        </span>
-        <div>
-          <p>Your saved favourites</p>
-          <h1>My Wishlist</h1>
-        </div>
-      </div>
-      <span className="wishlist-page__count">
-        {products.length} {products.length === 1 ? "item" : "items"}
-      </span>
-    </header>
+const Wishlist = ({ products = previewWishlist, onOpenCart }) => {
+  const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false);
 
-    {products.length > 0 ? (
-      <div className="wishlist-page__grid">
-        {products.map((product) => (
-          <WishlistCard key={product.id} product={product} />
-        ))}
-      </div>
-    ) : (
-      <WishlistEmptyState />
-    )}
-  </section>
-);
+  return (
+    <section className="wishlist-page" aria-label="My Wishlist">
+      <header className="wishlist-page__header">
+        <div className="wishlist-page__title">
+          <span className="wishlist-page__title-icon" aria-hidden="true">
+            <FiHeart />
+          </span>
+          <div>
+            <p>Your saved favourites</p>
+            <h1>My Wishlist</h1>
+          </div>
+        </div>
+        <span className="wishlist-page__count">
+          {products.length} {products.length === 1 ? "item" : "items"}
+        </span>
+      </header>
+
+      {products.length > 0 ? (
+        <div className="wishlist-page__grid">
+          {products.map((product) =>
+            product.stockStatus === "Out of stock" ? (
+              <OutOfStockCard key={product.id} product={product} />
+            ) : (
+              <WishlistCard
+                key={product.id}
+                product={product}
+                onAddToCart={onOpenCart}
+                onRemove={() => setIsRemoveDialogOpen(true)}
+              />
+            ),
+          )}
+        </div>
+      ) : (
+        <EmptyState
+          type="wishlist"
+          actionLabel="Continue Shopping"
+          actionTo="/categories"
+        />
+      )}
+      <ConfirmationModal
+        isOpen={isRemoveDialogOpen}
+        title="Remove from wishlist?"
+        message="This is a preview confirmation. Your saved items will not change."
+        confirmLabel="Remove item"
+        onClose={() => setIsRemoveDialogOpen(false)}
+        onConfirm={() => setIsRemoveDialogOpen(false)}
+      />
+    </section>
+  );
+};
 
 export default Wishlist;

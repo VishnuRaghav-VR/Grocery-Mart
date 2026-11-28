@@ -401,3 +401,20 @@ export const productSections = [
     ],
   },
 ];
+
+export const categorySlugFor = (name) =>
+  name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export const categoryPathFor = (name) => {
+  const section = productSections.find(
+    (item) => item.title.toLowerCase() === name.toLowerCase(),
+  );
+  if (section) return section.categoryPath;
+  if (name.toLowerCase() === "best deals") return "/offers";
+
+  return `/shop/${categorySlugFor(name)}`;
+};

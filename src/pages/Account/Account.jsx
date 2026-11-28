@@ -15,6 +15,8 @@ import {
 import {
   AddressModal,
   ConfirmationModal,
+  EmptyState,
+  ToastSnackbar,
 } from "../../components/Customer_UI/Customer_UI";
 import { customerAddresses, customerOrders } from "../../data/Customer_Data";
 import "./Account.css";
@@ -26,11 +28,12 @@ const sections = [
   { id: "wishlist", label: "Wishlist", icon: FiHeart },
 ];
 
-const Account = () => {
+const Account = ({ addresses = customerAddresses }) => {
   const [activeSection, setActiveSection] = useState("profile");
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
+  const [isSavedToastOpen, setIsSavedToastOpen] = useState(false);
 
   return (
     <section className="account-page">
@@ -115,7 +118,11 @@ const Account = () => {
                   <input type="text" defaultValue="12 April 1995" />
                 </label>
               </div>
-              <button type="button" className="account-panel__save">
+              <button
+                type="button"
+                className="account-panel__save"
+                onClick={() => setIsSavedToastOpen(true)}
+              >
                 Save changes
               </button>
             </section>
@@ -140,8 +147,9 @@ const Account = () => {
                   Add address
                 </button>
               </header>
-              <div className="account-address-grid">
-                {customerAddresses.map((address, index) => (
+              {addresses.length > 0 ? (
+                <div className="account-address-grid">
+                {addresses.map((address, index) => (
                   <article className="account-address-card" key={address.id}>
                     <div className="account-address-card__top">
                       <span>
@@ -167,7 +175,17 @@ const Account = () => {
                     <span>{address.phone}</span>
                   </article>
                 ))}
-              </div>
+                </div>
+              ) : (
+                <EmptyState
+                  type="address"
+                  actionLabel="Add Address"
+                  onAction={() => {
+                    setSelectedAddress(null);
+                    setIsAddressModalOpen(true);
+                  }}
+                />
+              )}
             </section>
           )}
 
@@ -212,6 +230,13 @@ const Account = () => {
         onClose={() => setIsLogoutDialogOpen(false)}
         onConfirm={() => setIsLogoutDialogOpen(false)}
       />
+      {isSavedToastOpen && (
+        <ToastSnackbar
+          type="success"
+          message="Profile save is a visual preview only."
+          onDismiss={() => setIsSavedToastOpen(false)}
+        />
+      )}
     </section>
   );
 };

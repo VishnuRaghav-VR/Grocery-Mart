@@ -2,7 +2,7 @@ import { FiCheckCircle, FiHeart, FiShoppingCart } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import "./Wishlist_Card.css";
 
-const WishlistCard = ({ product }) => (
+const WishlistCard = ({ product, onAddToCart, onRemove }) => (
   <article className="wishlist-card">
     <div className="wishlist-card__image">
       <Link to={`/product/${product.id}`} state={{ product }}>
@@ -13,6 +13,7 @@ const WishlistCard = ({ product }) => (
         type="button"
         className="wishlist-card__remove"
         aria-label={`Remove ${product.name} from wishlist`}
+        onClick={onRemove}
       >
         <FiHeart aria-hidden="true" />
       </button>
@@ -35,7 +36,11 @@ const WishlistCard = ({ product }) => (
           {product.stockStatus}
         </p>
       </Link>
-      <button type="button" className="wishlist-card__add">
+      <button
+        type="button"
+        className="wishlist-card__add"
+        onClick={onAddToCart}
+      >
         <FiShoppingCart aria-hidden="true" />
         Add to Cart
       </button>

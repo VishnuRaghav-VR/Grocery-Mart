@@ -9,12 +9,14 @@ import {
   FiPlus,
   FiSmartphone,
 } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import {
   AddressCard,
   DeliverySlot,
   OrderSummary,
   PaymentOption,
 } from "../../components/Checkout/Checkout_Components";
+import { LoadingSkeleton } from "../../components/Customer_UI/Customer_UI";
 import "./Checkout.css";
 
 const previewAddresses = [
@@ -136,8 +138,12 @@ const Checkout = ({
   paymentOptions = previewPaymentOptions,
   items = previewItems,
   summary = previewSummary,
-}) => (
-  <section className="checkout-page">
+  isLoading = false,
+}) => {
+  if (isLoading) return <LoadingSkeleton variant="checkout" count={3} />;
+
+  return (
+    <section className="checkout-page">
     <header className="checkout-page__header">
       <div>
         <p>Almost time for something fresh</p>
@@ -156,7 +162,13 @@ const Checkout = ({
             <span className="checkout-steps__indicator">
               {step.state === "is-complete" ? <FiCheck aria-hidden="true" /> : index + 1}
             </span>
-            <span className="checkout-steps__label">{step.label}</span>
+            {step.label === "Cart" ? (
+              <Link className="checkout-steps__label" to="/cart">
+                {step.label}
+              </Link>
+            ) : (
+              <span className="checkout-steps__label">{step.label}</span>
+            )}
           </li>
         ))}
       </ol>
@@ -173,7 +185,15 @@ const Checkout = ({
                 <p>Choose where you’d like your order delivered</p>
               </div>
             </div>
-            <button type="button" className="checkout-add-address">
+            <button
+              type="button"
+              className="checkout-add-address"
+              onClick={() =>
+                document
+                  .getElementById("checkout-address-form")
+                  ?.scrollIntoView({ behavior: "smooth", block: "center" })
+              }
+            >
               <FiPlus aria-hidden="true" />
               Add address
             </button>
@@ -189,7 +209,7 @@ const Checkout = ({
             ))}
           </div>
 
-          <div className="checkout-address-form">
+          <div className="checkout-address-form" id="checkout-address-form">
             <div className="checkout-address-form__heading">
               <span className="checkout-address-form__icon">
                 <FiMapPin aria-hidden="true" />
@@ -277,6 +297,7 @@ const Checkout = ({
       <OrderSummary items={items} summary={summary} />
     </div>
   </section>
-);
+  );
+};
 
 export default Checkout;

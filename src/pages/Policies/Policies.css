@@ -1,0 +1,88 @@
+.policy-page {
+  width: min(920px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.policy-page__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.policy-page__breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.policy-page__breadcrumb span:last-child {
+  color: var(--text-primary);
+}
+
+.policy-page > header {
+  padding: clamp(24px, 5vw, 44px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+}
+
+.policy-page > header p {
+  color: var(--primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.policy-page > header h1 {
+  margin-top: var(--space-2);
+  color: var(--text-primary);
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.policy-page > header span {
+  display: block;
+  max-width: 660px;
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.policy-page__sections {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.policy-page__sections article {
+  padding: var(--space-5);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.policy-page__sections h2 {
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+}
+
+.policy-page__sections p {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.policy-page__note {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 520px) {
+  .policy-page {
+    width: calc(100% - 28px);
+  }
+
+  .policy-page__sections article {
+    padding: var(--space-4);
+  }
+}

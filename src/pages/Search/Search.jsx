@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { IoMdSearch } from "react-icons/io";
 import Input from "../../components/Input/Input";
+import { EmptyState } from "../../components/Customer_UI/Customer_UI";
 import { bestDeals, productSections } from "../../data/data";
 import "./Search.css";
 
@@ -103,9 +104,13 @@ const Search = () => {
             </div>
           </>
         ) : (
-          <p className="search-page__message">
-            No products found for “{query.trim()}”.
-          </p>
+          <EmptyState
+            type="search"
+            title="No products found"
+            message={`We couldn’t find “${query.trim()}”. Try another search or explore our categories.`}
+            actionLabel="Browse Categories"
+            actionTo="/categories"
+          />
         )}
       </div>
     </section>

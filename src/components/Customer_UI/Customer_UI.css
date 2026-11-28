@@ -118,11 +118,38 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.customer-empty-state__action {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-5);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.customer-empty-state__action:hover {
+  background: var(--primary-hover);
+}
+
 .customer-out-of-stock {
   overflow: hidden;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   background: var(--bg-card);
+}
+
+.customer-out-of-stock__product {
+  display: block;
+  color: var(--text-primary);
+}
+
+.customer-out-of-stock__product:hover h3 {
+  color: var(--primary);
 }
 
 .customer-out-of-stock__image {
@@ -190,6 +217,13 @@
   box-shadow: var(--shadow-lg);
   color: var(--primary);
   animation: customer-toast-enter var(--transition-normal) both;
+}
+
+.customer-toast--inline {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  animation: none;
 }
 
 .customer-toast--error {
@@ -425,6 +459,14 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.customer-modal button:focus-visible,
+.customer-toast button:focus-visible,
+.customer-empty-state a:focus-visible,
+.customer-empty-state button:focus-visible {
+  outline: 3px solid var(--input-focus-ring);
+  outline-offset: 2px;
+}
+
 .customer-modal--address {
   overflow: hidden;
 }
@@ -481,6 +523,15 @@
     right: 12px;
     bottom: 12px;
     width: calc(100vw - 24px);
+  }
+
+  .customer-toast--inline {
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .customer-modal {

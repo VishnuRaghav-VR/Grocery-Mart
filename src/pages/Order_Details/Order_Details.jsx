@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import {
   FiCheck,
   FiClock,
@@ -9,7 +9,10 @@ import {
   FiPackage,
   FiTruck,
 } from "react-icons/fi";
-import { ConfirmationModal } from "../../components/Customer_UI/Customer_UI";
+import {
+  ConfirmationModal,
+  ToastSnackbar,
+} from "../../components/Customer_UI/Customer_UI";
 import { customerOrders } from "../../data/Customer_Data";
 import "./Order_Details.css";
 
@@ -22,14 +25,19 @@ const deliveryStages = [
 
 const Order_Details = () => {
   const { state } = useLocation();
+  const { orderId } = useParams();
   const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false);
-  const order = state?.order || customerOrders[0];
+  const [isCancelToastOpen, setIsCancelToastOpen] = useState(false);
+  const order =
+    state?.order ||
+    customerOrders.find((item) => item.id === orderId) ||
+    customerOrders[0];
 
   return (
     <section className="order-details-page">
       <header className="order-details-page__header">
         <div>
-          <p>My Orders</p>
+          <Link to="/orders">My Orders</Link>
           <h1>Order details</h1>
           <span>{order.id} · Placed {order.date}</span>
         </div>
@@ -159,8 +167,18 @@ const Order_Details = () => {
         message="This is a preview confirmation. Your order will not be cancelled."
         confirmLabel="Confirm"
         onClose={() => setIsCancelDialogOpen(false)}
-        onConfirm={() => setIsCancelDialogOpen(false)}
+        onConfirm={() => {
+          setIsCancelDialogOpen(false);
+          setIsCancelToastOpen(true);
+        }}
       />
+      {isCancelToastOpen && (
+        <ToastSnackbar
+          type="warning"
+          message="This is a preview. The order has not been cancelled."
+          onDismiss={() => setIsCancelToastOpen(false)}
+        />
+      )}
     </section>
   );
 };

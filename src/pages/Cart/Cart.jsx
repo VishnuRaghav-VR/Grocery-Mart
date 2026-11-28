@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { FiMinus, FiPlus, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import { EmptyState } from "../../components/Customer_UI/Customer_UI";
 import "./Cart.css";
 
 const previewItems = [
@@ -97,7 +98,7 @@ const Cart = ({
         </header>
 
         <div className="cart-drawer__items">
-          {items.map((item) => (
+          {items.length > 0 ? items.map((item) => (
             <article className="cart-item" key={item.id}>
               <img
                 className="cart-item__image"
@@ -129,10 +130,18 @@ const Cart = ({
                 <FiTrash2 aria-hidden="true" />
               </button>
             </article>
-          ))}
+          )) : (
+            <EmptyState
+              type="cart"
+              actionLabel="Browse Categories"
+              actionTo="/categories"
+            />
+          )}
         </div>
 
         <footer className="cart-drawer__footer">
+          {items.length > 0 && (
+            <>
           <div className="cart-drawer__summary">
             <div>
               <span>Item total</span>
@@ -159,6 +168,8 @@ const Cart = ({
             <span>Proceed to Checkout</span>
             <span>{summary.finalTotal}</span>
           </Link>
+            </>
+          )}
           <p className="cart-drawer__preview-note">
             <FiShoppingBag aria-hidden="true" />
             Cart preview only

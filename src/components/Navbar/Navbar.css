@@ -12,7 +12,8 @@
 }
 
 .main-nav__mobile-actions,
-.main-nav .mobile-nav__search {
+.main-nav .mobile-nav__search,
+.main-nav__mobile-links {
   display: none;
 }
 
@@ -45,7 +46,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  font-size: larger;
+  font-size: var(--font-size-sm);
   white-space: nowrap;
 }
 
@@ -100,31 +101,48 @@
 
 .main-nav .span-2-btn button,
 .main-nav .span-2-btn a {
-  border-radius: 40%;
-  padding: 3px;
-  display: flex;
-  border: none;
-  background-color: #b8b8b84d;
-  justify-content: center;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--text-primary);
   text-decoration: none;
+}
+
+.main-nav .span-2-btn button:hover,
+.main-nav .span-2-btn a:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.main-nav .span-2-btn a:focus-visible,
+.main-nav__mobile-actions a:focus-visible,
+.main-nav__mobile-actions button:focus-visible,
+.main-nav__mobile-links a:focus-visible {
+  outline: 3px solid var(--input-focus-ring);
+  outline-offset: 2px;
 }
 
 @media (max-width: 1024px) {
   .main-nav {
-    gap: 16px;
+    gap: 12px;
+    padding-inline: 32px;
   }
 
   .main-nav .link-menu {
-    gap: 14px;
+    gap: 10px;
   }
 
   .main-nav .navlinks-div {
-    gap: 14px;
+    gap: 10px;
   }
 
-  .drop_down_div {
-    display: flex;
-    align-items: center;
+  .main-nav .nav-inp-set {
+    flex-basis: 260px;
+    min-width: 120px;
   }
 }
 
@@ -172,6 +190,32 @@
     display: flex;
     width: 100%;
     min-width: 0;
+  }
+
+  .main-nav__mobile-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .main-nav__mobile-links > a {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 0 11px;
+    border-radius: var(--radius-full);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+  }
+
+  .main-nav__mobile-links > a:hover,
+  .main-nav__mobile-links > a.active {
+    background: var(--primary-light);
+    color: var(--primary);
   }
 }
 

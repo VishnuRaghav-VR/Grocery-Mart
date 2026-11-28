@@ -23,7 +23,7 @@ const Not_Found = () => (
         <FiArrowLeft aria-hidden="true" />
         Back to Home
       </Link>
-      <Link to="/shop/fruits-vegetables">
+      <Link to="/categories">
         Browse Categories
         <FiArrowRight aria-hidden="true" />
       </Link>

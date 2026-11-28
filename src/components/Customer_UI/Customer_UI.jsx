@@ -13,6 +13,7 @@ import {
   FiTrash2,
   FiX,
 } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import "./Customer_UI.css";
 
 const emptyStates = {
@@ -95,6 +96,7 @@ export const EmptyState = ({
   title,
   message,
   actionLabel,
+  actionTo,
   onAction,
 }) => {
   const content = emptyStates[type] || emptyStates.orders;
@@ -108,9 +110,15 @@ export const EmptyState = ({
       <h2>{title || content.title}</h2>
       <p>{message || content.message}</p>
       {(actionLabel || content.action) && (
-        <button type="button" onClick={onAction}>
-          {actionLabel || content.action}
-        </button>
+        actionTo ? (
+          <Link className="customer-empty-state__action" to={actionTo}>
+            {actionLabel || content.action}
+          </Link>
+        ) : (
+          <button type="button" onClick={onAction}>
+            {actionLabel || content.action}
+          </button>
+        )
       )}
     </section>
   );
@@ -118,11 +126,17 @@ export const EmptyState = ({
 
 export const OutOfStockCard = ({ product }) => (
   <article className="customer-out-of-stock">
-    <div className="customer-out-of-stock__image">
-      <img src={product.image} alt={product.name} />
-      <span>Out of stock</span>
-    </div>
-    <h3>{product.name}</h3>
+    <Link
+      className="customer-out-of-stock__product"
+      to={`/product/${product.id}`}
+      state={{ product }}
+    >
+      <div className="customer-out-of-stock__image">
+        <img src={product.image} alt={product.name} />
+        <span>Out of stock</span>
+      </div>
+      <h3>{product.name}</h3>
+    </Link>
     <p>{product.price}</p>
     <button type="button" disabled>
       Currently unavailable
@@ -130,13 +144,18 @@ export const OutOfStockCard = ({ product }) => (
   </article>
 );
 
-export const ToastSnackbar = ({ type = "info", message }) => {
+export const ToastSnackbar = ({
+  type = "info",
+  message,
+  inline = false,
+  onDismiss,
+}) => {
   const variant = toastVariants[type] || toastVariants.info;
   const ToastIcon = variant.icon;
 
   return (
     <div
-      className={`customer-toast customer-toast--${type}`}
+      className={`customer-toast${inline ? " customer-toast--inline" : ""} customer-toast--${type}`}
       role={type === "error" ? "alert" : "status"}
       aria-live={type === "error" ? "assertive" : "polite"}
     >
@@ -145,9 +164,15 @@ export const ToastSnackbar = ({ type = "info", message }) => {
         <strong>{variant.label}</strong>
         <p>{message}</p>
       </div>
-      <button type="button" aria-label="Dismiss notification">
-        <FiX aria-hidden="true" />
-      </button>
+      {onDismiss && (
+        <button
+          type="button"
+          aria-label="Dismiss notification"
+          onClick={onDismiss}
+        >
+          <FiX aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 };

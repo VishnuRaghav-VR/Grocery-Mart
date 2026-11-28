@@ -10,8 +10,14 @@ import {
   FiTruck,
 } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
-import { Link, useLocation } from "react-router-dom";
-import { productSections } from "../../data/data";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { LoadingSkeleton } from "../../components/Customer_UI/Customer_UI";
+import Not_Found from "../Not_Found/Not_Found";
+import {
+  bestDeals,
+  categoryPathFor,
+  productSections,
+} from "../../data/data";
 import "./Product_Detail.css";
 
 const previewProduct = {
@@ -50,9 +56,26 @@ const relatedProducts = productSections
   .filter((product) => product.id !== previewProduct.id)
   .slice(0, 4);
 
-const Product_Detail = ({ product: productProp, products = relatedProducts }) => {
+const Product_Detail = ({
+  product: productProp,
+  products = relatedProducts,
+  isLoading = false,
+  onOpenCart,
+}) => {
   const location = useLocation();
-  const selectedProduct = productProp || location.state?.product;
+  const { productId } = useParams();
+  const routeProduct = [
+    ...productSections.flatMap((section) =>
+      section.products.map((item) => ({ ...item, category: section.title })),
+    ),
+    ...bestDeals.map((item) => ({ ...item, category: "Best Deals" })),
+  ].find((item) => String(item.id) === productId);
+  const selectedProduct = productProp || location.state?.product || routeProduct;
+
+  if (!productProp && !location.state?.product && !routeProduct && !isLoading) {
+    return <Not_Found />;
+  }
+
   const product = selectedProduct
     ? {
         ...previewProduct,
@@ -77,15 +100,22 @@ const Product_Detail = ({ product: productProp, products = relatedProducts }) =>
           [selectedProduct.image || previewProduct.images[0]],
       }
     : previewProduct;
+  const isUnavailable = product.stockStatus
+    .toLowerCase()
+    .includes("out of stock");
+
+  if (isLoading) return <LoadingSkeleton variant="product-detail" />;
 
   return (
     <div className="product-detail">
     <nav className="product-detail__breadcrumb" aria-label="Breadcrumb">
       <ol>
-        <li>Home</li>
-        <FiChevronRight aria-hidden="true" />
-        <li>{product.category}</li>
-        <FiChevronRight aria-hidden="true" />
+      <li><Link to="/">Home</Link></li>
+      <li aria-hidden="true"><FiChevronRight /></li>
+      <li>
+        <Link to={categoryPathFor(product.category)}>{product.category}</Link>
+      </li>
+      <li aria-hidden="true"><FiChevronRight /></li>
         <li aria-current="page">{product.name}</li>
       </ol>
     </nav>
@@ -160,20 +190,32 @@ const Product_Detail = ({ product: productProp, products = relatedProducts }) =>
               <FiPlus aria-hidden="true" />
             </button>
           </div>
-          <button type="button" className="product-detail__add">
-            <FiTruck aria-hidden="true" />
-            Add to Cart
-          </button>
-          <button type="button" className="product-detail__buy">
-            Buy Now
-          </button>
-          <button
-            type="button"
+          {isUnavailable ? (
+            <button type="button" className="product-detail__add" disabled>
+              Out of Stock
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="product-detail__add"
+                onClick={onOpenCart}
+              >
+                <FiTruck aria-hidden="true" />
+                Add to Cart
+              </button>
+              <Link to="/checkout" className="product-detail__buy">
+                Buy Now
+              </Link>
+            </>
+          )}
+          <Link
+            to="/wishlist"
             className="product-detail__wishlist"
             aria-label="Add to wishlist"
           >
             <FiHeart aria-hidden="true" />
-          </button>
+          </Link>
         </div>
 
         <div className="product-detail__assurance">

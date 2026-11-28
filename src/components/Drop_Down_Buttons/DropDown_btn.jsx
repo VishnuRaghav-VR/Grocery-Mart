@@ -1,107 +1,56 @@
 import { memo, useState } from "react";
+import { Link } from "react-router-dom";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { dropdownCategories } from "../../data/data";
-import "../Navbar/Navbar.css";
+import { categories, categoryPathFor } from "../../data/data";
+import "./DropDown_btn.css";
 
-const DropDown_btn = () => {
-  const [ctgopen, setctgopen] = useState(false);
-
-  const btn_click = () => {
-    setctgopen((currentctgopen) => !currentctgopen);
-  };
+const DropDown_btn = ({ compact = false }) => {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <>
-      <div
-        style={{
-          position: "relative",
-          alignItems: "center",
-          display: "flex",
-          flexDirection: "column",
-        }}
+    <div
+      className={`category-menu${compact ? " category-menu--compact" : ""}`}
+      onMouseLeave={() => setIsOpen(false)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setIsOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        className="category-menu__trigger"
+        aria-label="Browse categories"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((open) => !open)}
       >
-        <div className="drop_down_div">
-          <RiArrowDropDownLine
-            style={{
-              position: "absolute",
-              display: "flex",
-              justifyContent: "center",
-              color: "white",
-            }}
-            size={30}
-          />
-          <button
-            style={{
-              backgroundColor: "var(--primary)",
-              color: "white",
-              border: "none",
-              borderRadius: "var(--radius-xl)",
-              fontSize: "15px",
-              fontWeight: "600",
-              cursor: "pointer",
-              padding: "10px 10px 10px 30px",
-            }}
-            onClick={btn_click}
-            onMouseEnter={() => {
-              setctgopen(true);
-            }}
+        <RiArrowDropDownLine aria-hidden="true" size={24} />
+        <span>Categories</span>
+      </button>
+      {isOpen && (
+        <div className="category-menu__panel">
+          <Link
+            className="category-menu__all"
+            to="/categories"
+            onClick={() => setIsOpen(false)}
           >
-            All Categories
-          </button>
-        </div>
-
-        {ctgopen && (
-          <div
-            style={{
-              position: "absolute",
-              top: "55px",
-              left: "-5px",
-              width: "max-content",
-              display: "grid",
-              gridTemplateColumns: "repeat(5, max-content)",
-              gap: "20px",
-              alignItems: "center",
-              backgroundColor: "#ffffff",
-              boxShadow: "0 4px 15px rgba(0, 0, 0, 0.12)",
-              border: "1px solid #eeeeee",
-              borderRadius: "15px",
-              padding: "15px",
-              zIndex: 1000,
-            }}
-            onMouseLeave={() => {
-              setctgopen(false);
-            }}
-          >
-            {dropdownCategories.map((item) => (
-              <button style={{ backgroundColor: "transparent", border: "none" }} key={item}>
-                <p
-                  style={{
-                    padding: "8px 12px",
-                    cursor: "pointer",
-                    backgroundColor: "white",
-                    borderRadius: "10px",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = "#e5e2e2";
-                    e.currentTarget.style.color = "#08cc50";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = "white";
-                    e.currentTarget.style.color = "black";
-                  }}
-                  key={item}
-                >
-                  {item}
-                </p>
-              </button>
+            View all categories
+          </Link>
+          <div className="category-menu__grid">
+            {categories.map((category) => (
+              <Link
+                to={categoryPathFor(category.name)}
+                key={category.id}
+                onClick={() => setIsOpen(false)}
+              >
+                <span aria-hidden="true">{category.icon}</span>
+                {category.name}
+              </Link>
             ))}
           </div>
-        )}
-      </div>
-    </>
+        </div>
+      )}
+    </div>
   );
 };
 
-const MemoizedDropDownButton = memo(DropDown_btn);
-
-export default MemoizedDropDownButton;
+export default memo(DropDown_btn);

@@ -5,6 +5,7 @@ import {
   FiShield,
   FiTruck,
 } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import "./Checkout_Components.css";
 
 export const AddressCard = ({ address, selected = false }) => {
@@ -127,10 +128,10 @@ export const OrderSummary = ({ items, summary }) => (
       <strong>{summary.payableAmount}</strong>
     </div>
 
-    <button type="button" className="checkout-summary__place-order">
+    <Link to="/order-success" className="checkout-summary__place-order">
       Place Order
       <FiChevronRight aria-hidden="true" />
-    </button>
+    </Link>
     <p className="checkout-summary__secure">
       <FiShield aria-hidden="true" />
       Secure checkout · Order preview only

@@ -1,12 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaTwitter,
-  FaHeadset,
-  FaEnvelope,
-  FaLocationDot,
-} from "react-icons/fa6";
+import { FaHeadset, FaEnvelope, FaLocationDot } from "react-icons/fa6";
 import "./Footer.css";
 
 const currentYear = new Date().getFullYear();
@@ -24,34 +17,36 @@ const Footer = () => {
             delivered quickly to your doorstep.
           </p>
 
-          <div className="footer__social">
-            <a href="#" aria-label="Facebook"><FaFacebookF /></a>
-            <a href="#" aria-label="Instagram"><FaInstagram /></a>
-            <a href="#" aria-label="Twitter"><FaTwitter /></a>
-          </div>
         </div>
 
         <div className="footer__column">
           <h3>Quick Links</h3>
           <Link to="/">Home</Link>
+          <Link to="/categories">Shop by Category</Link>
+          <Link to="/search">Search Products</Link>
+          <Link to="/cart">View Cart</Link>
           <Link to="/offers">Offers</Link>
+          <Link to="/wishlist">Wishlist</Link>
+          <Link to="/account">My Account</Link>
+          <Link to="/login">Login / Register</Link>
           <Link to="/about">About Us</Link>
-          <Link to="/contact">Contact</Link>
         </div>
 
         <div className="footer__column">
           <h3>Customer Service</h3>
           <Link to="/help">Help Center</Link>
-          <Link to="/track-order">Track Order</Link>
-          <Link to="/delivery">Delivery Information</Link>
-          <Link to="/returns">Returns & Refunds</Link>
+          <Link to="/orders">Track Order / My Orders</Link>
+          <Link to="/help#delivery-info">Delivery Information</Link>
+          <Link to="/help#returns">Returns &amp; Refunds</Link>
+          <Link to="/contact">Contact Us</Link>
           <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms &amp; Conditions</Link>
         </div>
 
         <div className="footer__column footer__contact">
           <h3>Contact Us</h3>
-          <p><FaHeadset /> <span>+91 98765 43210</span></p>
-          <p><FaEnvelope /> <span>support@subhmart.com</span></p>
+          <p><FaHeadset /> <a href="tel:+919876543210">+91 98765 43210</a></p>
+          <p><FaEnvelope /> <a href="mailto:support@subhmart.com">support@subhmart.com</a></p>
           <p><FaLocationDot /> <span>New Delhi, India</span></p>
         </div>
       </div>

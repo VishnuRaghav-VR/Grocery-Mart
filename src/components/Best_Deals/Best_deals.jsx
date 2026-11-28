@@ -1,20 +1,15 @@
 import "./Best_deals.css";
 import { Link } from "react-router-dom";
 import { AiOutlineShoppingCart } from "react-icons/ai";
-import { useState } from "react";
 import { bestDeals } from "../../data/data";
 
-const Best_deals = () => {
-
-  const [cart, setCart] = useState([]);
-
-
+const Best_deals = ({ onOpenCart }) => {
   return (
     <>
       <div className="best-deals__content">
         <div className="best-deals__header">
           <h2>🔥 Best Deals for You 🔥</h2>
-          <Link to="/best-deals" className="view-all-link">
+          <Link to="/offers" className="view-all-link">
             View All →
           </Link>
         </div>
@@ -47,11 +42,9 @@ const Best_deals = () => {
                     </p>
                   </Link>
                   <button
+                    type="button"
                     className="best-deals__card-button"
-                    onClick={() => {
-                      setCart([...cart, deal]);
-                      alert(`Added ${deal.name} to cart!`);
-                    }}
+                    onClick={onOpenCart}
                   >
                     <AiOutlineShoppingCart size={20} />
                     Add to Cart

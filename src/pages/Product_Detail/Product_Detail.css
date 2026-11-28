@@ -23,6 +23,10 @@
   font-size: 15px;
 }
 
+.product-detail__breadcrumb a:hover {
+  color: var(--primary);
+}
+
 .product-detail__breadcrumb li:last-child {
   color: var(--text-primary);
   font-weight: var(--font-weight-medium);
@@ -264,6 +268,13 @@
   border: 1px solid var(--primary);
   background: var(--bg-card);
   color: var(--primary);
+}
+
+.product-detail__add:disabled {
+  border-color: var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: not-allowed;
 }
 
 .product-detail__wishlist {

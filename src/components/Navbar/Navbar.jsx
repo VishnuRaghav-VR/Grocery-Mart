@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoMdSearch } from "react-icons/io";
+import { FiHeart, FiPackage } from "react-icons/fi";
 import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
 import Input from "../Input/Input";
 import { memo, useState } from "react";
@@ -20,7 +21,7 @@ const Navbar = ({ onOpenCart }) => {
   };
 
   return (
-    <nav className="main-nav">
+    <nav className="main-nav" aria-label="Main navigation">
       <div className="main-nav__brand-row">
         <NavLink to={"/"}>
           <span className="logo">Subh-Mart</span>
@@ -61,6 +62,12 @@ const Navbar = ({ onOpenCart }) => {
         </div>
 
         <div className="span-2-btn">
+          <NavLink to="/wishlist" aria-label="Wishlist">
+            <FiHeart size={25} />
+          </NavLink>
+          <NavLink to="/orders" aria-label="My Orders">
+            <FiPackage size={25} />
+          </NavLink>
           <NavLink to="/account" aria-label="Account">
             <RiAccountCircleLine size={30} />
           </NavLink>
@@ -82,6 +89,12 @@ const Navbar = ({ onOpenCart }) => {
           onChange={handleSearchChange}
           onFocus={openSearchPage}
         />
+      </div>
+      <div className="main-nav__mobile-links" aria-label="Quick links">
+        <DropDown_btn compact />
+        <NavLink to="/offers">Offers</NavLink>
+        <NavLink to="/orders">My Orders</NavLink>
+        <NavLink to="/wishlist">Wishlist</NavLink>
       </div>
     </nav>
   );

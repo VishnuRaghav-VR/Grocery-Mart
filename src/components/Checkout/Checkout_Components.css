@@ -338,6 +338,7 @@
   background: var(--primary);
   color: var(--text-inverse);
   font-weight: var(--font-weight-semibold);
+  text-decoration: none;
   transition: background-color var(--transition-fast);
 }
 
