@@ -1,50 +1,16 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { FiMinus, FiPlus, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { EmptyState } from "../../components/Customer_UI/Customer_UI";
 import "./Cart.css";
 
-const previewItems = [
-  {
-    id: 0,
-    name: "Full Cream Milk",
-    size: "500 ml",
-    price: 38,
-    quantity: 2,
-    image:
-      "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=160&q=80",
-  },
-  {
-    id: 1,
-    name: "Fresh Red Apples",
-    size: "4 pcs",
-    price: 120,
-    quantity: 1,
-    image:
-      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=160&q=80",
-  },
-  {
-    id: 2,
-    name: "Whole Wheat Bread",
-    size: "400 g",
-    price: 45,
-    quantity: 1,
-    image:
-      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=160&q=80",
-  },
-];
-
-const previewSummary = {
-  itemTotal: 0,
-  deliveryCharge: 0,
-  handlingCharge: 0,
-};
-
 const Cart = ({
   isOpen,
   onClose,
   onProceedToCheckout,
-  items = previewItems,
+  items,
+  onRemoveItem,
+  onChangeQuantity,
 }) => {
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -63,33 +29,27 @@ const Cart = ({
     };
   }, [isOpen, onClose]);
 
-  const [updatedItems, setUpdatedItems] = useState(items);
-
-  const removeItem = (itemId) => {
-    // Implement the logic to remove the item from the cart
-    const newItems = updatedItems.filter((item) => item.id !== itemId);
-    setUpdatedItems(newItems);
-  };
-
   const itemTotal = useMemo(() => {
-    return updatedItems.reduce(
-      (total, item) => total + item.price * item.quantity,
+    const total = items.reduce(
+      (sum, item) => sum + item.priceAmount * item.quantity,
       0,
     );
-  }, [updatedItems]);
+    return Number(total.toFixed(2));
+  }, [items]);
+
   const deliveryCharge = useMemo(() => {
-    return updatedItems.length > 0 ? 50 : 0; // Example: flat delivery charge of 50 if there are items in the cart
-  }, [updatedItems]);
+    return items.length > 0 ? 50 : 0; // Example: flat delivery charge of 50 if there are items in the cart
+  }, [items]);
   const handlingCharge = useMemo(() => {
-    return updatedItems.length > 0 ? 20 : 0; // Example: flat handling charge of 20 if there are items in the cart
-  }, [updatedItems]);
-  const finalTotal = useMemo(() => {
+    return items.length > 0 ? 20 : 0; // Example: flat handling charge of 20 if there are items in the cart
+  }, [items]);
+  let finalTotal = useMemo(() => {
     return (
       itemTotal + deliveryCharge + handlingCharge
     );
   }, [itemTotal, deliveryCharge, handlingCharge]);
 
-
+  finalTotal = itemTotal.toFixed(2);
 
   return (
     <div className={`cart-drawer${isOpen ? " cart-drawer--open" : ""}`}>
@@ -124,8 +84,8 @@ const Cart = ({
         </header>
 
         <div className="cart-drawer__items">
-          {updatedItems.length > 0 ? (
-            updatedItems.map((item) => (
+          {items.length > 0 ? (
+            items.map((item) => (
               <article className="cart-item" key={item.id}>
                 <img
                   className="cart-item__image"
@@ -145,16 +105,7 @@ const Cart = ({
                       aria-label={`Decrease ${item.name}`}
                       onClick={() => {
                         if (item.quantity > 1) {
-                          const newItems = updatedItems.map((cartItem) => {
-                            if (cartItem.id === item.id) {
-                              return {
-                                ...cartItem,
-                                quantity: cartItem.quantity - 1,
-                              };
-                            }
-                            return cartItem;
-                          });
-                          setUpdatedItems(newItems);
+                          onChangeQuantity(item.id, -1);
                         }
                       }}
                     >
@@ -165,16 +116,7 @@ const Cart = ({
                       type="button"
                       aria-label={`Increase ${item.name}`}
                       onClick={() => {
-                        const newItems = updatedItems.map((cartItem) => {
-                          if (cartItem.id === item.id) {
-                            return {
-                              ...cartItem,
-                              quantity: cartItem.quantity + 1,
-                            };
-                          }
-                          return cartItem;
-                        });
-                        setUpdatedItems(newItems);
+                        onChangeQuantity(item.id, 1);
                       }}
                     >
                       <FiPlus aria-hidden="true" />
@@ -185,7 +127,7 @@ const Cart = ({
                   type="button"
                   className="cart-item__remove"
                   aria-label={`Remove ${item.name}`}
-                  onClick={() => removeItem(item.id)}
+                  onClick={() => onRemoveItem(item.id)}
                 >
                   <FiTrash2 aria-hidden="true" />
                 </button>
@@ -201,7 +143,7 @@ const Cart = ({
         </div>
 
         <footer className="cart-drawer__footer">
-          {updatedItems.length > 0 && (
+          {items.length > 0 && (
             <>
               <div className="cart-drawer__summary">
                 <div>
@@ -233,7 +175,7 @@ const Cart = ({
           )}
           <p className="cart-drawer__preview-note">
             <FiShoppingBag aria-hidden="true" />
-            Cart preview only
+            Cart saved on this device
           </p>
         </footer>
       </aside>

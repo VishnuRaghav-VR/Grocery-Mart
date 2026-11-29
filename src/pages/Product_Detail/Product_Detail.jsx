@@ -18,6 +18,7 @@ import {
   categoryPathFor,
   productSections,
 } from "../../data/data";
+import { useCart } from "../../contexts/useCart";
 import "./Product_Detail.css";
 
 const previewProduct = {
@@ -60,8 +61,8 @@ const Product_Detail = ({
   product: productProp,
   products = relatedProducts,
   isLoading = false,
-  onOpenCart,
 }) => {
+  const { addToCart } = useCart();
   const location = useLocation();
   const { productId } = useParams();
   const routeProduct = [
@@ -199,7 +200,7 @@ const Product_Detail = ({
               <button
                 type="button"
                 className="product-detail__add"
-                onClick={onOpenCart}
+                onClick={() => addToCart(product)}
               >
                 <FiTruck aria-hidden="true" />
                 Add to Cart

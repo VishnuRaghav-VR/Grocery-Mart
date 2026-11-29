@@ -1,5 +1,5 @@
 import Navbar from "./components/Navbar/Navbar";
-import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import Search from "./pages/Search/Search";
 import Shop_Category from "./pages/Shop/Shop_Category";
@@ -29,10 +29,11 @@ import {
   RegisterPage,
   ResetPasswordPage,
 } from "./pages/Auth/Auth_Pages";
+import { useCart } from "./contexts/useCart";
 
 function App() {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const { items, removeFromCart, changeQuantity } = useCart();
   const [isCartOpen, setIsCartOpen] = useState(false);
   const isAuthPage = [
     "/login",
@@ -44,8 +45,10 @@ function App() {
 
   const closeCart = useCallback(() => {
     setIsCartOpen(false);
-    if (pathname === "/cart") navigate("/", { replace: true });
-  }, [navigate, pathname]);
+  }, []);
+  const openCart = useCallback(() => {
+    setIsCartOpen(true);
+  }, []);
 
   return (
     <>
@@ -53,30 +56,20 @@ function App() {
         <Top_Head />
       )}
       {!isAuthPage && (
-        <Navbar onOpenCart={() => setIsCartOpen(true)} />
+        <Navbar onOpenCart={openCart} />
       )}
       <main>
         <Routes>
-          <Route path="/" element={<Home onOpenCart={() => setIsCartOpen(true)} />} />
-          <Route
-            path="/cart"
-            element={<Home onOpenCart={() => setIsCartOpen(true)} />}
-          />
+          <Route path="/" element={<Home/>} />
           <Route path="/search" element={<Search />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/shop/:categorySlug" element={<Shop_Category />} />
+          <Route path="/product/:productId" element={<Product_Detail />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route
-            path="/shop/:categorySlug"
-            element={<Shop_Category onOpenCart={() => setIsCartOpen(true)} />}
+            path="/checkout"
+            element={<Checkout onOpenCart={openCart} />}
           />
-          <Route
-            path="/product/:productId"
-            element={<Product_Detail onOpenCart={() => setIsCartOpen(true)} />}
-          />
-          <Route
-            path="/wishlist"
-            element={<Wishlist onOpenCart={() => setIsCartOpen(true)} />}
-          />
-          <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-success" element={<Order_Success />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/track-order" element={<Orders />} />
@@ -87,14 +80,8 @@ function App() {
           <Route path="/verify-otp" element={<OtpPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
-          <Route
-            path="/offers"
-            element={<Offers onOpenCart={() => setIsCartOpen(true)} />}
-          />
-          <Route
-            path="/best-deals"
-            element={<Offers onOpenCart={() => setIsCartOpen(true)} />}
-          />
+          <Route path="/offers" element={<Offers />} />
+          <Route path="/best-deals" element={<Offers />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/help" element={<Help />} />
@@ -105,11 +92,14 @@ function App() {
           <Route path="*" element={<Not_Found />} />
         </Routes>
       </main>
-      {!isAuthPage && <Footer />}
+      {!isAuthPage && <Footer onOpenCart={openCart} />}
       <Cart
-        isOpen={isCartOpen || pathname === "/cart"}
+        isOpen={isCartOpen}
         onClose={closeCart}
         onProceedToCheckout={() => setIsCartOpen(false)}
+        items={items}
+        onRemoveItem={removeFromCart}
+        onChangeQuantity={changeQuantity}
       />
     </>
   );

@@ -9,7 +9,6 @@ import {
   FiPlus,
   FiSmartphone,
 } from "react-icons/fi";
-import { Link } from "react-router-dom";
 import {
   AddressCard,
   DeliverySlot,
@@ -139,6 +138,7 @@ const Checkout = ({
   items = previewItems,
   summary = previewSummary,
   isLoading = false,
+  onOpenCart,
 }) => {
   if (isLoading) return <LoadingSkeleton variant="checkout" count={3} />;
 
@@ -163,9 +163,13 @@ const Checkout = ({
               {step.state === "is-complete" ? <FiCheck aria-hidden="true" /> : index + 1}
             </span>
             {step.label === "Cart" ? (
-              <Link className="checkout-steps__label" to="/cart">
+              <button
+                type="button"
+                className="checkout-steps__label"
+                onClick={onOpenCart}
+              >
                 {step.label}
-              </Link>
+              </button>
             ) : (
               <span className="checkout-steps__label">{step.label}</span>
             )}

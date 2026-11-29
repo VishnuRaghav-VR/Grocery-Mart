@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { FiTag } from "react-icons/fi";
 import { bestDeals } from "../../data/data";
+import Cart_Quantity_Control from "../../components/Cart_Quantity_Control/Cart_Quantity_Control";
 import "./Offers.css";
 
-const Offers = ({ onOpenCart }) => (
-  <section className="offers-page">
+const Offers = () => {
+  return (
+    <section className="offers-page">
     <header className="offers-page__header">
       <span aria-hidden="true"><FiTag /></span>
       <p>Fresh picks, special prices</p>
@@ -30,14 +32,17 @@ const Offers = ({ onOpenCart }) => (
               <strong>{deal.price}</strong>
               <del>{deal.oldPrice}</del>
             </p>
-            <button type="button" onClick={onOpenCart}>
+            <Cart_Quantity_Control
+              product={{ ...deal, category: "Best Deals" }}
+            >
               Add to Cart
-            </button>
+            </Cart_Quantity_Control>
           </div>
         </article>
       ))}
     </div>
   </section>
-);
+  );
+};
 
 export default Offers;

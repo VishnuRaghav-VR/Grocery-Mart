@@ -4,7 +4,7 @@ import "./Footer.css";
 
 const currentYear = new Date().getFullYear();
 
-const Footer = () => {
+const Footer = ({ onOpenCart }) => {
   return (
     <footer className="footer">
       <div className="footer__content">
@@ -24,7 +24,9 @@ const Footer = () => {
           <Link to="/">Home</Link>
           <Link to="/categories">Shop by Category</Link>
           <Link to="/search">Search Products</Link>
-          <Link to="/cart">View Cart</Link>
+          <button type="button" className="footer__cart-button" onClick={onOpenCart}>
+            View Cart
+          </button>
           <Link to="/offers">Offers</Link>
           <Link to="/wishlist">Wishlist</Link>
           <Link to="/account">My Account</Link>

@@ -79,6 +79,20 @@
   color: var(--primary);
 }
 
+.footer__cart-button {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer__cart-button:hover {
+  color: var(--primary);
+}
+
 .footer__contact p {
   align-items: center;
   gap: 10px;

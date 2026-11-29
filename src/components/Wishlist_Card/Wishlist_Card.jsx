@@ -1,8 +1,9 @@
 import { FiCheckCircle, FiHeart, FiShoppingCart } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
 import "./Wishlist_Card.css";
 
-const WishlistCard = ({ product, onAddToCart, onRemove }) => (
+const WishlistCard = ({ product, onRemove }) => (
   <article className="wishlist-card">
     <div className="wishlist-card__image">
       <Link to={`/product/${product.id}`} state={{ product }}>
@@ -36,14 +37,14 @@ const WishlistCard = ({ product, onAddToCart, onRemove }) => (
           {product.stockStatus}
         </p>
       </Link>
-      <button
-        type="button"
-        className="wishlist-card__add"
-        onClick={() => onAddToCart(product)}
+      <Cart_Quantity_Control
+        product={product}
+        buttonClassName="wishlist-card__add"
+        controlClassName="cart-quantity-control--full"
       >
         <FiShoppingCart aria-hidden="true" />
         Add to Cart
-      </button>
+      </Cart_Quantity_Control>
     </div>
   </article>
 );

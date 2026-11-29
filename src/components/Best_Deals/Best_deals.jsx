@@ -2,8 +2,9 @@ import "./Best_deals.css";
 import { Link } from "react-router-dom";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { bestDeals } from "../../data/data";
+import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
 
-const Best_deals = ({ onOpenCart }) => {
+const Best_deals = () => {
   return (
     <>
       <div className="best-deals__content">
@@ -41,14 +42,14 @@ const Best_deals = ({ onOpenCart }) => {
                       {deal.price} <del>{deal.oldPrice}</del>
                     </p>
                   </Link>
-                  <button
-                    type="button"
-                    className="best-deals__card-button"
-                    onClick={onOpenCart}
+                  <Cart_Quantity_Control
+                    product={{ ...deal, category: "Best Deals" }}
+                    buttonClassName="best-deals__card-button"
+                    controlClassName="cart-quantity-control--wide"
                   >
                     <AiOutlineShoppingCart size={20} />
                     Add to Cart
-                  </button>
+                  </Cart_Quantity_Control>
                 </div>
               </div>
             ))}

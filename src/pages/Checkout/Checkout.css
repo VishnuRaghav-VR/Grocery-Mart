@@ -113,6 +113,11 @@
 .checkout-steps__label {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
 }
 
 .checkout-layout {

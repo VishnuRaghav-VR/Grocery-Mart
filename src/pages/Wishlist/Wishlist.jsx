@@ -10,7 +10,7 @@ import "./Wishlist.css";
 
 const previewWishlist = [
   {
-    id: 0,
+    id: "milk-cow",
     name: "Fresh Cow Milk",
     category: "Dairy, Bread & Eggs",
     image:
@@ -21,7 +21,7 @@ const previewWishlist = [
     stockStatus: "In stock",
   },
   {
-    id: 1,
+    id: "fruit-red-apples",
     name: "Red Apples",
     category: "Fruits & Vegetables",
     image:
@@ -32,7 +32,7 @@ const previewWishlist = [
     stockStatus: "In stock",
   },
   {
-    id: 2,
+    id: "fruit-bananas",
     name: "Fresh Bananas",
     category: "Fruits & Vegetables",
     image:
@@ -43,7 +43,7 @@ const previewWishlist = [
     stockStatus: "In stock",
   },
   {
-    id: 3,
+    id: "vegetable-tomatoes",
     name: "Farm Tomatoes",
     category: "Fruits & Vegetables",
     image:
@@ -55,23 +55,16 @@ const previewWishlist = [
   },
 ];
 
-const Wishlist = ({ products = previewWishlist, onOpenCart }) => {
+const Wishlist = ({ products = previewWishlist }) => {
   const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false);
   const [pendingRemovalId, setPendingRemovalId] = useState(null);
   const [updatedProducts, setUpdatedProducts] = useState(products);
-  const [addedToCart, setAddedToCart] = useState("");
 
   const removeProduct = (productId) => {
     setUpdatedProducts((prevProducts) =>
       prevProducts.filter((product) => product.id !== productId)
     );
   };
-
-  const handleAddToCart = (product) => {
-    setAddedToCart(product);
-    console.log(`Added ${product.name} to cart`);
-    onOpenCart();
-  }
 
   return (
     <section className="wishlist-page" aria-label="My Wishlist">
@@ -99,10 +92,6 @@ const Wishlist = ({ products = previewWishlist, onOpenCart }) => {
               <WishlistCard
                 key={product.id}
                 product={product}
-                onAddToCart={(product) => {
-                  handleAddToCart(product);
-                  onOpenCart()
-                }}
                 onRemove={() => {
                   setPendingRemovalId(product.id);
                   setIsRemoveDialogOpen(true);

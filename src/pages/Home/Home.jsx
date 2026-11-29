@@ -22,7 +22,7 @@ const mobileCategoryGroups = [
   ),
 }));
 
-const Home = ({ onOpenCart }) => {
+const Home = () => {
   return (
     <>
       <div className="home-container">
@@ -86,7 +86,7 @@ const Home = ({ onOpenCart }) => {
 
         {/* this is best deals section */}
         <section className="best-deals-section">
-          <Best_deals onOpenCart={onOpenCart} />
+          <Best_deals />
         </section>
 
         {productSections.map((section) => (
@@ -95,7 +95,6 @@ const Home = ({ onOpenCart }) => {
             title={section.title}
             products={section.products}
             categoryPath={section.categoryPath}
-            onAddToCart={onOpenCart}
           />
         ))}
       </div>

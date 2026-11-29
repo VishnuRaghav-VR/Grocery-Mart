@@ -1,13 +1,13 @@
 import { memo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FaChevronLeft, FaChevronRight, FaRegClock } from "react-icons/fa";
+import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
 import "./Product_section.css";
 
 const Product_Section = memo(({
   title,
   products,
   categoryPath,
-  onAddToCart,
 }) => {
   const productListRef = useRef(null);
   const visibleProducts = products.slice(0, 15);
@@ -71,13 +71,7 @@ const Product_Section = memo(({
                 >
                   <strong>{product.price}</strong>
                 </Link>
-                <button
-                  type="button"
-                  disabled={!onAddToCart}
-                  onClick={() => onAddToCart?.(product)}
-                >
-                  ADD
-                </button>
+                <Cart_Quantity_Control product={product} />
               </div>
             </article>
           ))}

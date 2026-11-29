@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from "react";
+import { memo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { FiChevronRight } from "react-icons/fi";
 import Input from "../../components/Input/Input";
@@ -9,8 +9,9 @@ import {
   productSections,
 } from "../../data/data";
 import "./Shop_Category.css";
+import Cart_Quantity_Control from "../../components/Cart_Quantity_Control/Cart_Quantity_Control";
 
-const ShopProductCard = memo(({ product, category, onAddToCart }) => (
+const ShopProductCard = memo(({ product, category }) => (
   <article className="shop-category-page__card">
     <Link
       className="shop-category-page__card-link"
@@ -29,14 +30,14 @@ const ShopProductCard = memo(({ product, category, onAddToCart }) => (
       >
         <strong>{product.price}</strong>
       </Link>
-      <button type="button" onClick={() => onAddToCart(product)}>
-        Add to Cart
-      </button>
+      <Cart_Quantity_Control
+        product={{ ...product, category }}
+      />
     </div>
   </article>
 ));
 
-const Shop_Category = ({ onOpenCart }) => {
+const Shop_Category = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const { categorySlug } = useParams();
   const { state } = useLocation();
@@ -56,7 +57,6 @@ const Shop_Category = ({ onOpenCart }) => {
   const products = Array.isArray(state?.products)
     ? state.products
     : section?.products || [];
-  const handleAddToCart = useCallback(() => onOpenCart?.(), [onOpenCart]);
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
   );
@@ -89,7 +89,6 @@ const Shop_Category = ({ onOpenCart }) => {
               key={product.id ?? `${product.name}-${index}`}
               product={product}
               category={title}
-              onAddToCart={handleAddToCart}
             />
           ))}
         </div>
