@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { FiMinus, FiPlus, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { EmptyState } from "../../components/Customer_UI/Customer_UI";
@@ -6,28 +6,28 @@ import "./Cart.css";
 
 const previewItems = [
   {
-    id: "milk",
+    id: 0,
     name: "Full Cream Milk",
     size: "500 ml",
-    price: "₹38",
+    price: 38,
     quantity: 2,
     image:
       "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=160&q=80",
   },
   {
-    id: "apples",
+    id: 1,
     name: "Fresh Red Apples",
     size: "4 pcs",
-    price: "₹120",
+    price: 120,
     quantity: 1,
     image:
       "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=160&q=80",
   },
   {
-    id: "bread",
+    id: 2,
     name: "Whole Wheat Bread",
     size: "400 g",
-    price: "₹45",
+    price: 45,
     quantity: 1,
     image:
       "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=160&q=80",
@@ -35,10 +35,9 @@ const previewItems = [
 ];
 
 const previewSummary = {
-  itemTotal: "₹241",
-  deliveryCharge: "₹25",
-  handlingCharge: "₹5",
-  finalTotal: "₹271",
+  itemTotal: 0,
+  deliveryCharge: 0,
+  handlingCharge: 0,
 };
 
 const Cart = ({
@@ -64,6 +63,32 @@ const Cart = ({
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
+
+  const [updatedItems, setUpdatedItems] = useState(items);
+
+  const removeItem = (itemId) => {
+    // Implement the logic to remove the item from the cart
+    const newItems = updatedItems.filter((item) => item.id !== itemId);
+    setUpdatedItems(newItems);
+  };
+
+  const itemTotal = useMemo(() => {
+    return updatedItems.reduce(
+      (total, item) => total + item.price * item.quantity,
+      0,
+    );
+  }, [updatedItems]);
+  const deliveryCharge = useMemo(() => {
+    return updatedItems.length > 0 ? 50 : 0; // Example: flat delivery charge of 50 if there are items in the cart
+  }, [updatedItems]);
+  const handlingCharge = useMemo(() => {
+    return updatedItems.length > 0 ? 20 : 0; // Example: flat handling charge of 20 if there are items in the cart
+  }, [updatedItems]);
+  const finalTotal = useMemo(() => {
+    return (
+      itemTotal + deliveryCharge + handlingCharge
+    );
+  }, [itemTotal, deliveryCharge, handlingCharge]);
 
   return (
     <div className={`cart-drawer${isOpen ? " cart-drawer--open" : ""}`}>
@@ -98,39 +123,74 @@ const Cart = ({
         </header>
 
         <div className="cart-drawer__items">
-          {items.length > 0 ? items.map((item) => (
-            <article className="cart-item" key={item.id}>
-              <img
-                className="cart-item__image"
-                src={item.image}
-                alt={item.name}
-              />
-              <div className="cart-item__details">
-                <h3>{item.name}</h3>
-                <p className="cart-item__size">{item.size}</p>
-                <strong className="cart-item__price">{item.price}</strong>
-                <div
-                  className="cart-item__quantity"
-                  aria-label={`Quantity: ${item.quantity}`}
-                >
-                  <button type="button" aria-label={`Decrease ${item.name}`}>
-                    <FiMinus aria-hidden="true" />
-                  </button>
-                  <span>{item.quantity}</span>
-                  <button type="button" aria-label={`Increase ${item.name}`}>
-                    <FiPlus aria-hidden="true" />
-                  </button>
+          {updatedItems.length > 0 ? (
+            updatedItems.map((item) => (
+              <article className="cart-item" key={item.id}>
+                <img
+                  className="cart-item__image"
+                  src={item.image}
+                  alt={item.name}
+                />
+                <div className="cart-item__details">
+                  <h3>{item.name}</h3>
+                  <p className="cart-item__size">{item.size}</p>
+                  <strong className="cart-item__price">{item.price}</strong>
+                  <div
+                    className="cart-item__quantity"
+                    aria-label={`Quantity: ${item.quantity}`}
+                  >
+                    <button
+                      type="button"
+                      aria-label={`Decrease ${item.name}`}
+                      onClick={() => {
+                        if (item.quantity > 1) {
+                          const newItems = updatedItems.map((cartItem) => {
+                            if (cartItem.id === item.id) {
+                              return {
+                                ...cartItem,
+                                quantity: cartItem.quantity - 1,
+                              };
+                            }
+                            return cartItem;
+                          });
+                          setUpdatedItems(newItems);
+                        }
+                      }}
+                    >
+                      <FiMinus aria-hidden="true" />
+                    </button>
+                    <span>{item.quantity}</span>
+                    <button
+                      type="button"
+                      aria-label={`Increase ${item.name}`}
+                      onClick={() => {
+                        const newItems = updatedItems.map((cartItem) => {
+                          if (cartItem.id === item.id) {
+                            return {
+                              ...cartItem,
+                              quantity: cartItem.quantity + 1,
+                            };
+                          }
+                          return cartItem;
+                        });
+                        setUpdatedItems(newItems);
+                      }}
+                    >
+                      <FiPlus aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <button
-                type="button"
-                className="cart-item__remove"
-                aria-label={`Remove ${item.name}`}
-              >
-                <FiTrash2 aria-hidden="true" />
-              </button>
-            </article>
-          )) : (
+                <button
+                  type="button"
+                  className="cart-item__remove"
+                  aria-label={`Remove ${item.name}`}
+                  onClick={() => removeItem(item.id)}
+                >
+                  <FiTrash2 aria-hidden="true" />
+                </button>
+              </article>
+            ))
+          ) : (
             <EmptyState
               type="cart"
               actionLabel="Browse Categories"
@@ -140,34 +200,34 @@ const Cart = ({
         </div>
 
         <footer className="cart-drawer__footer">
-          {items.length > 0 && (
+          {updatedItems.length > 0 && (
             <>
-          <div className="cart-drawer__summary">
-            <div>
-              <span>Item total</span>
-              <span>{summary.itemTotal}</span>
-            </div>
-            <div>
-              <span>Delivery charge</span>
-              <span>{summary.deliveryCharge}</span>
-            </div>
-            <div>
-              <span>Handling charge</span>
-              <span>{summary.handlingCharge}</span>
-            </div>
-            <div className="cart-drawer__total">
-              <strong>Final total</strong>
-              <strong>{summary.finalTotal}</strong>
-            </div>
-          </div>
-          <Link
-            to="/checkout"
-            className="cart-drawer__buy"
-            onClick={onProceedToCheckout}
-          >
-            <span>Proceed to Checkout</span>
-            <span>{summary.finalTotal}</span>
-          </Link>
+              <div className="cart-drawer__summary">
+                <div>
+                  <span>Item total</span>
+                  <span>{"₹" + itemTotal}</span>
+                </div>
+                <div>
+                  <span>Delivery charge</span>
+                  <span>{"₹" + deliveryCharge}</span>
+                </div>
+                <div>
+                  <span>Handling charge</span>
+                  <span>{"₹" + handlingCharge}</span>
+                </div>
+                <div className="cart-drawer__total">
+                  <strong>Final total</strong>
+                  <strong>{"₹" + finalTotal}</strong>
+                </div>
+              </div>
+              <Link
+                to="/checkout"
+                className="cart-drawer__buy"
+                onClick={onProceedToCheckout}
+              >
+                <span>Proceed to Checkout</span>
+                <span>{"₹" + finalTotal}</span>
+              </Link>
             </>
           )}
           <p className="cart-drawer__preview-note">
