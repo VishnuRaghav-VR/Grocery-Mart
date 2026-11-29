@@ -10,7 +10,7 @@ import "./Wishlist.css";
 
 const previewWishlist = [
   {
-    id: "milk-cow",
+    id: 0,
     name: "Fresh Cow Milk",
     category: "Dairy, Bread & Eggs",
     image:
@@ -21,7 +21,7 @@ const previewWishlist = [
     stockStatus: "In stock",
   },
   {
-    id: "fruit-red-apples",
+    id: 1,
     name: "Red Apples",
     category: "Fruits & Vegetables",
     image:
@@ -32,7 +32,7 @@ const previewWishlist = [
     stockStatus: "In stock",
   },
   {
-    id: "fruit-bananas",
+    id: 2,
     name: "Fresh Bananas",
     category: "Fruits & Vegetables",
     image:
@@ -43,7 +43,7 @@ const previewWishlist = [
     stockStatus: "In stock",
   },
   {
-    id: "vegetable-tomatoes",
+    id: 3,
     name: "Farm Tomatoes",
     category: "Fruits & Vegetables",
     image:
@@ -57,6 +57,21 @@ const previewWishlist = [
 
 const Wishlist = ({ products = previewWishlist, onOpenCart }) => {
   const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false);
+  const [pendingRemovalId, setPendingRemovalId] = useState(null);
+  const [updatedProducts, setUpdatedProducts] = useState(products);
+  const [addedToCart, setAddedToCart] = useState("");
+
+  const removeProduct = (productId) => {
+    setUpdatedProducts((prevProducts) =>
+      prevProducts.filter((product) => product.id !== productId)
+    );
+  };
+
+  const handleAddToCart = (product) => {
+    setAddedToCart(product);
+    console.log(`Added ${product.name} to cart`);
+    onOpenCart();
+  }
 
   return (
     <section className="wishlist-page" aria-label="My Wishlist">
@@ -71,21 +86,27 @@ const Wishlist = ({ products = previewWishlist, onOpenCart }) => {
           </div>
         </div>
         <span className="wishlist-page__count">
-          {products.length} {products.length === 1 ? "item" : "items"}
+          {updatedProducts.length} {updatedProducts.length === 1 ? "item" : "items"}
         </span>
       </header>
 
-      {products.length > 0 ? (
+      {updatedProducts.length > 0 ? (
         <div className="wishlist-page__grid">
-          {products.map((product) =>
+          {updatedProducts.map((product) =>
             product.stockStatus === "Out of stock" ? (
               <OutOfStockCard key={product.id} product={product} />
             ) : (
               <WishlistCard
                 key={product.id}
                 product={product}
-                onAddToCart={onOpenCart}
-                onRemove={() => setIsRemoveDialogOpen(true)}
+                onAddToCart={(product) => {
+                  handleAddToCart(product);
+                  onOpenCart()
+                }}
+                onRemove={() => {
+                  setPendingRemovalId(product.id);
+                  setIsRemoveDialogOpen(true);
+                }}
               />
             ),
           )}
@@ -103,7 +124,10 @@ const Wishlist = ({ products = previewWishlist, onOpenCart }) => {
         message="This is a preview confirmation. Your saved items will not change."
         confirmLabel="Remove item"
         onClose={() => setIsRemoveDialogOpen(false)}
-        onConfirm={() => setIsRemoveDialogOpen(false)}
+        onConfirm={() => {
+          setIsRemoveDialogOpen(false);
+          removeProduct(pendingRemovalId);
+        }}
       />
     </section>
   );

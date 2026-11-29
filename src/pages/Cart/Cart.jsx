@@ -45,7 +45,6 @@ const Cart = ({
   onClose,
   onProceedToCheckout,
   items = previewItems,
-  summary = previewSummary,
 }) => {
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -89,6 +88,8 @@ const Cart = ({
       itemTotal + deliveryCharge + handlingCharge
     );
   }, [itemTotal, deliveryCharge, handlingCharge]);
+
+
 
   return (
     <div className={`cart-drawer${isOpen ? " cart-drawer--open" : ""}`}>

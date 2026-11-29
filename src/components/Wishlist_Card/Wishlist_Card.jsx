@@ -39,7 +39,7 @@ const WishlistCard = ({ product, onAddToCart, onRemove }) => (
       <button
         type="button"
         className="wishlist-card__add"
-        onClick={onAddToCart}
+        onClick={() => onAddToCart(product)}
       >
         <FiShoppingCart aria-hidden="true" />
         Add to Cart
