@@ -27,7 +27,7 @@ def create_product(
     return product
 
 
-@router.post("/{product_id}", response_model=ProductResponse, status_code=201)
+@router.patch("/{product_id}", response_model=ProductResponse, status_code=201)
 def update_product(
     product_id: int,
     product_data: ProductUpdate,
@@ -40,7 +40,7 @@ def update_product(
     if not product:
         raise HTTPException(
             status_code=404,
-            message = "Product not found"
+            detail = "Product not found"
         )
 
     product.name = product_data.name

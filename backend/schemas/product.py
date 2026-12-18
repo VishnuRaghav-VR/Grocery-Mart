@@ -30,10 +30,10 @@ class ProductResponse(BaseModel):
 
 
 class ProductUpdate(BaseModel):
-    name: str | None = None
-    category: str | None = None
-    price: Decimal | None = None
-    old_price: Decimal | None = None
-    image_url: str | None = None
-    description: str | None = None
-    stock: int | None = None
+    name: str | None 
+    category: str | None 
+    price: Decimal | None 
+    old_price: Decimal | None 
+    image_url: str | None 
+    description: str | None 
+    stock: int | None 
