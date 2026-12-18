@@ -68,6 +68,7 @@ const Cart = ({
         aria-labelledby="cart-drawer-title"
         inert={!isOpen}
       >
+        {/* Drawer title and close action */}
         <header className="cart-drawer__header">
           <div>
             <h2 id="cart-drawer-title">Your Cart</h2>
@@ -83,6 +84,7 @@ const Cart = ({
           </button>
         </header>
 
+        {/* Cart line items, or the empty-cart prompt */}
         <div className="cart-drawer__items">
           {items.length > 0 ? (
             items.map((item) => (
@@ -142,6 +144,7 @@ const Cart = ({
           )}
         </div>
 
+        {/* Charges and checkout action */}
         <footer className="cart-drawer__footer">
           {items.length > 0 && (
             <>

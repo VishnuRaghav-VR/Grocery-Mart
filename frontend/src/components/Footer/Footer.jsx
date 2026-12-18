@@ -8,6 +8,7 @@ const Footer = ({ onOpenCart }) => {
   return (
     <footer className="footer">
       <div className="footer__content">
+        {/* Store identity and short introduction */}
         <div className="footer__brand">
           <Link to="/" className="footer__logo">
             <span>🌿</span> Subh-Mart
@@ -19,6 +20,7 @@ const Footer = ({ onOpenCart }) => {
 
         </div>
 
+        {/* Main shopping and account links */}
         <div className="footer__column">
           <h3>Quick Links</h3>
           <Link to="/">Home</Link>
@@ -34,6 +36,7 @@ const Footer = ({ onOpenCart }) => {
           <Link to="/about">About Us</Link>
         </div>
 
+        {/* Help, delivery, returns, and policy links */}
         <div className="footer__column">
           <h3>Customer Service</h3>
           <Link to="/help">Help Center</Link>
@@ -45,6 +48,7 @@ const Footer = ({ onOpenCart }) => {
           <Link to="/terms">Terms &amp; Conditions</Link>
         </div>
 
+        {/* Customer contact details */}
         <div className="footer__column footer__contact">
           <h3>Contact Us</h3>
           <p><FaHeadset /> <a href="tel:+919876543210">+91 98765 43210</a></p>
@@ -53,6 +57,7 @@ const Footer = ({ onOpenCart }) => {
         </div>
       </div>
 
+      {/* Copyright and footer tagline */}
       <div className="footer__bottom">
         <p>© {currentYear} Subh-Mart. All rights reserved.</p>
         <p>Freshness Delivered Daily 🌿</p>

@@ -10,22 +10,26 @@ from api.routes.products import router as products_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Ensure product tables exist before the API starts serving requests.
     Base.metadata.create_all(bind=engine)
     yield
 
 
 app = FastAPI(lifespan=lifespan)
 
+# Register product endpoints and allow requests from the local frontend.
 app.include_router(products_router)
 
+# Configure cross-origin access for the local frontend.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# Lightweight endpoint for checking database connectivity.
 @app.get("/api/health/db")
 def database_health():
     with engine.connect() as connection:

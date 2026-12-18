@@ -52,14 +52,17 @@ function App() {
 
   return (
     <>
+      {/* Store announcement and shared site navigation */}
       {pathname === "/" && (
         <Top_Head />
       )}
       {!isAuthPage && (
         <Navbar onOpenCart={openCart} />
       )}
+      {/* Page content is selected from the current URL */}
       <main>
         <Routes>
+          {/* Storefront and product discovery */}
           <Route path="/" element={<Home/>} />
           <Route path="/search" element={<Search />} />
           <Route path="/categories" element={<Categories />} />
@@ -68,20 +71,24 @@ function App() {
           <Route path="/wishlist" element={<Wishlist />} />
           <Route
             path="/checkout"
-            element={<Checkout onOpenCart={openCart} />}
+            element={<Checkout onOpenCart={openCart} items={items} />}
           />
+          {/* Order history and account pages */}
           <Route path="/order-success" element={<Order_Success />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/track-order" element={<Orders />} />
           <Route path="/orders/:orderId" element={<Order_Details />} />
           <Route path="/account" element={<Account />} />
+          {/* Sign-in and password recovery */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/verify-otp" element={<OtpPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
+          {/* Promotions and best deals */}
           <Route path="/offers" element={<Offers />} />
           <Route path="/best-deals" element={<Offers />} />
+          {/* Company information and customer support */}
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/help" element={<Help />} />
@@ -92,7 +99,9 @@ function App() {
           <Route path="*" element={<Not_Found />} />
         </Routes>
       </main>
+      {/* Shared footer is hidden on authentication screens */}
       {!isAuthPage && <Footer onOpenCart={openCart} />}
+      {/* Cart drawer stays available across routes */}
       <Cart
         isOpen={isCartOpen}
         onClose={closeCart}

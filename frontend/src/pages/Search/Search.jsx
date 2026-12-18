@@ -1,54 +1,41 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { IoMdSearch } from "react-icons/io";
 import Input from "../../components/Input/Input";
 import { EmptyState } from "../../components/Customer_UI/Customer_UI";
-import { bestDeals, productSections } from "../../data/data";
+import { getproducts } from "../../api/products";
 import "./Search.css";
-
-const searchableProducts = [];
-const seenProducts = new Set();
-
-const addSearchProduct = (product, category) => {
-  const key = [
-    product.name.toLowerCase(),
-    category.toLowerCase(),
-    product.size || "",
-    product.price || "",
-  ].join("|");
-  
-
-  if (!seenProducts.has(key)) {
-    seenProducts.add(key);
-    searchableProducts.push({ ...product, category });
-  }
-};
-
-productSections.forEach((section) => {
-  section.products.forEach((product) => {
-    addSearchProduct(product, section.title);
-  });
-});
-
-bestDeals.forEach((product) => {
-  addSearchProduct(product, "Best Deals");
-});
 
 const Search = () => {
   const location = useLocation();
   const [query, setQuery] = useState(location.state?.initialQuery || "");
+  const [products, setProducts] = useState([]);
   const normalizedQuery = query.trim().toLowerCase();
   const results = useMemo(
     () =>
       normalizedQuery
-        ? searchableProducts.filter((product) =>
+        ? products.filter((product) =>
             `${product.name} ${product.category} ${product.size || ""}`
               .toLowerCase()
               .includes(normalizedQuery),
           )
         : [],
-    [normalizedQuery],
+    [normalizedQuery, products],
   );
+
+  useEffect(() => {
+    let isActive = true;
+
+    getproducts()
+      .then((items) => {
+        if (isActive) setProducts(items);
+      })
+      .catch((error) => console.error("Error fetching products:", error));
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   return (
     <section className="search-page">

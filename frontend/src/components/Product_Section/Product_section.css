@@ -44,6 +44,15 @@
   display: none;
 }
 
+.product-section__empty {
+  flex: 1 0 260px;
+  display: grid;
+  min-height: 100px;
+  place-items: center;
+  color: #777;
+  font-size: 14px;
+}
+
 .product-section__card {
   flex: 0 0 181px;
   display: flex;

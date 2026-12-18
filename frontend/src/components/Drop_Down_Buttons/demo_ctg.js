@@ -1,1 +1,1 @@
-export { dropdownCategories as categories } from "../../data/data";
+export { dropdownCategories as categories } from "../../data/Data.js";

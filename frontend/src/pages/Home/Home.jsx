@@ -1,5 +1,5 @@
 import "./Home.css";
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Best_deals from "../../components/Best_Deals/Best_deals";
 import Benefits from "../../components/Benefits/Benefits";
@@ -8,24 +8,28 @@ import {
   categories,
   categoryPathFor,
   productSections,
-} from "../../data/data";
-
-const mobileCategoryGroups = [
-  { title: "Kitchen", categoryIds: [2, 6, 8, 9, 10, 11, 12] },
-  { title: "Fresh & Daily", categoryIds: [3, 13, 14] },
-  { title: "Snacks & Drinks", categoryIds: [1, 4, 5, 7] },
-  { title: "Home & Personal Care", categoryIds: [15, 16, 17, 18, 19, 20] },
-].map(({ title, categoryIds }) => ({
-  title,
-  categories: categories.filter((category) =>
-    categoryIds.includes(category.id),
-  ),
-}));
+} from "../../data/Data.js";
+import { getproducts } from "../../api/products";
 
 const Home = () => {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const fetchedProducts = await getproducts();
+        setProducts(fetchedProducts);
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      }
+    };
+
+    fetchProducts();
+  }, []);
   return (
     <>
       <div className="home-container">
+        {/* Main promotional banner */}
         <section className="hero">
           <div className="hero__content">
             <p>🌿 Fresh & Healthy</p>
@@ -37,11 +41,12 @@ const Home = () => {
           </div>
         </section>
 
+        {/* Store benefits and delivery highlights */}
         <section>
           <Benefits />
         </section>
 
-        {/* this is category section */}
+        {/* Browse every category while keeping product carousels focused on featured aisles. */}
         <section className="category-section" id="category-section">
           <div className="category__content">
             <h2>🌿 Shop by Category</h2>
@@ -50,7 +55,7 @@ const Home = () => {
             </Link>
           </div>
           <div className="category__container">
-            <div className="category__grid category__grid--desktop">
+            <div className="category__grid">
               {categories.map((category) => (
                 <Link to={categoryPathFor(category.name)} key={category.id}>
                   <div className="category__card">
@@ -62,41 +67,35 @@ const Home = () => {
                 </Link>
               ))}
             </div>
-            <div className="category-groups">
-              {mobileCategoryGroups.map((group) => (
-                <section className="category-group" key={group.title}>
-                  <h3>{group.title}</h3>
-                  <div className="category-group__grid">
-                    {group.categories.map((category) => (
-                      <Link to={categoryPathFor(category.name)} key={category.id}>
-                        <div className="category__card">
-                          <div className="category__icon" aria-hidden="true">
-                            {category.icon}
-                          </div>
-                          <h3>{category.name}</h3>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
           </div>
         </section>
 
-        {/* this is best deals section */}
-        <section className="best-deals-section">
-          <Best_deals />
-        </section>
+        {/* Current best deals */}
+        {products.some((product) => product.offer) && (
+          <section className="best-deals-section">
+            <Best_deals
+              products={products.filter((product) => product.offer)}
+            />
+          </section>
+        )}
 
-        {productSections.map((section) => (
-          <Product_Section
-            key={section.categoryPath}
-            title={section.title}
-            products={section.products}
-            categoryPath={section.categoryPath}
-          />
-        ))}
+        {/* Product carousels grouped by category */}
+        {productSections.map((section) => {
+          const sectionProducts = products.filter(
+            (product) =>
+              product.category?.trim().toLowerCase() ===
+              section.title.toLowerCase(),
+          );
+
+          return (
+            <Product_Section
+              key={section.categoryPath}
+              title={section.title}
+              products={sectionProducts}
+              categoryPath={section.categoryPath}
+            />
+          );
+        })}
       </div>
     </>
   );

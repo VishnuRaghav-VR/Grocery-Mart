@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { FiChevronRight } from "react-icons/fi";
 import Input from "../../components/Input/Input";
@@ -7,9 +7,10 @@ import {
   categories,
   categoryPathFor,
   productSections,
-} from "../../data/data";
+} from "../../data/Data.js";
 import "./Shop_Category.css";
 import Cart_Quantity_Control from "../../components/Cart_Quantity_Control/Cart_Quantity_Control";
+import { getproducts } from "../../api/products";
 
 const ShopProductCard = memo(({ product, category }) => (
   <article className="shop-category-page__card">
@@ -39,8 +40,23 @@ const ShopProductCard = memo(({ product, category }) => (
 
 const Shop_Category = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [apiProducts, setApiProducts] = useState([]);
   const { categorySlug } = useParams();
   const { state } = useLocation();
+  useEffect(() => {
+    let isActive = true;
+
+    getproducts()
+      .then((products) => {
+        if (isActive) setApiProducts(products);
+      })
+      .catch((error) => console.error("Error fetching products:", error));
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   const section = productSections.find(
     (item) => item.categoryPath.split("/").pop() === categorySlug,
   );
@@ -54,9 +70,13 @@ const Shop_Category = () => {
     categorySlug
       .replaceAll("-", " ")
       .replace(/\b\w/g, (letter) => letter.toUpperCase());
-  const products = Array.isArray(state?.products)
-    ? state.products
-    : section?.products || [];
+  const products =
+    state?.products?.length > 0
+      ? state.products
+      : apiProducts.filter(
+          (product) =>
+            categoryPathFor(product.category).split("/").pop() === categorySlug,
+        );
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
   );

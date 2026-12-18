@@ -47,6 +47,7 @@ const Order_Details = () => {
       </header>
 
       <div className="order-details-page__layout">
+        {/* Tracking timeline, purchased items, and delivery destination */}
         <div className="order-details-page__main">
           <section className="order-details-panel order-details-tracking">
             <header>
@@ -123,6 +124,7 @@ const Order_Details = () => {
           </section>
         </div>
 
+        {/* Payment details, bill totals, and support actions */}
         <aside className="order-details-page__aside">
           <section className="order-details-panel order-details-payment">
             <span className="order-details-panel__icon">
@@ -161,6 +163,7 @@ const Order_Details = () => {
         </aside>
       </div>
 
+      {/* Confirmation dialog and cancellation feedback */}
       <ConfirmationModal
         isOpen={isCancelDialogOpen}
         title="Cancel this order?"

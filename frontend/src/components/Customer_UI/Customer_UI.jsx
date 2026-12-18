@@ -56,6 +56,7 @@ const toastVariants = {
   info: { icon: FiInfo, label: "Information" },
 };
 
+// Loading placeholders and empty-result prompts shared across pages.
 export const LoadingSkeleton = ({ variant = "card", count = 3 }) => {
   if (variant === "product-detail") {
     return (
@@ -124,6 +125,7 @@ export const EmptyState = ({
   );
 };
 
+// Product card used when an item cannot currently be purchased.
 export const OutOfStockCard = ({ product }) => (
   <article className="customer-out-of-stock">
     <Link
@@ -144,6 +146,7 @@ export const OutOfStockCard = ({ product }) => (
   </article>
 );
 
+// Reusable notifications and customer confirmation/address dialogs.
 export const ToastSnackbar = ({
   type = "info",
   message,

@@ -8,6 +8,7 @@ from schemas.product import ProductCreate, ProductResponse, ProductUpdate
 router = APIRouter(prefix="/api/products", tags=["Products"])
 
 
+# Read product collections and individual product records.
 @router.get("", response_model=list[ProductResponse])
 def get_products(db: Session = Depends(get_db)):
     return db.query(Product).all()
@@ -23,6 +24,7 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
     return product
 
 
+# Create a product from validated request data.
 @router.post("", response_model=ProductResponse, status_code=201)
 def create_product(
     product_data: ProductCreate,
@@ -37,6 +39,7 @@ def create_product(
     return product
 
 
+# Apply only fields supplied in the partial update request.
 @router.patch("/{product_id}", response_model=ProductResponse)
 def update_product(
     product_id: int,
@@ -57,6 +60,7 @@ def update_product(
     return product
 
 
+# Remove a product record.
 @router.delete("/{product_id}")
 def delete_product(
     product_id: int,

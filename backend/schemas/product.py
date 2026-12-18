@@ -3,6 +3,7 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field
 
 
+# Validated request fields for creating a product.
 class ProductCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     category: str = Field(min_length=1, max_length=100)
@@ -15,6 +16,7 @@ class ProductCreate(BaseModel):
     stock: int = Field(default=0, ge=0)
 
 
+# Response shape returned by the product API.
 class ProductResponse(BaseModel):
     id: int
     name: str
@@ -28,6 +30,7 @@ class ProductResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# Optional fields accepted when partially updating a product.
 class ProductUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=100)
     category: str | None = Field(default=None, min_length=1, max_length=100)

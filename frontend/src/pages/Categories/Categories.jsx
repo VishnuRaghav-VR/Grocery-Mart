@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { categories, categoryPathFor } from "../../data/data";
+import { categories, categoryPathFor } from "../../data/Data.js";
 import "./Categories.css";
 
 const Categories = () => (

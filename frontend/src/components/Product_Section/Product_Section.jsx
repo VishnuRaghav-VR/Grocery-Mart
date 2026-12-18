@@ -1,4 +1,4 @@
-import { memo, useRef, useState,useEffect } from "react";
+import { memo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FaChevronLeft, FaChevronRight, FaRegClock } from "react-icons/fa";
 import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
@@ -6,7 +6,7 @@ import "./Product_section.css";
 
 const Product_Section = memo(({
   title,
-  products,
+  products = [],
   categoryPath,
 }) => {
   const productListRef = useRef(null);
@@ -27,17 +27,9 @@ const Product_Section = memo(({
   };
 
 
-  const [Products, setProducts] = useState([])
-
-   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/products")
-      .then((response) => response.json())
-      .then((data) => setProducts(data))
-      .catch((error) => console.log(error));
-  }, []);
-
   return (
     <section className="product-section" aria-label={title}>
+      {/* Product carousel for one category, including its paging controls. */}
       <div className="product-section__header">
         <h2>{title}</h2>
         <Link
@@ -55,7 +47,12 @@ const Product_Section = memo(({
           ref={productListRef}
           aria-label={`${title} products`}
         >
-          {Products.map((product) => (
+          {products.length === 0 && (
+            <p className="product-section__empty">
+              No products available in this category yet.
+            </p>
+          )}
+          {products.map((product) => (
             <article className="product-section__card" key={product.id}>
               <Link
                 className="product-section__product-link"
@@ -63,14 +60,22 @@ const Product_Section = memo(({
                 state={{ product: { ...product, category: title } }}
               >
                 <div className="product-section__image">
-                  <img src={product.image} alt={product.name} loading="lazy" />
+                  <img
+                    src={product.image_url || product.image}
+                    alt={product.name}
+                    loading="lazy"
+                  />
                 </div>
-                <span className="product-section__delivery">
-                  <FaRegClock aria-hidden="true" />
-                  {product.deliveryTime || "20 MINS"}
-                </span>
+                {product.deliveryTime && (
+                  <span className="product-section__delivery">
+                    <FaRegClock aria-hidden="true" />
+                    {product.deliveryTime}
+                  </span>
+                )}
                 <h3>{product.name}</h3>
-                <p className="product-section__size">{product.size}</p>
+                {product.size && (
+                  <p className="product-section__size">{product.size}</p>
+                )}
               </Link>
               <div className="product-section__card-footer">
                 <Link
@@ -95,22 +100,26 @@ const Product_Section = memo(({
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="product-section__previous"
-          aria-label={`Scroll ${title} products left`}
-          onClick={() => scrollProducts(-1)}
-        >
-          <FaChevronLeft aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="product-section__next"
-          aria-label={`Scroll ${title} products right`}
-          onClick={() => scrollProducts(1)}
-        >
-          <FaChevronRight aria-hidden="true" />
-        </button>
+        {products.length > 0 && (
+          <>
+            <button
+              type="button"
+              className="product-section__previous"
+              aria-label={`Scroll ${title} products left`}
+              onClick={() => scrollProducts(-1)}
+            >
+              <FaChevronLeft aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="product-section__next"
+              aria-label={`Scroll ${title} products right`}
+              onClick={() => scrollProducts(1)}
+            >
+              <FaChevronRight aria-hidden="true" />
+            </button>
+          </>
+        )}
       </div>
     </section>
   );

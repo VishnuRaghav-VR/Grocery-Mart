@@ -1,7 +1,7 @@
 import { memo, useState } from "react";
 import { Link } from "react-router-dom";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { categories, categoryPathFor } from "../../data/data";
+import { categories, categoryPathFor } from "../../data/Data.js";
 import "./DropDown_btn.css";
 
 const DropDown_btn = ({ compact = false }) => {

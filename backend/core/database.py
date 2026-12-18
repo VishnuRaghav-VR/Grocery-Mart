@@ -6,6 +6,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 load_dotenv()
 
+# URL.create safely handles reserved characters in database credentials.
 DATABASE_URL = URL.create(
     "mysql+pymysql",
     username=os.getenv("DB_USER"),
@@ -26,6 +27,7 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
+# Yield one database session per request and close it afterward.
 def get_db():
     db = SessionLocal()
     try:

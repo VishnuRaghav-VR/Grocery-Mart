@@ -1,10 +1,28 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiTag } from "react-icons/fi";
-import { bestDeals } from "../../data/data";
 import Cart_Quantity_Control from "../../components/Cart_Quantity_Control/Cart_Quantity_Control";
+import { EmptyState } from "../../components/Customer_UI/Customer_UI";
+import { getBestDeals } from "../../api/products";
 import "./Offers.css";
 
 const Offers = () => {
+  const [deals, setDeals] = useState([]);
+
+  useEffect(() => {
+    let isActive = true;
+
+    getBestDeals()
+      .then((products) => {
+        if (isActive) setDeals(products);
+      })
+      .catch((error) => console.error("Error fetching offers:", error));
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   return (
     <section className="offers-page">
     <header className="offers-page__header">
@@ -14,7 +32,15 @@ const Offers = () => {
       <Link to="/categories">Continue shopping</Link>
     </header>
     <div className="offers-page__grid">
-      {bestDeals.map((deal) => (
+      {deals.length === 0 ? (
+        <EmptyState
+          type="search"
+          title="No current offers"
+          message="Products with an active discount will appear here."
+          actionLabel="Browse Categories"
+          actionTo="/categories"
+        />
+      ) : deals.map((deal) => (
         <article className="offers-card" key={deal.id}>
           <Link
             className="offers-card__product"

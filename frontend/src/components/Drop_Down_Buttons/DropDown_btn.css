@@ -26,7 +26,7 @@
 .category-menu__panel {
   position: absolute;
   z-index: var(--z-dropdown);
-  top: calc(100% + 10px);
+  top: 100%;
   left: 0;
   width: min(760px, calc(100vw - 32px));
   padding: var(--space-4);
@@ -82,7 +82,7 @@
 @media (max-width: 768px) {
   .category-menu--compact .category-menu__panel {
     position: absolute;
-    top: calc(100% + 8px);
+    top: 100%;
     left: 0;
     width: min(360px, calc(100vw - 28px));
   }

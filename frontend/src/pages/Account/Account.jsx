@@ -43,6 +43,7 @@ const Account = ({ addresses = customerAddresses }) => {
       </header>
 
       <div className="account-page__layout">
+        {/* Account navigation and sign-out action */}
         <aside className="account-sidebar">
           <div className="account-sidebar__identity">
             <span>AS</span>
@@ -77,6 +78,7 @@ const Account = ({ addresses = customerAddresses }) => {
           </button>
         </aside>
 
+        {/* The selected profile, address, order, or wishlist panel */}
         <div className="account-content">
           {activeSection === "profile" && (
             <section className="account-panel">
@@ -216,6 +218,7 @@ const Account = ({ addresses = customerAddresses }) => {
         </div>
       </div>
 
+      {/* Account dialogs and save feedback */}
       <AddressModal
         isOpen={isAddressModalOpen}
         address={selectedAddress}

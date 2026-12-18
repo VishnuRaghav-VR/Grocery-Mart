@@ -12,6 +12,7 @@ import {
 } from "react-icons/fi";
 import "./Auth_Pages.css";
 
+// Shared promotional and form layout for all authentication screens.
 const AuthLayout = ({ children, variant = "login" }) => (
   <div className={`auth-page auth-page--${variant}`}>
     <aside className="auth-promo">
@@ -63,6 +64,7 @@ const PasswordField = ({ label = "Password", placeholder = "Enter your password"
   </label>
 );
 
+// Login, registration, verification, and password-recovery screens.
 export const LoginPage = () => (
   <AuthLayout variant="login">
     <p className="auth-form-card__eyebrow">Welcome back</p>

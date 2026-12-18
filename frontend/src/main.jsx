@@ -8,6 +8,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { CartProvider } from './contexts/CartContext.jsx';
 
 
+// Mount routing and shared cart state around the application.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

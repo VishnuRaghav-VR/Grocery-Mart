@@ -22,6 +22,7 @@ const Navbar = ({ onOpenCart }) => {
 
   return (
     <nav className="main-nav" aria-label="Main navigation">
+      {/* Brand and compact account/cart actions */}
       <div className="main-nav__brand-row">
         <NavLink to={"/"}>
           <span className="logo">Subh-Mart</span>
@@ -36,6 +37,7 @@ const Navbar = ({ onOpenCart }) => {
         </div>
       </div>
 
+      {/* Primary navigation, desktop search, and customer shortcuts */}
       <div className="link-menu">
         <DropDown_btn />
 
@@ -76,6 +78,8 @@ const Navbar = ({ onOpenCart }) => {
           </button>
         </div>
       </div>
+
+      {/* Search and quick links shown on smaller screens */}
       <div className="nav-inp-set mobile-nav__search">
         <IoMdSearch className="inp-icon" size={22} />
         <Input

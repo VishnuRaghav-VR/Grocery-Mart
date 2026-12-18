@@ -1,10 +1,9 @@
 import "./Best_deals.css";
 import { Link } from "react-router-dom";
 import { AiOutlineShoppingCart } from "react-icons/ai";
-import { bestDeals } from "../../data/data";
 import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
 
-const Best_deals = () => {
+const Best_deals = ({ products = [] }) => {
   return (
     <>
       <div className="best-deals__content">
@@ -17,7 +16,7 @@ const Best_deals = () => {
 
         <div className="best-deals__container">
           <div className="best-deals__grid">
-            {bestDeals.map((deal) => (
+            {products.slice(0, 4).map((deal) => (
               <div className="best-deals__card" key={deal.id}>
                 <Link
                   className="best-deals__product-link"

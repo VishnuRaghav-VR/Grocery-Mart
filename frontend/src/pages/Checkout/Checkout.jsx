@@ -86,44 +86,6 @@ const previewPaymentOptions = [
   },
 ];
 
-const previewItems = [
-  {
-    id: "milk",
-    name: "Full Cream Milk",
-    size: "500 ml",
-    quantity: 2,
-    total: "₹76",
-    image:
-      "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=160&q=80",
-  },
-  {
-    id: "apples",
-    name: "Fresh Red Apples",
-    size: "4 pcs",
-    quantity: 1,
-    total: "₹120",
-    image:
-      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=160&q=80",
-  },
-  {
-    id: "bread",
-    name: "Whole Wheat Bread",
-    size: "400 g",
-    quantity: 1,
-    total: "₹45",
-    image:
-      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=160&q=80",
-  },
-];
-
-const previewSummary = {
-  itemTotal: "₹241",
-  deliveryCharge: "₹25",
-  handlingCharge: "₹5",
-  discount: "-₹20",
-  payableAmount: "₹251",
-};
-
 const checkoutSteps = [
   { label: "Cart", state: "is-complete" },
   { label: "Address", state: "is-active" },
@@ -135,11 +97,27 @@ const Checkout = ({
   addresses = previewAddresses,
   slots = previewSlots,
   paymentOptions = previewPaymentOptions,
-  items = previewItems,
-  summary = previewSummary,
+  items = [],
+  summary,
   isLoading = false,
   onOpenCart,
 }) => {
+  const itemTotal = items.reduce(
+    (total, item) =>
+      total + Number(item.priceAmount ?? item.price) * item.quantity,
+    0,
+  );
+  const deliveryCharge = items.length > 0 ? 25 : 0;
+  const handlingCharge = items.length > 0 ? 5 : 0;
+  const formatPrice = (amount) => `₹${amount.toFixed(2)}`;
+  const orderSummary = summary || {
+    itemTotal: formatPrice(itemTotal),
+    deliveryCharge: formatPrice(deliveryCharge),
+    handlingCharge: formatPrice(handlingCharge),
+    discount: formatPrice(0),
+    payableAmount: formatPrice(itemTotal + deliveryCharge + handlingCharge),
+  };
+
   if (isLoading) return <LoadingSkeleton variant="checkout" count={3} />;
 
   return (
@@ -178,8 +156,10 @@ const Checkout = ({
       </ol>
     </nav>
 
+    {/* Main checkout form alongside the order summary */}
     <div className="checkout-layout">
       <div className="checkout-main">
+        {/* Delivery address selection and address form */}
         <section className="checkout-panel">
           <header className="checkout-section-heading">
             <div className="checkout-section-heading__title">
@@ -255,6 +235,7 @@ const Checkout = ({
           </div>
         </section>
 
+        {/* Available delivery windows */}
         <section className="checkout-panel">
           <header className="checkout-section-heading">
             <div className="checkout-section-heading__title">
@@ -276,6 +257,7 @@ const Checkout = ({
           </div>
         </section>
 
+        {/* Payment choices */}
         <section className="checkout-panel">
           <header className="checkout-section-heading">
             <div className="checkout-section-heading__title">
@@ -298,7 +280,8 @@ const Checkout = ({
         </section>
       </div>
 
-      <OrderSummary items={items} summary={summary} />
+      {/* Itemized charges and order submission */}
+      <OrderSummary items={items} summary={orderSummary} />
     </div>
   </section>
   );
