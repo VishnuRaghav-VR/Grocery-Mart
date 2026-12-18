@@ -28,12 +28,15 @@ class ProductResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-
 class ProductUpdate(BaseModel):
-    name: str | None 
-    category: str | None 
-    price: Decimal | None 
-    old_price: Decimal | None 
-    image_url: str | None 
-    description: str | None 
-    stock: int | None 
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    category: str | None = Field(default=None, min_length=1, max_length=100)
+    price: Decimal | None = Field(
+        default=None, gt=0, max_digits=10, decimal_places=2
+    )
+    old_price: Decimal | None = Field(
+        default=None, gt=0, max_digits=10, decimal_places=2
+    )
+    image_url: str | None = Field(default=None, max_length=500)
+    description: str | None = None
+    stock: int | None = Field(default=None, ge=0)
