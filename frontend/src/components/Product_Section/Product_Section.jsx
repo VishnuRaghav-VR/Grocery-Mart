@@ -1,4 +1,4 @@
-import { memo, useRef } from "react";
+import { memo, useRef, useState,useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaChevronLeft, FaChevronRight, FaRegClock } from "react-icons/fa";
 import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
@@ -10,7 +10,6 @@ const Product_Section = memo(({
   categoryPath,
 }) => {
   const productListRef = useRef(null);
-  const visibleProducts = products.slice(0, 15);
   const categorySlug = title
     .toLowerCase()
     .trim()
@@ -26,6 +25,16 @@ const Product_Section = memo(({
       behavior: "smooth",
     });
   };
+
+
+  const [Products, setProducts] = useState([])
+
+   useEffect(() => {
+    fetch("http://127.0.0.1:8000/api/products")
+      .then((response) => response.json())
+      .then((data) => setProducts(data))
+      .catch((error) => console.log(error));
+  }, []);
 
   return (
     <section className="product-section" aria-label={title}>
@@ -46,7 +55,7 @@ const Product_Section = memo(({
           ref={productListRef}
           aria-label={`${title} products`}
         >
-          {visibleProducts.map((product) => (
+          {Products.map((product) => (
             <article className="product-section__card" key={product.id}>
               <Link
                 className="product-section__product-link"
