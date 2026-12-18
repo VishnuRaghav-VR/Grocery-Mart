@@ -26,3 +26,14 @@ class ProductResponse(BaseModel):
     stock: int
 
     model_config = ConfigDict(from_attributes=True)
+
+
+
+class ProductUpdate(BaseModel):
+    name: str | None = None
+    category: str | None = None
+    price: Decimal | None = None
+    old_price: Decimal | None = None
+    image_url: str | None = None
+    description: str | None = None
+    stock: int | None = None
