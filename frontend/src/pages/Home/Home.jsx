@@ -14,18 +14,28 @@ import { getproducts } from "../../api/products";
 const Home = () => {
   const [products, setProducts] = useState([]);
 
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
+
   useEffect(() => {
+    setLoading(true);
+    setError("");
+
     const fetchProducts = async () => {
       try {
         const fetchedProducts = await getproducts();
         setProducts(fetchedProducts);
       } catch (error) {
         console.error("Error fetching products:", error);
+        setError("Failed to fetch products. Please try again.");
+      } finally {
+        setLoading(false);
       }
     };
-
+    
     fetchProducts();
-  }, []);
+  }, [retryCount]);
   return (
     <>
       <div className="home-container">
@@ -70,7 +80,17 @@ const Home = () => {
           </div>
         </section>
 
-        {/* Current best deals */}
+        {loading && <p>Loading products...</p>}
+        {error && (
+          <div className="error-message">
+            <p>{error}</p>
+            <button onClick={() => setRetryCount(retryCount + 1)}>Retry</button>
+          </div>
+        )}
+
+        {!loading && !error && (
+          <>
+          {/* Current best deals */}
         {products.some((product) => product.offer) && (
           <section className="best-deals-section">
             <Best_deals
@@ -89,13 +109,15 @@ const Home = () => {
 
           return (
             <Product_Section
-              key={section.categoryPath}
-              title={section.title}
-              products={sectionProducts}
-              categoryPath={section.categoryPath}
+            key={section.categoryPath}
+            title={section.title}
+            products={sectionProducts}
+            categoryPath={section.categoryPath}
             />
           );
         })}
+          </>
+        )}
       </div>
     </>
   );
