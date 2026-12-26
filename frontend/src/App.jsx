@@ -73,7 +73,7 @@ function App() {
           {/* onOpenCart: App callback openCart(); items: CartContext cart items */}
           <Route
             path="/checkout"
-            element={<Checkout onOpenCart={openCart} items={items} />}
+            element={<Checkout onOpenCart={openCart} />}
           />
           {/* Order history and account pages */}
           <Route path="/order-success" element={<Order_Success />} />

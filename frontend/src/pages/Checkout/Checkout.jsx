@@ -16,6 +16,7 @@ import {
   PaymentOption,
 } from "../../components/Checkout/Checkout_Components";
 import { LoadingSkeleton } from "../../components/Customer_UI/Customer_UI";
+import { useLocation } from "react-router-dom";
 import "./Checkout.css";
 
 const previewAddresses = [
@@ -104,25 +105,19 @@ const Checkout = ({
   addresses = previewAddresses,
   slots = previewSlots,
   paymentOptions = previewPaymentOptions,
-  items = [],
-  summary,
   isLoading = false,
   onOpenCart,
 }) => {
-  const itemTotal = items.reduce(
-    (total, item) =>
-      total + Number(item.priceAmount ?? item.price) * item.quantity,
-    0,
-  );
-  const deliveryCharge = items.length > 0 ? 25 : 0;
-  const handlingCharge = items.length > 0 ? 5 : 0;
+  const { state } = useLocation();
+  const cartQuote = state?.cartQuote;
+  const items = cartQuote?.items ?? [];
   const formatPrice = (amount) => `₹${amount.toFixed(2)}`;
-  const orderSummary = summary || {
-    itemTotal: formatPrice(itemTotal),
-    deliveryCharge: formatPrice(deliveryCharge),
-    handlingCharge: formatPrice(handlingCharge),
+  const orderSummary = {
+    itemTotal: formatPrice(Number(cartQuote?.subtotal ?? 0)),
+    deliveryCharge: formatPrice(Number(cartQuote?.delivery_charge ?? 0)),
+    handlingCharge: formatPrice(Number(cartQuote?.handling_charge ?? 0)),
     discount: formatPrice(0),
-    payableAmount: formatPrice(itemTotal + deliveryCharge + handlingCharge),
+    payableAmount: formatPrice(Number(cartQuote?.total ?? 0)),
   };
 
   if (isLoading) return <LoadingSkeleton variant="checkout" count={3} />;

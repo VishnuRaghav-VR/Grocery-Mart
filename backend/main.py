@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from core.database import engine, Base
 from models.product import Product
 from api.routes.products import router as products_router
+from api.routes.cart_quote import router as quote_router
 
 
 
@@ -19,6 +20,8 @@ app = FastAPI(lifespan=lifespan)
 
 # Register product endpoints and allow requests from the local frontend.
 app.include_router(products_router)
+
+app.include_router(quote_router)
 
 # Configure cross-origin access for the local frontend.
 app.add_middleware(

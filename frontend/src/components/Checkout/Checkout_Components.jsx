@@ -99,7 +99,10 @@ export const OrderSummary = ({ items, summary }) => (
 
     <div className="checkout-summary__items">
       {items.map((item) => (
-        <article className="checkout-summary-item" key={item.id}>
+        <article
+          className="checkout-summary-item"
+          key={item.product_id ?? item.id}
+        >
           <img src={item.image_url || item.image} alt={item.name} />
           <div className="checkout-summary-item__details">
             <h3>{item.name}</h3>
@@ -110,7 +113,11 @@ export const OrderSummary = ({ items, summary }) => (
           </div>
           <strong>
             ₹{(
-              Number(item.priceAmount ?? item.price) * item.quantity
+              Number(
+                item.line_total ??
+                  Number(item.unit_price ?? item.priceAmount ?? item.price) *
+                    item.quantity,
+              )
             ).toFixed(2)}
           </strong>
         </article>

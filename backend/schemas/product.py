@@ -43,3 +43,7 @@ class ProductUpdate(BaseModel):
     image_url: str | None = Field(default=None, max_length=500)
     description: str | None = None
     stock: int | None = Field(default=None, ge=0)
+
+
+  
+    
