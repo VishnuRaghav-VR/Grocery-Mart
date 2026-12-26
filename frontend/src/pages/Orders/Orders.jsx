@@ -15,6 +15,11 @@ const filters = [
   "Cancelled",
 ];
 
+/*
+ * Props:
+ * - orders: caller route/page; defaults to customerOrders from Customer_Data.js
+ * - isLoading: caller, optional; defaults to false
+ */
 const Orders = ({ orders = customerOrders, isLoading = false }) => (
   <section className="orders-page">
     <header className="orders-page__header">

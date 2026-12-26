@@ -12,6 +12,11 @@ import "./Shop_Category.css";
 import Cart_Quantity_Control from "../../components/Cart_Quantity_Control/Cart_Quantity_Control";
 import { getproducts } from "../../api/products";
 
+/*
+ * Props:
+ * - product: each API/fallback product in the category grid
+ * - category: category name derived by Shop_Category.jsx
+ */
 const ShopProductCard = memo(({ product, category }) => (
   <article className="shop-category-page__card">
     <Link

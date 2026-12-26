@@ -57,6 +57,7 @@ function App() {
         <Top_Head />
       )}
       {!isAuthPage && (
+        /* onOpenCart: App callback openCart() sets isCartOpen to true */
         <Navbar onOpenCart={openCart} />
       )}
       {/* Page content is selected from the current URL */}
@@ -69,6 +70,7 @@ function App() {
           <Route path="/shop/:categorySlug" element={<Shop_Category />} />
           <Route path="/product/:productId" element={<Product_Detail />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          {/* onOpenCart: App callback openCart(); items: CartContext cart items */}
           <Route
             path="/checkout"
             element={<Checkout onOpenCart={openCart} items={items} />}
@@ -100,8 +102,11 @@ function App() {
         </Routes>
       </main>
       {/* Shared footer is hidden on authentication screens */}
+      {/* onOpenCart: App callback openCart() */}
       {!isAuthPage && <Footer onOpenCart={openCart} />}
       {/* Cart drawer stays available across routes */}
+      {/* isOpen/onClose/onProceedToCheckout: App state and callbacks */}
+      {/* items/actions: CartContext useCart() values and callbacks */}
       <Cart
         isOpen={isCartOpen}
         onClose={closeCart}

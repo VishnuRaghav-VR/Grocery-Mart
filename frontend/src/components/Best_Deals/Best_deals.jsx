@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
 
+// products prop comes from Home.jsx: products filtered where offer is present.
 const Best_deals = ({ products = [] }) => {
   return (
     <>

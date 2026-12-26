@@ -4,6 +4,15 @@ import { Link } from "react-router-dom";
 import { EmptyState } from "../../components/Customer_UI/Customer_UI";
 import "./Cart.css";
 
+/*
+ * Props:
+ * - isOpen: App state (isCartOpen)
+ * - onClose: App callback (closeCart)
+ * - onProceedToCheckout: App inline callback that closes the drawer
+ * - items: CartContext via useCart()
+ * - onRemoveItem: CartContext.removeFromCart
+ * - onChangeQuantity: CartContext.changeQuantity
+ */
 const Cart = ({
   isOpen,
   onClose,
@@ -43,13 +52,12 @@ const Cart = ({
   const handlingCharge = useMemo(() => {
     return items.length > 0 ? 20 : 0; // Example: flat handling charge of 20 if there are items in the cart
   }, [items]);
-  let finalTotal = useMemo(() => {
+  const finalTotal = useMemo(() => {
     return (
       itemTotal + deliveryCharge + handlingCharge
     );
   }, [itemTotal, deliveryCharge, handlingCharge]);
 
-  finalTotal = itemTotal.toFixed(2);
 
   return (
     <div className={`cart-drawer${isOpen ? " cart-drawer--open" : ""}`}>
@@ -115,6 +123,7 @@ const Cart = ({
                     </button>
                     <span>{item.quantity}</span>
                     <button
+                      disabled={item.quantity >= item.stock} 
                       type="button"
                       aria-label={`Increase ${item.name}`}
                       onClick={() => {

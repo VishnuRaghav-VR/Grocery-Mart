@@ -3,6 +3,11 @@ import { Link } from "react-router-dom";
 import Cart_Quantity_Control from "../Cart_Quantity_Control/Cart_Quantity_Control";
 import "./Wishlist_Card.css";
 
+/*
+ * Props:
+ * - product: Wishlist.jsx updatedProducts map
+ * - onRemove: Wishlist.jsx inline callback that opens the confirmation modal
+ */
 const WishlistCard = ({ product, onRemove }) => (
   <article className="wishlist-card">
     <div className="wishlist-card__image">

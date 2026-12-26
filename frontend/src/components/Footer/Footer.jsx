@@ -4,6 +4,7 @@ import "./Footer.css";
 
 const currentYear = new Date().getFullYear();
 
+// onOpenCart prop comes from App.jsx; App passes openCart().
 const Footer = ({ onOpenCart }) => {
   return (
     <footer className="footer">

@@ -8,6 +8,7 @@ import {
 import { Link } from "react-router-dom";
 import "./Checkout_Components.css";
 
+// address comes from previewAddresses; selected is set by the parent map index.
 export const AddressCard = ({ address, selected = false }) => {
   const AddressIcon = address.icon;
 
@@ -38,6 +39,7 @@ export const AddressCard = ({ address, selected = false }) => {
   );
 };
 
+// slot comes from previewSlots; selected is set by the parent map index.
 export const DeliverySlot = ({ slot, selected = false }) => (
   <article
     className={`checkout-slot${selected ? " is-selected" : ""}`}
@@ -57,6 +59,7 @@ export const DeliverySlot = ({ slot, selected = false }) => (
   </article>
 );
 
+// option comes from previewPaymentOptions; selected is set by the parent map index.
 export const PaymentOption = ({ option, selected = false }) => {
   const PaymentIcon = option.icon;
 
@@ -79,6 +82,11 @@ export const PaymentOption = ({ option, selected = false }) => {
   );
 };
 
+/*
+ * Props:
+ * - items: Checkout.jsx cart items
+ * - summary: Checkout.jsx computed orderSummary
+ */
 export const OrderSummary = ({ items, summary }) => (
   <aside className="checkout-summary">
     <div className="checkout-summary__heading">

@@ -93,6 +93,13 @@ const checkoutSteps = [
   { label: "Confirm", state: "" },
 ];
 
+/*
+ * Props:
+ * - addresses/slots/paymentOptions: local preview arrays with defaults
+ * - items: App.jsx receives it from CartContext and passes it to this route
+ * - onOpenCart: App.jsx openCart callback
+ * - summary/isLoading: optional props from the parent; currently not required by App
+ */
 const Checkout = ({
   addresses = previewAddresses,
   slots = previewSlots,

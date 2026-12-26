@@ -8,6 +8,7 @@ import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
 import Input from "../Input/Input";
 import { memo, useState } from "react";
 
+// onOpenCart prop comes from App.jsx; App passes openCart().
 const Navbar = ({ onOpenCart }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();

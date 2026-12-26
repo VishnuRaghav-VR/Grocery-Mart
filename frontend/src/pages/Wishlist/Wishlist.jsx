@@ -8,6 +8,7 @@ import {
 } from "../../components/Customer_UI/Customer_UI";
 import "./Wishlist.css";
 
+// products prop comes from App route usage, with an empty [] fallback.
 const Wishlist = ({ products = [] }) => {
   const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false);
   const [pendingRemovalId, setPendingRemovalId] = useState(null);

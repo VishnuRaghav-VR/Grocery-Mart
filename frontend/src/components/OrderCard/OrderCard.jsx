@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiRotateCcw } from "react-icons/fi";
 import "./OrderCard.css";
 
+// order prop comes from Orders.jsx: each item in the orders array.
 const OrderCard = ({ order }) => (
   <article className="order-card">
     <header className="order-card__header">

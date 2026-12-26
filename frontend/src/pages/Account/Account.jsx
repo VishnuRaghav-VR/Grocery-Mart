@@ -28,6 +28,7 @@ const sections = [
   { id: "wishlist", label: "Wishlist", icon: FiHeart },
 ];
 
+// addresses prop comes from Customer_Data.js via the customerAddresses default.
 const Account = ({ addresses = customerAddresses }) => {
   const [activeSection, setActiveSection] = useState("profile");
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);

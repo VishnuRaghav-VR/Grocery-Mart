@@ -39,6 +39,11 @@ const termsSections = [
   },
 ];
 
+/*
+ * Props:
+ * - title/intro/sections: passed from PrivacyPolicy or TermsAndConditions
+ *   with static values and arrays declared in this file
+ */
 const PolicyPage = ({ title, intro, sections }) => (
   <section className="policy-page">
     <nav className="policy-page__breadcrumb" aria-label="Breadcrumb">

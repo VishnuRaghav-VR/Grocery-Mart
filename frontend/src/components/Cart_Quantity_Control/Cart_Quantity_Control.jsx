@@ -2,6 +2,13 @@ import { FiMinus, FiPlus } from "react-icons/fi";
 import { useCart } from "../../contexts/useCart";
 import "./Cart_Quantity_Control.css";
 
+/*
+ * Props:
+ * - product: parent product card or route page
+ * - buttonClassName/controlClassName: parent CSS class customization
+ * - children: parent button content
+ * Cart state/actions come from CartContext via useCart().
+ */
 const Cart_Quantity_Control = ({
   product,
   buttonClassName = "",
@@ -9,9 +16,7 @@ const Cart_Quantity_Control = ({
   children = "Add",
 }) => {
   const { items, addToCart, removeFromCart, changeQuantity } = useCart();
-  const cartItem = items.find(
-    (item) => String(item.id) === String(product.id),
-  );
+  const cartItem = items.find((item) => String(item.id) === String(product.id));
 
   if (!cartItem) {
     return (
@@ -53,6 +58,7 @@ const Cart_Quantity_Control = ({
         {cartItem.quantity}
       </span>
       <button
+        disabled={cartItem.quantity >= product.stock}
         type="button"
         className="cart-quantity-control__button"
         aria-label={`Increase ${product.name} quantity`}
