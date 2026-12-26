@@ -84,7 +84,7 @@ const Home = () => {
         {error && (
           <div className="error-message">
             <p>{error}</p>
-            <button onClick={() => setRetryCount(retryCount + 1)}>Retry</button>
+            <button onClick={() => setRetryCount((count) => count + 1)}>Retry</button>
           </div>
         )}
 
