@@ -1,4 +1,6 @@
-const API_URL = "http://127.0.0.1:8000/api";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL
+
+const API_URL = `${BASE_URL}/api`;
 
 export const getCartQuote = async (items) => {   
 const response = await fetch(`${API_URL}/cart/quote`,{

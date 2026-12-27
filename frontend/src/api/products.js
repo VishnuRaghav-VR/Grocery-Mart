@@ -1,5 +1,7 @@
 // Local backend origin used by product API calls.
-const API_URL = "http://127.0.0.1:8000/api";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL
+
+const API_URL = `${BASE_URL}/api`;
 
 // Retrieve products for the storefront.
 export const getproducts = async ()=>{
