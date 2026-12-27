@@ -65,7 +65,7 @@ Create `backend/.env`:
 ```env
 DB_HOST=localhost
 DB_PORT=3306
-DB_USER=root
+DB_USER=mysql_username
 DB_PASSWORD=your_mysql_password
 DB_NAME=grocery_mart
 ```
