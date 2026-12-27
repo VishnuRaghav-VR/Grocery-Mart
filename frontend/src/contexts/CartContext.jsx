@@ -3,6 +3,14 @@ import { CartContext } from "./cart-context";
 import { getCartQuote } from "../api/cartAPI";
 
 const CART_STORAGE_KEY = "subh-mart-cart";
+const EMPTY_CART_QUOTE = {
+  items: [],
+  subtotal: 0,
+  delivery_charge: 0,
+  handling_charge: 0,
+  total: 0,
+  discount: 0,
+};
 
 const readStoredItems = () => {
   if (typeof window === "undefined") return [];
@@ -95,22 +103,17 @@ export const CartProvider = ({ children }) => {
   }, []);
 
   // Cart quote state and effect
-  const [cartQuote, setCartQuote] = useState({
-    items: [],
-    subtotal: 0,
-    delivery_charge: 0,
-    handling_charge: 0,
-    total: 0,
-    discount: 0,
-  });
+  const [cartQuote, setCartQuote] = useState(EMPTY_CART_QUOTE);
   const [quoteError, setQuoteError] = useState("");
+  const [quoteLoading, setQuoteLoading] = useState(false);
 
   useEffect(() => {
     // Step 1: Check karo cart empty toh nahi hai
+    setQuoteLoading(true);
     if (items.length === 0) {
-      setCartQuote(null);
-      setQuoteError = ("Insufficient stock");
-      
+      setCartQuote(EMPTY_CART_QUOTE);
+      setQuoteError("");
+      setQuoteLoading(false);
       return;
     }
 
@@ -124,8 +127,8 @@ export const CartProvider = ({ children }) => {
         if (requestIsActive === true) {
           // Latest quote save karo
           setCartQuote(quote);
-
           // Error clear karo
+          setQuoteLoading(false);
           setQuoteError("");
         }
       })
@@ -139,6 +142,7 @@ export const CartProvider = ({ children }) => {
         console.error("Could not load the cart quote.", error);
 
         // User ko error message dikhao
+        setQuoteLoading(false);
         setQuoteError("Could not update your cart total. Please try again.");
       });
 
@@ -156,8 +160,9 @@ export const CartProvider = ({ children }) => {
       changeQuantity,
       cartQuote,
       quoteError,
+      quoteLoading,
     }),
-    [items, addToCart, removeFromCart, changeQuantity, cartQuote, quoteError],
+    [items, addToCart, removeFromCart, changeQuantity, cartQuote, quoteError,quoteLoading],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

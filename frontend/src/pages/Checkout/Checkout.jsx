@@ -105,10 +105,9 @@ const Checkout = ({
   addresses = previewAddresses,
   slots = previewSlots,
   paymentOptions = previewPaymentOptions,
-  isLoading = false,
   onOpenCart,
 }) => {
-  const { cartQuote } = useCart();
+  const { cartQuote, quoteLoading} = useCart();
   const items = cartQuote?.items ?? [];
   const formatPrice = (amount) => `₹${amount.toFixed(2)}`;
   const orderSummary = {
@@ -123,7 +122,7 @@ const Checkout = ({
 
   return (
     <>
-      {isLoading ? (
+      {quoteLoading ? (
         <>
           <p className="checkout-loading-message">
             Loading your checkout details...

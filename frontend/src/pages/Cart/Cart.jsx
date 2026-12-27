@@ -22,6 +22,7 @@ const Cart = ({
 
   const { items, removeFromCart, changeQuantity , cartQuote, quoteError } = useCart();
 
+
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -40,12 +41,13 @@ const Cart = ({
   }, [isOpen, onClose]);
 
   let quoteMatchesItems = true;
+  const quotedItems = cartQuote?.items ?? [];
 
-  if (cartQuote.items.length !== items.length) {
+  if (quotedItems.length !== items.length) {
     quoteMatchesItems = false;
   } else {
     for (let i = 0; i < items.length; i++) {
-      let quotedProductId = String(cartQuote.items[i].product_id);
+      let quotedProductId = String(quotedItems[i].product_id);
       let cartProductId = String(items[i].id);
 
       if (quotedProductId !== cartProductId) {
@@ -53,7 +55,7 @@ const Cart = ({
         break;
       }
 
-      if (cartQuote.items[i].quantity !== items[i].quantity) {
+      if (quotedItems[i].quantity !== items[i].quantity) {
         quoteMatchesItems = false;
         break;
       }
