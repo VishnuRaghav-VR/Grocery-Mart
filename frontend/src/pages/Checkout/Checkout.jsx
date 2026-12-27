@@ -119,172 +119,203 @@ const Checkout = ({
     payableAmount: formatPrice(Number(cartQuote?.total ?? 0)),
   };
 
-  if (isLoading) return <LoadingSkeleton variant="checkout" count={3} />;
+  
 
   return (
-    <section className="checkout-page">
-    <header className="checkout-page__header">
-      <div>
-        <p>Almost time for something fresh</p>
-        <h1>Checkout</h1>
-      </div>
-      <span className="checkout-page__preview-badge">
-        <FiMapPin aria-hidden="true" />
-        Preview checkout
-      </span>
-    </header>
-
-    <nav className="checkout-steps" aria-label="Checkout progress">
-      <ol>
-        {checkoutSteps.map((step, index) => (
-          <li className={step.state} key={step.label}>
-            <span className="checkout-steps__indicator">
-              {step.state === "is-complete" ? <FiCheck aria-hidden="true" /> : index + 1}
+    <>
+      {isLoading ? (
+        <>
+          <p className="checkout-loading-message">
+            Loading your checkout details...
+          </p>
+          <LoadingSkeleton variant="checkout" count={3} />
+        </>
+      ) : (
+        <section className="checkout-page">
+          <header className="checkout-page__header">
+            <div>
+              <p>Almost time for something fresh</p>
+              <h1>Checkout</h1>
+            </div>
+            <span className="checkout-page__preview-badge">
+              <FiMapPin aria-hidden="true" />
+              Preview checkout
             </span>
-            {step.label === "Cart" ? (
-              <button
-                type="button"
-                className="checkout-steps__label"
-                onClick={onOpenCart}
-              >
-                {step.label}
-              </button>
-            ) : (
-              <span className="checkout-steps__label">{step.label}</span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-
-    {/* Main checkout form alongside the order summary */}
-    <div className="checkout-layout">
-      <div className="checkout-main">
-        {/* Delivery address selection and address form */}
-        <section className="checkout-panel">
-          <header className="checkout-section-heading">
-            <div className="checkout-section-heading__title">
-              <span>01</span>
-              <div>
-                <h2>Delivery address</h2>
-                <p>Choose where you’d like your order delivered</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="checkout-add-address"
-              onClick={() =>
-                document
-                  .getElementById("checkout-address-form")
-                  ?.scrollIntoView({ behavior: "smooth", block: "center" })
-              }
-            >
-              <FiPlus aria-hidden="true" />
-              Add address
-            </button>
           </header>
 
-          <div className="checkout-address-grid">
-            {addresses.map((address, index) => (
-              <AddressCard
-                key={address.id}
-                address={address}
-                selected={index === 0}
-              />
-            ))}
-          </div>
+          <nav className="checkout-steps" aria-label="Checkout progress">
+            <ol>
+              {checkoutSteps.map((step, index) => (
+                <li className={step.state} key={step.label}>
+                  <span className="checkout-steps__indicator">
+                    {step.state === "is-complete" ? (
+                      <FiCheck aria-hidden="true" />
+                    ) : (
+                      index + 1
+                    )}
+                  </span>
+                  {step.label === "Cart" ? (
+                    <button
+                      type="button"
+                      className="checkout-steps__label"
+                      onClick={onOpenCart}
+                    >
+                      {step.label}
+                    </button>
+                  ) : (
+                    <span className="checkout-steps__label">{step.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-          <div className="checkout-address-form" id="checkout-address-form">
-            <div className="checkout-address-form__heading">
-              <span className="checkout-address-form__icon">
-                <FiMapPin aria-hidden="true" />
-              </span>
-              <div>
-                <h3>Add a new address</h3>
-                <p>Enter your delivery details</p>
-              </div>
+          {/* Main checkout form alongside the order summary */}
+          <div className="checkout-layout">
+            <div className="checkout-main">
+              {/* Delivery address selection and address form */}
+              <section className="checkout-panel">
+                <header className="checkout-section-heading">
+                  <div className="checkout-section-heading__title">
+                    <span>01</span>
+                    <div>
+                      <h2>Delivery address</h2>
+                      <p>Choose where you’d like your order delivered</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="checkout-add-address"
+                    onClick={() =>
+                      document
+                        .getElementById("checkout-address-form")
+                        ?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "center",
+                        })
+                    }
+                  >
+                    <FiPlus aria-hidden="true" />
+                    Add address
+                  </button>
+                </header>
+
+                <div className="checkout-address-grid">
+                  {addresses.map((address, index) => (
+                    <AddressCard
+                      key={address.id}
+                      address={address}
+                      selected={index === 0}
+                    />
+                  ))}
+                </div>
+
+                <div
+                  className="checkout-address-form"
+                  id="checkout-address-form"
+                >
+                  <div className="checkout-address-form__heading">
+                    <span className="checkout-address-form__icon">
+                      <FiMapPin aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3>Add a new address</h3>
+                      <p>Enter your delivery details</p>
+                    </div>
+                  </div>
+                  <div className="checkout-address-form__fields">
+                    <label>
+                      Full name
+                      <input type="text" placeholder="e.g. Aarav Sharma" />
+                    </label>
+                    <label>
+                      Phone number
+                      <input type="tel" placeholder="+91 00000 00000" />
+                    </label>
+                    <label className="checkout-address-form__field--wide">
+                      House / flat / street
+                      <input
+                        type="text"
+                        placeholder="Enter your street address"
+                      />
+                    </label>
+                    <label className="checkout-address-form__field--wide">
+                      Area and landmark
+                      <input
+                        type="text"
+                        placeholder="Nearby landmark (optional)"
+                      />
+                    </label>
+                    <label>
+                      City
+                      <input type="text" placeholder="City" />
+                    </label>
+                    <label>
+                      Postal code
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        placeholder="Postal code"
+                      />
+                    </label>
+                  </div>
+                  <button type="button" className="checkout-address-form__save">
+                    Save address
+                  </button>
+                </div>
+              </section>
+
+              {/* Available delivery windows */}
+              <section className="checkout-panel">
+                <header className="checkout-section-heading">
+                  <div className="checkout-section-heading__title">
+                    <span>02</span>
+                    <div>
+                      <h2>Delivery time</h2>
+                      <p>Select a convenient delivery slot</p>
+                    </div>
+                  </div>
+                </header>
+                <div className="checkout-slot-grid">
+                  {slots.map((slot, index) => (
+                    <DeliverySlot
+                      key={slot.id}
+                      slot={slot}
+                      selected={index === 0}
+                    />
+                  ))}
+                </div>
+              </section>
+
+              {/* Payment choices */}
+              <section className="checkout-panel">
+                <header className="checkout-section-heading">
+                  <div className="checkout-section-heading__title">
+                    <span>03</span>
+                    <div>
+                      <h2>Payment method</h2>
+                      <p>Choose how you’d like to pay</p>
+                    </div>
+                  </div>
+                </header>
+                <div className="checkout-payment-grid">
+                  {paymentOptions.map((option, index) => (
+                    <PaymentOption
+                      key={option.id}
+                      option={option}
+                      selected={index === 0}
+                    />
+                  ))}
+                </div>
+              </section>
             </div>
-            <div className="checkout-address-form__fields">
-              <label>
-                Full name
-                <input type="text" placeholder="e.g. Aarav Sharma" />
-              </label>
-              <label>
-                Phone number
-                <input type="tel" placeholder="+91 00000 00000" />
-              </label>
-              <label className="checkout-address-form__field--wide">
-                House / flat / street
-                <input type="text" placeholder="Enter your street address" />
-              </label>
-              <label className="checkout-address-form__field--wide">
-                Area and landmark
-                <input type="text" placeholder="Nearby landmark (optional)" />
-              </label>
-              <label>
-                City
-                <input type="text" placeholder="City" />
-              </label>
-              <label>
-                Postal code
-                <input type="text" inputMode="numeric" placeholder="Postal code" />
-              </label>
-            </div>
-            <button type="button" className="checkout-address-form__save">
-              Save address
-            </button>
+
+            {/* Itemized charges and order submission */}
+            <OrderSummary items={items} summary={orderSummary} />
           </div>
         </section>
-
-        {/* Available delivery windows */}
-        <section className="checkout-panel">
-          <header className="checkout-section-heading">
-            <div className="checkout-section-heading__title">
-              <span>02</span>
-              <div>
-                <h2>Delivery time</h2>
-                <p>Select a convenient delivery slot</p>
-              </div>
-            </div>
-          </header>
-          <div className="checkout-slot-grid">
-            {slots.map((slot, index) => (
-              <DeliverySlot
-                key={slot.id}
-                slot={slot}
-                selected={index === 0}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Payment choices */}
-        <section className="checkout-panel">
-          <header className="checkout-section-heading">
-            <div className="checkout-section-heading__title">
-              <span>03</span>
-              <div>
-                <h2>Payment method</h2>
-                <p>Choose how you’d like to pay</p>
-              </div>
-            </div>
-          </header>
-          <div className="checkout-payment-grid">
-            {paymentOptions.map((option, index) => (
-              <PaymentOption
-                key={option.id}
-                option={option}
-                selected={index === 0}
-              />
-            ))}
-          </div>
-        </section>
-      </div>
-
-      {/* Itemized charges and order submission */}
-      <OrderSummary items={items} summary={orderSummary} />
-    </div>
-  </section>
+      )}
+    </>
   );
 };
 

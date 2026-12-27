@@ -94,7 +94,6 @@ export const CartProvider = ({ children }) => {
     );
   }, []);
 
-
   // Cart quote state and effect
   const [cartQuote, setCartQuote] = useState({
     items: [],
@@ -109,15 +108,12 @@ export const CartProvider = ({ children }) => {
   useEffect(() => {
     // Step 1: Check karo cart empty toh nahi hai
     if (items.length === 0) {
-      cartQuote.items = [];
-      cartQuote.subtotal = 0;
-      cartQuote.delivery_charge = 0;
-      cartQuote.handling_charge = 0;
-      cartQuote.total = 0;
-      cartQuote.discount = 0;
+      setCartQuote(null);
+      setQuoteError = ("Insufficient stock");
+      
       return;
     }
-    
+
     // Step 2: Request ka status
     let requestIsActive = true;
 
@@ -153,7 +149,14 @@ export const CartProvider = ({ children }) => {
   }, [items]);
 
   const value = useMemo(
-    () => ({ items, addToCart, removeFromCart, changeQuantity, cartQuote,quoteError }),
+    () => ({
+      items,
+      addToCart,
+      removeFromCart,
+      changeQuantity,
+      cartQuote,
+      quoteError,
+    }),
     [items, addToCart, removeFromCart, changeQuantity, cartQuote, quoteError],
   );
 
