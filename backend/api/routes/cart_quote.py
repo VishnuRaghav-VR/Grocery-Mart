@@ -58,11 +58,12 @@ def get_cart_quote(
         )
 
     if item_total < 300:
-        delivery_charge = 50
-    elif item_total < 600:
         delivery_charge = 40
+    elif item_total < 800:
+        delivery_charge = 25
     else:
         delivery_charge = 0
+
 
     final_total = item_total + delivery_charge + handling_charge
 

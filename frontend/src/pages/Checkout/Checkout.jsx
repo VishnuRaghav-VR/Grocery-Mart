@@ -16,8 +16,8 @@ import {
   PaymentOption,
 } from "../../components/Checkout/Checkout_Components";
 import { LoadingSkeleton } from "../../components/Customer_UI/Customer_UI";
-import { useLocation } from "react-router-dom";
 import "./Checkout.css";
+import { useCart } from "../../contexts/useCart";
 
 const previewAddresses = [
   {
@@ -108,15 +108,14 @@ const Checkout = ({
   isLoading = false,
   onOpenCart,
 }) => {
-  const { state } = useLocation();
-  const cartQuote = state?.cartQuote;
+  const { cartQuote } = useCart();
   const items = cartQuote?.items ?? [];
   const formatPrice = (amount) => `₹${amount.toFixed(2)}`;
   const orderSummary = {
     itemTotal: formatPrice(Number(cartQuote?.subtotal ?? 0)),
     deliveryCharge: formatPrice(Number(cartQuote?.delivery_charge ?? 0)),
     handlingCharge: formatPrice(Number(cartQuote?.handling_charge ?? 0)),
-    discount: formatPrice(0),
+    discount: formatPrice(Number(cartQuote?.discount ?? 0)),
     payableAmount: formatPrice(Number(cartQuote?.total ?? 0)),
   };
 

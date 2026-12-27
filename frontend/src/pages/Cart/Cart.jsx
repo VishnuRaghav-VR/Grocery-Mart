@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { FiMinus, FiPlus, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { EmptyState } from "../../components/Customer_UI/Customer_UI";
 import "./Cart.css";
-import { getCartQuote } from "../../api/cart_quote";
+import { useCart } from "../../contexts/useCart";
 /*
  * Props:
  * - isOpen: App state (isCartOpen)
@@ -17,10 +17,11 @@ const Cart = ({
   isOpen,
   onClose,
   onProceedToCheckout,
-  items,
-  onRemoveItem,
-  onChangeQuantity,
 }) => {
+
+
+  const { items, removeFromCart, changeQuantity , cartQuote, quoteError } = useCart();
+
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -37,75 +38,6 @@ const Cart = ({
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
-
-  // const itemTotal = useMemo(() => {
-  //   const total = items.reduce(
-  //     (sum, item) => sum + item.priceAmount * item.quantity,
-  //     0,
-  //   );
-  //   return Number(total.toFixed(2));
-  // }, [items]);
-
-  // const deliveryCharge = useMemo(() => {
-  //   return items.length > 0 ? 50 : 0; // Example: flat delivery charge of 50 if there are items in the cart
-  // }, [items]);
-  // const handlingCharge = useMemo(() => {
-  //   return items.length > 0 ? 20 : 0; // Example: flat handling charge of 20 if there are items in the cart
-  // }, [items]);
-  // const finalTotal = useMemo(() => {
-  //   return (
-  //     itemTotal + deliveryCharge + handlingCharge
-  //   );
-  // }, [itemTotal, deliveryCharge, handlingCharge]);
-
-  const [cartQuote, setCartQuote] = useState({
-    items: [],
-    subtotal: 0,
-    delivery_charge: 0,
-    handling_charge: 0,
-    total: 0,
-  });
-  const [quoteError, setQuoteError] = useState("");
-
-  useEffect(() => {
-    // Step 1: Check karo cart empty toh nahi hai
-    if (items.length === 0) {
-      return;
-    }
-
-    // Step 2: Request ka status
-    let requestIsActive = true;
-
-    // Step 3: Backend se cart quote mangwao
-    getCartQuote(items)
-      .then((quote) => {
-        // Step 4: Check karo request abhi active hai ya nahi
-        if (requestIsActive === true) {
-          // Latest quote save karo
-          setCartQuote(quote);
-
-          // Error clear karo
-          setQuoteError("");
-        }
-      })
-      .catch((error) => {
-        // Purani request ka error ignore karo
-        if (requestIsActive === false) {
-          return;
-        }
-
-        // Error console mein dikhao
-        console.error("Could not load the cart quote.", error);
-
-        // User ko error message dikhao
-        setQuoteError("Could not update your cart total. Please try again.");
-      });
-
-    // Step 5: Cleanup
-    return () => {
-      requestIsActive = false;
-    };
-  }, [items]);
 
   let quoteMatchesItems = true;
 
@@ -184,7 +116,7 @@ const Cart = ({
                       aria-label={`Decrease ${item.name}`}
                       onClick={() => {
                         if (item.quantity > 1) {
-                          onChangeQuantity(item.id, -1);
+                          changeQuantity(item.id, -1);
                         }
                       }}
                     >
@@ -196,7 +128,7 @@ const Cart = ({
                       type="button"
                       aria-label={`Increase ${item.name}`}
                       onClick={() => {
-                        onChangeQuantity(item.id, 1);
+                        changeQuantity(item.id, 1);
                       }}
                     >
                       <FiPlus aria-hidden="true" />
@@ -207,7 +139,7 @@ const Cart = ({
                   type="button"
                   className="cart-item__remove"
                   aria-label={`Remove ${item.name}`}
-                  onClick={() => onRemoveItem(item.id)}
+                  onClick={() => removeFromCart(item.id)}
                 >
                   <FiTrash2 aria-hidden="true" />
                 </button>
@@ -246,7 +178,6 @@ const Cart = ({
               </div>
               <Link
                 to="/checkout"
-                state={{ cartQuote }}
                 className="cart-drawer__buy"
                 aria-disabled={!quoteMatchesItems || Boolean(quoteError)}
                 onClick={(event) => {

@@ -29,11 +29,9 @@ import {
   RegisterPage,
   ResetPasswordPage,
 } from "./pages/Auth/Auth_Pages";
-import { useCart } from "./contexts/useCart";
 
 function App() {
   const { pathname } = useLocation();
-  const { items, removeFromCart, changeQuantity } = useCart();
   const [isCartOpen, setIsCartOpen] = useState(false);
   const isAuthPage = [
     "/login",
@@ -52,6 +50,7 @@ function App() {
 
   return (
     <>
+    
       {/* Store announcement and shared site navigation */}
       {pathname === "/" && (
         <Top_Head />
@@ -111,9 +110,6 @@ function App() {
         isOpen={isCartOpen}
         onClose={closeCart}
         onProceedToCheckout={() => setIsCartOpen(false)}
-        items={items}
-        onRemoveItem={removeFromCart}
-        onChangeQuantity={changeQuantity}
       />
     </>
   );

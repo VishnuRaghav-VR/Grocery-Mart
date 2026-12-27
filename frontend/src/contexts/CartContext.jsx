@@ -1,10 +1,6 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CartContext } from "./cart-context";
+import { getCartQuote } from "../api/cartAPI";
 
 const CART_STORAGE_KEY = "subh-mart-cart";
 
@@ -16,15 +12,17 @@ const readStoredItems = () => {
     if (!storedItems) return [];
 
     const parsedItems = JSON.parse(storedItems);
-    const isValidCart = Array.isArray(parsedItems) && parsedItems.every(
-      (item) =>
-        item &&
-        (typeof item.id === "string" || typeof item.id === "number") &&
-        typeof item.name === "string" &&
-        Number.isFinite(item.priceAmount) &&
-        Number.isInteger(item.quantity) &&
-        item.quantity > 0,
-    );
+    const isValidCart =
+      Array.isArray(parsedItems) &&
+      parsedItems.every(
+        (item) =>
+          item &&
+          (typeof item.id === "string" || typeof item.id === "number") &&
+          typeof item.name === "string" &&
+          Number.isFinite(item.priceAmount) &&
+          Number.isInteger(item.quantity) &&
+          item.quantity > 0,
+      );
 
     if (!isValidCart) {
       throw new TypeError("Saved cart data has an invalid format.");
@@ -96,9 +94,67 @@ export const CartProvider = ({ children }) => {
     );
   }, []);
 
+
+  // Cart quote state and effect
+  const [cartQuote, setCartQuote] = useState({
+    items: [],
+    subtotal: 0,
+    delivery_charge: 0,
+    handling_charge: 0,
+    total: 0,
+    discount: 0,
+  });
+  const [quoteError, setQuoteError] = useState("");
+
+  useEffect(() => {
+    // Step 1: Check karo cart empty toh nahi hai
+    if (items.length === 0) {
+      cartQuote.items = [];
+      cartQuote.subtotal = 0;
+      cartQuote.delivery_charge = 0;
+      cartQuote.handling_charge = 0;
+      cartQuote.total = 0;
+      cartQuote.discount = 0;
+      return;
+    }
+    
+    // Step 2: Request ka status
+    let requestIsActive = true;
+
+    // Step 3: Backend se cart quote mangwao
+    getCartQuote(items)
+      .then((quote) => {
+        // Step 4: Check karo request abhi active hai ya nahi
+        if (requestIsActive === true) {
+          // Latest quote save karo
+          setCartQuote(quote);
+
+          // Error clear karo
+          setQuoteError("");
+        }
+      })
+      .catch((error) => {
+        // Purani request ka error ignore karo
+        if (requestIsActive === false) {
+          return;
+        }
+
+        // Error console mein dikhao
+        console.error("Could not load the cart quote.", error);
+
+        // User ko error message dikhao
+        setQuoteError("Could not update your cart total. Please try again.");
+      });
+
+    // Step 5: Cleanup
+    return () => {
+      requestIsActive = false;
+    };
+  }, [items]);
+
   const value = useMemo(
-    () => ({ items, addToCart, removeFromCart, changeQuantity }),
-    [items, addToCart, removeFromCart, changeQuantity],
+    () => ({ items, addToCart, removeFromCart, changeQuantity, cartQuote,quoteError }),
+    [items, addToCart, removeFromCart, changeQuantity, cartQuote, quoteError],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
