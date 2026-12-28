@@ -198,6 +198,97 @@
   font-size: var(--font-size-base);
 }
 
+.cart-drawer__loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.cart-drawer__spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: cart-drawer-spin 0.8s linear infinite;
+}
+
+.cart-drawer__skeleton {
+  width: 64px;
+  height: 14px;
+  display: inline-block;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base, #e5e7eb) 25%,
+    var(--skeleton-shine, #f9fafb) 37%,
+    var(--skeleton-base, #e5e7eb) 63%
+  );
+  background-size: 400% 100%;
+  animation: cart-drawer-shimmer 1.4s ease-in-out infinite;
+}
+
+.cart-drawer__skeleton--total {
+  width: 90px;
+  height: 16px;
+}
+
+.cart-drawer__skeleton--button {
+  width: 76px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.24);
+  background-size: 400% 100%;
+}
+
+.cart-drawer__buy[aria-disabled="true"] {
+  opacity: 0.7;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.cart-drawer__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--danger);
+  font-size: var(--font-size-xs);
+}
+
+.cart-drawer__error p {
+  margin: 0;
+}
+
+.cart-drawer__error button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+@keyframes cart-drawer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cart-drawer-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
 .cart-drawer__buy {
   display: flex;
   width: 100%;
@@ -246,7 +337,10 @@
 @media (prefers-reduced-motion: reduce) {
   .cart-drawer,
   .cart-drawer__backdrop,
-  .cart-drawer__panel {
+  .cart-drawer__panel,
+  .cart-drawer__spinner,
+  .cart-drawer__skeleton {
     transition-duration: 0.01ms;
+    animation: none;
   }
 }

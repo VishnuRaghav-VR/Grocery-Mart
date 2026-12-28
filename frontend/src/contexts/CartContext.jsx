@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState , useRef} from "react";
 import { CartContext } from "./cart-context";
 import { getCartQuote } from "../api/cartAPI";
 
@@ -107,6 +107,7 @@ export const CartProvider = ({ children }) => {
   const [quoteError, setQuoteError] = useState("");
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  const timerRef = useRef(null);
 
   const onRetry = useCallback(() => {
     setRetryCount((count) => count + 1);
@@ -124,8 +125,9 @@ export const CartProvider = ({ children }) => {
 
     // Step 2: Request ka status
     let requestIsActive = true;
-
+    
     // Step 3: Backend se cart quote mangwao
+    const timer = setTimeout(() => {
     getCartQuote(items)
       .then((quote) => {
         // Step 4: Check karo request abhi active hai ya nahi
@@ -149,8 +151,16 @@ export const CartProvider = ({ children }) => {
         // User ko error message dikhao
         setQuoteLoading(false);
         setQuoteError("Could not update your cart total. Please try again.");
+      })
+      .finally(() => {
+        // Step 4: Check karo request abhi active hai ya nahi
+        if (requestIsActive === true) {
+          setQuoteLoading(false);
+        }
       });
+    
 
+    }, 1000); // Debounce delay
     // Step 5: Cleanup
     return () => {
       requestIsActive = false;

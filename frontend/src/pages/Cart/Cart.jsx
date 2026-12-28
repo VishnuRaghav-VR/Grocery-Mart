@@ -20,7 +20,15 @@ const Cart = ({
 }) => {
 
 
-  const { items, removeFromCart, changeQuantity , cartQuote, quoteError } = useCart();
+  const {
+    items,
+    removeFromCart,
+    changeQuantity,
+    cartQuote,
+    quoteError,
+    quoteLoading,
+    onRetry,
+  } = useCart();
 
 
   useEffect(() => {
@@ -161,29 +169,57 @@ const Cart = ({
           {items.length > 0 && (
             <>
               <div className="cart-drawer__summary">
+                {quoteLoading && (
+                  <div
+                    className="cart-drawer__loading"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <span className="cart-drawer__spinner" aria-hidden="true" />
+                    <span>Calculating total...</span>
+                  </div>
+                )}
                 <div>
                   <span>Item total</span>
-                  <span>₹{cartQuote.subtotal}</span>
+                  {quoteLoading ? (
+                    <span className="cart-drawer__skeleton" aria-hidden="true" />
+                  ) : (
+                    <span>₹{cartQuote.subtotal}</span>
+                  )}
                 </div>
                 <div>
                   <span>Delivery charge</span>
-                  <span>₹{cartQuote.delivery_charge}</span>
+                  {quoteLoading ? (
+                    <span className="cart-drawer__skeleton" aria-hidden="true" />
+                  ) : (
+                    <span>₹{cartQuote.delivery_charge}</span>
+                  )}
                 </div>
                 <div>
                   <span>Handling charge</span>
-                  <span>₹{cartQuote.handling_charge}</span>
+                  {quoteLoading ? (
+                    <span className="cart-drawer__skeleton" aria-hidden="true" />
+                  ) : (
+                    <span>₹{cartQuote.handling_charge}</span>
+                  )}
                 </div>
                 <div className="cart-drawer__total">
                   <strong>Final total</strong>
-                  <strong>₹{cartQuote.total}</strong>
+                  {quoteLoading ? (
+                    <span className="cart-drawer__skeleton cart-drawer__skeleton--total" aria-hidden="true" />
+                  ) : (
+                    <strong>₹{cartQuote.total}</strong>
+                  )}
                 </div>
               </div>
               <Link
                 to="/checkout"
                 className="cart-drawer__buy"
-                aria-disabled={!quoteMatchesItems || Boolean(quoteError)}
+                aria-disabled={
+                  quoteLoading || !quoteMatchesItems || Boolean(quoteError)
+                }
                 onClick={(event) => {
-                  if (!quoteMatchesItems || quoteError) {
+                  if (quoteLoading || !quoteMatchesItems || quoteError) {
                     event.preventDefault();
                     return;
                   }
@@ -191,9 +227,22 @@ const Cart = ({
                 }}
               >
                 <span>Proceed to Checkout</span>
-                <strong>₹{cartQuote.total}</strong>
+                {quoteLoading ? (
+                  <span className="cart-drawer__skeleton cart-drawer__skeleton--button" aria-hidden="true" />
+                ) : (
+                  <strong>₹{cartQuote.total}</strong>
+                )}
               </Link>
-              {quoteError && <p role="alert">{quoteError}</p>}
+              {quoteError && (
+                <div className="cart-drawer__error" role="alert">
+                  <p>{quoteError}</p>
+                  {onRetry && (
+                    <button type="button" onClick={onRetry}>
+                      Try again
+                    </button>
+                  )}
+                </div>
+              )}
             </>
           )}
           <p className="cart-drawer__preview-note">

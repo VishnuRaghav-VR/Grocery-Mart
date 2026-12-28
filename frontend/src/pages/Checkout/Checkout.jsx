@@ -15,9 +15,7 @@ import {
   OrderSummary,
   PaymentOption,
 } from "../../components/Checkout/Checkout_Components";
-import { LoadingSkeleton } from "../../components/Customer_UI/Customer_UI";
 import "./Checkout.css";
-import { useCart } from "../../contexts/useCart";
 
 const previewAddresses = [
   {
@@ -105,19 +103,8 @@ const Checkout = ({
   paymentOptions = previewPaymentOptions,
   onOpenCart,
 }) => {
-  const { quoteLoading } = useCart();
-
   return (
-    <>
-      {quoteLoading ? (
-        <>
-          <p className="checkout-loading-message">
-            Loading your checkout details...
-          </p>
-          <LoadingSkeleton variant="checkout" count={3} />
-        </>
-      ) : (
-        <section className="checkout-page">
+    <section className="checkout-page">
           <header className="checkout-page__header">
             <div>
               <p>Almost time for something fresh</p>
@@ -299,9 +286,7 @@ const Checkout = ({
             {/* Itemized charges and order submission */}
             <OrderSummary />
           </div>
-        </section>
-      )}
-    </>
+    </section>
   );
 };
 

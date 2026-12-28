@@ -407,10 +407,6 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes checkout-summary-bar {
-  to { transform: translateX(100%); }
-}
-
 .checkout-summary__empty {
   margin: 0;
   padding: 16px 0;
@@ -446,18 +442,6 @@
 
 .checkout-summary__charges {
   position: relative;
-}
-
-.checkout-summary__charges[aria-busy="true"]::before {
-  content: "";
-  position: absolute;
-  top: -6px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent-color, #2563eb), transparent);
-  transform: translateX(-100%);
-  animation: checkout-summary-bar 1.2s ease-in-out infinite;
 }
 
 .checkout-summary__value {
@@ -535,8 +519,7 @@
   .checkout-summary__spinner,
   .checkout-summary__value,
   .checkout-summary__skeleton,
-  .checkout-summary__error,
-  .checkout-summary__charges[aria-busy="true"]::before {
+  .checkout-summary__error {
     animation: none;
   }
 }

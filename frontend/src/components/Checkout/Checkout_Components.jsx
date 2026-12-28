@@ -84,8 +84,7 @@ export const PaymentOption = ({ option, selected = false }) => {
 };
 
 export const OrderSummary = () => {
-  const { cartQuote, quoteLoading, quoteError, onRetry } = useCart();
-  const items = cartQuote?.items ?? [];
+  const { items, cartQuote, quoteLoading, quoteError, onRetry } = useCart();
   const formatPrice = (amount) => `₹${amount.toFixed(2)}`;
   const summary = {
     itemTotal: formatPrice(Number(cartQuote?.subtotal ?? 0)),
