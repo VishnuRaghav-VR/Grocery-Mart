@@ -11,7 +11,7 @@ import { CartProvider } from './contexts/CartContext.jsx';
 // Mount routing and shared cart state around the application.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/subh-mart">
+    <BrowserRouter basename="/Grocery-Mart">
       <CartProvider>
         <App />
       </CartProvider>
