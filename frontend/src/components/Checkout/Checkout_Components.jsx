@@ -6,6 +6,7 @@ import {
   FiTruck,
 } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import { useCart } from "../../contexts/useCart";
 import "./Checkout_Components.css";
 
 // address comes from previewAddresses; selected is set by the parent map index.
@@ -82,21 +83,17 @@ export const PaymentOption = ({ option, selected = false }) => {
   );
 };
 
-/*
- * Props:
- * - items: Checkout.jsx cart items
- * - summary: Checkout.jsx computed orderSummary (null/undefined while the quote loads)
- * - quoteLoading: true while the cart quote API request is in flight
- * - quoteError: quote error message if the last request failed
- * - onRetry: retries the quote request
- */
-export const OrderSummary = ({
-  items = [],
-  summary,
-  quoteLoading = false,
-  quoteError = null,
-  onRetry,
-}) => {
+export const OrderSummary = () => {
+  const { cartQuote, quoteLoading, quoteError, onRetry } = useCart();
+  const items = cartQuote?.items ?? [];
+  const formatPrice = (amount) => `₹${amount.toFixed(2)}`;
+  const summary = {
+    itemTotal: formatPrice(Number(cartQuote?.subtotal ?? 0)),
+    deliveryCharge: formatPrice(Number(cartQuote?.delivery_charge ?? 0)),
+    handlingCharge: formatPrice(Number(cartQuote?.handling_charge ?? 0)),
+    discount: formatPrice(Number(cartQuote?.discount ?? 0)),
+    payableAmount: formatPrice(Number(cartQuote?.total ?? 0)),
+  };
   const hasItems = items.length > 0;
   const showSkeleton = quoteLoading || !summary;
   const showError = !quoteLoading && Boolean(quoteError);
@@ -169,7 +166,7 @@ export const OrderSummary = ({
             <div className="checkout-summary__error" role="alert">
               <p>{quoteError}</p>
               {onRetry && (
-                <button type="button" onClick={onRetry}>
+                <button type="button" onClick={()=> onRetry()}>
                   Try again
                 </button>
               )}

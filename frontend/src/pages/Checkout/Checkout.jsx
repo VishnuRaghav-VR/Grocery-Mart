@@ -97,9 +97,7 @@ const checkoutSteps = [
 /*
  * Props:
  * - addresses/slots/paymentOptions: local preview arrays with defaults
- * - items: App.jsx receives it from CartContext and passes it to this route
  * - onOpenCart: App.jsx openCart callback
- * - summary/isLoading: optional props from the parent; currently not required by App
  */
 const Checkout = ({
   addresses = previewAddresses,
@@ -107,18 +105,7 @@ const Checkout = ({
   paymentOptions = previewPaymentOptions,
   onOpenCart,
 }) => {
-  const { cartQuote, quoteLoading} = useCart();
-  const items = cartQuote?.items ?? [];
-  const formatPrice = (amount) => `₹${amount.toFixed(2)}`;
-  const orderSummary = {
-    itemTotal: formatPrice(Number(cartQuote?.subtotal ?? 0)),
-    deliveryCharge: formatPrice(Number(cartQuote?.delivery_charge ?? 0)),
-    handlingCharge: formatPrice(Number(cartQuote?.handling_charge ?? 0)),
-    discount: formatPrice(Number(cartQuote?.discount ?? 0)),
-    payableAmount: formatPrice(Number(cartQuote?.total ?? 0)),
-  };
-
-  
+  const { quoteLoading } = useCart();
 
   return (
     <>
@@ -310,7 +297,7 @@ const Checkout = ({
             </div>
 
             {/* Itemized charges and order submission */}
-            <OrderSummary items={items} summary={orderSummary} />
+            <OrderSummary />
           </div>
         </section>
       )}

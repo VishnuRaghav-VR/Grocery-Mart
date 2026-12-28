@@ -106,6 +106,11 @@ export const CartProvider = ({ children }) => {
   const [cartQuote, setCartQuote] = useState(EMPTY_CART_QUOTE);
   const [quoteError, setQuoteError] = useState("");
   const [quoteLoading, setQuoteLoading] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const onRetry = useCallback(() => {
+    setRetryCount((count) => count + 1);
+  }, []);
 
   useEffect(() => {
     // Step 1: Check karo cart empty toh nahi hai
@@ -150,7 +155,7 @@ export const CartProvider = ({ children }) => {
     return () => {
       requestIsActive = false;
     };
-  }, [items]);
+  }, [items, retryCount]);
 
   const value = useMemo(
     () => ({
@@ -161,8 +166,9 @@ export const CartProvider = ({ children }) => {
       cartQuote,
       quoteError,
       quoteLoading,
+      onRetry,
     }),
-    [items, addToCart, removeFromCart, changeQuantity, cartQuote, quoteError,quoteLoading],
+    [items, addToCart, removeFromCart, changeQuantity, cartQuote, quoteError,quoteLoading, onRetry],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
