@@ -85,76 +85,149 @@ export const PaymentOption = ({ option, selected = false }) => {
 /*
  * Props:
  * - items: Checkout.jsx cart items
- * - summary: Checkout.jsx computed orderSummary
+ * - summary: Checkout.jsx computed orderSummary (null/undefined while the quote loads)
+ * - quoteLoading: true while the cart quote API request is in flight
+ * - quoteError: quote error message if the last request failed
+ * - onRetry: retries the quote request
  */
-export const OrderSummary = ({ items, summary }) => (
-  <aside className="checkout-summary">
-    <div className="checkout-summary__heading">
-      <div>
-        <p>Almost there</p>
-        <h2>Order Summary</h2>
-      </div>
-      <span>{items.length} items</span>
-    </div>
+export const OrderSummary = ({
+  items = [],
+  summary,
+  quoteLoading = false,
+  quoteError = null,
+  onRetry,
+}) => {
+  const hasItems = items.length > 0;
+  const showSkeleton = quoteLoading || !summary;
+  const showError = !quoteLoading && Boolean(quoteError);
+  const isPlaceOrderBlocked = quoteLoading || Boolean(quoteError) || !summary;
 
-    <div className="checkout-summary__items">
-      {items.map((item) => (
-        <article
-          className="checkout-summary-item"
-          key={item.product_id ?? item.id}
-        >
-          <img src={item.image_url || item.image} alt={item.name} />
-          <div className="checkout-summary-item__details">
-            <h3>{item.name}</h3>
-            <p>
-              {item.size && <>{item.size} <span>·</span> </>}
-              Qty {item.quantity}
-            </p>
+  const renderValue = (value) =>
+    showSkeleton ? (
+      <span className="checkout-summary__skeleton" aria-hidden="true" />
+    ) : (
+      <span className="checkout-summary__value">{value}</span>
+    );
+
+  return (
+    <aside className="checkout-summary">
+      <div className="checkout-summary__heading">
+        <div>
+          <p>Almost there</p>
+          <h2>Order Summary</h2>
+        </div>
+        <span>{items.length} items</span>
+      </div>
+
+      <div className="checkout-summary__items">
+        {items.map((item) => (
+          <article
+            className="checkout-summary-item"
+            key={item.product_id ?? item.id}
+          >
+            <img src={item.image_url || item.image} alt={item.name} />
+            <div className="checkout-summary-item__details">
+              <h3>{item.name}</h3>
+              <p>
+                {item.size && <>{item.size} <span>·</span> </>}
+                Qty {item.quantity}
+              </p>
+            </div>
+            <strong>
+              ₹{(
+                Number(
+                  item.line_total ??
+                    Number(item.unit_price ?? item.priceAmount ?? item.price) *
+                      item.quantity,
+                )
+              ).toFixed(2)}
+            </strong>
+          </article>
+        ))}
+      </div>
+
+      {!hasItems && (
+        <p className="checkout-summary__empty">Your cart is empty</p>
+      )}
+
+      {hasItems && (
+        <>
+          <div
+            className="checkout-summary__status"
+            role="status"
+            aria-live="polite"
+          >
+            {quoteLoading && (
+              <span className="checkout-summary__status-inner">
+                <span className="checkout-summary__spinner" aria-hidden="true" />
+                <span>Calculating total...</span>
+              </span>
+            )}
           </div>
-          <strong>
-            ₹{(
-              Number(
-                item.line_total ??
-                  Number(item.unit_price ?? item.priceAmount ?? item.price) *
-                    item.quantity,
-              )
-            ).toFixed(2)}
-          </strong>
-        </article>
-      ))}
-    </div>
 
-    <div className="checkout-summary__charges">
-      <div>
-        <span>Item total</span>
-        <span>{summary.itemTotal}</span>
-      </div>
-      <div>
-        <span>Delivery charge</span>
-        <span>{summary.deliveryCharge}</span>
-      </div>
-      <div>
-        <span>Handling charge</span>
-        <span>{summary.handlingCharge}</span>
-      </div>
-      <div className="checkout-summary__discount">
-        <span>Discount</span>
-        <span>{summary.discount}</span>
-      </div>
-    </div>
+          {showError ? (
+            <div className="checkout-summary__error" role="alert">
+              <p>{quoteError}</p>
+              {onRetry && (
+                <button type="button" onClick={onRetry}>
+                  Try again
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <div
+                className="checkout-summary__charges"
+                aria-busy={quoteLoading}
+              >
+                <div>
+                  <span>Item total</span>
+                  {renderValue(summary?.itemTotal)}
+                </div>
+                <div>
+                  <span>Delivery charge</span>
+                  {renderValue(summary?.deliveryCharge)}
+                </div>
+                <div>
+                  <span>Handling charge</span>
+                  {renderValue(summary?.handlingCharge)}
+                </div>
+                <div className="checkout-summary__discount">
+                  <span>Discount</span>
+                  {renderValue(summary?.discount)}
+                </div>
+              </div>
 
-    <div className="checkout-summary__total">
-      <strong>Payable amount</strong>
-      <strong>{summary.payableAmount}</strong>
-    </div>
+              <div className="checkout-summary__total">
+                <strong>Payable amount</strong>
+                <strong>{renderValue(summary?.payableAmount)}</strong>
+              </div>
+            </>
+          )}
 
-    <Link to="/order-success" className="checkout-summary__place-order">
-      Place Order
-      <FiChevronRight aria-hidden="true" />
-    </Link>
-    <p className="checkout-summary__secure">
-      <FiShield aria-hidden="true" />
-      Secure checkout · Order preview only
-    </p>
-  </aside>
-);
+          <Link
+            to="/order-success"  
+            className={`checkout-summary__place-order${
+              isPlaceOrderBlocked ? " is-disabled" : ""
+            }`}
+            aria-disabled={isPlaceOrderBlocked}
+            tabIndex={isPlaceOrderBlocked ? -1 : undefined}
+            onClick={(event) => {
+              if (isPlaceOrderBlocked) event.preventDefault();
+            }}
+          >
+            Place Order
+            <FiChevronRight aria-hidden="true" />
+          </Link>
+
+          <p className="checkout-summary__secure">
+            <FiShield aria-hidden="true" />
+            Secure checkout · Order preview only
+          </p>
+        </>
+      )}
+    </aside>
+  );
+};
+
+export default OrderSummary;
