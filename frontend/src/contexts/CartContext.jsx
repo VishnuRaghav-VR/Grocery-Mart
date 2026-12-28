@@ -54,38 +54,7 @@ export const CartProvider = ({ children }) => {
     }
   }, [items]);
 
-  const addToCart = useCallback((product) => {
-    const priceAmount = Number(
-      String(product.priceAmount ?? product.price).replace(/[^\d.]/g, ""),
-    );
-
-    if (!Number.isFinite(priceAmount)) {
-      throw new TypeError(`Invalid price for cart item "${product.name}".`);
-    }
-
-    const cartItem = {
-      ...product,
-      image: product.image || product.images?.[0] || "",
-      priceAmount,
-    };
-
-    setItems((currentItems) => {
-      const existingItem = currentItems.find(
-        (item) => String(item.id) === String(cartItem.id),
-      );
-
-      if (!existingItem) {
-        return [...currentItems, { ...cartItem, quantity: 1 }];
-      }
-
-      return currentItems.map((item) =>
-        String(item.id) === String(cartItem.id)
-          ? { ...item, quantity: item.quantity + 1 }
-          : item,
-      );
-    });
-  }, []);
-
+  
   const removeFromCart = useCallback((itemId) => {
     setItems((currentItems) =>
       currentItems.filter((item) => String(item.id) !== String(itemId)),
@@ -187,6 +156,44 @@ export const CartProvider = ({ children }) => {
     );
   }, []);
 
+
+  const addToCart = useCallback((product) => {
+    const priceAmount = Number(
+      String(product.priceAmount ?? product.price).replace(/[^\d.]/g, ""),
+    );
+  
+    if (!Number.isFinite(priceAmount)) {
+      throw new TypeError(`Invalid price for cart item "${product.name}".`);
+    }
+
+    const stockQuantity = Number(product.stock);
+    if (product.stock !== undefined && Number.isFinite(stockQuantity) && stockQuantity < 1 && product.quantity >= stockQuantity) {
+      throw new Error(`Cannot add "${product.name}" to cart. Out of stock.`);
+    }
+
+    const cartItem = {
+      ...product,
+      image: product.image || product.images?.[0] || "",
+      priceAmount,
+    };
+  
+    setItems((currentItems) => {
+      const existingItem = currentItems.find(
+        (item) => String(item.id) === String(cartItem.id),
+      );
+  
+      if (!existingItem) {
+        return [...currentItems, { ...cartItem, quantity: 1 }];
+      }
+  
+      return currentItems.map((item) =>
+        String(item.id) === String(cartItem.id)
+          ? { ...item, quantity: item.quantity + 1 }
+          : item,
+      );
+    });
+  }, []);
+  
   const value = useMemo(
     () => ({
       items,
