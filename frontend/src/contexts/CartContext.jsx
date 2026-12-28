@@ -121,7 +121,7 @@ export const CartProvider = ({ children }) => {
       });
     
 
-    }, 1000); // Debounce delay
+    }, 500); // Debounce delay
     // Step 5: Cleanup
     return () => {
       requestIsActive = false;
