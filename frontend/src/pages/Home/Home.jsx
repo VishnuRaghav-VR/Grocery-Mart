@@ -70,9 +70,8 @@ const Home = () => {
                 <Link to={categoryPathFor(category.name)} key={category.id}>
                   <div className="category__card">
                     <div className="category__icon" aria-hidden="true">
-                      {category.icon}
+                      <img src={category.icon} alt="icon" />
                     </div>
-                    <h3>{category.name}</h3>
                   </div>
                 </Link>
               ))}
