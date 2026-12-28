@@ -167,7 +167,12 @@ export const CartProvider = ({ children }) => {
     }
 
     const stockQuantity = Number(product.stock);
-    if (product.stock !== undefined && Number.isFinite(stockQuantity) && stockQuantity < 1 && product.quantity >= stockQuantity) {
+    if (
+      product.stock !== undefined &&
+      product.stock !== null &&
+      Number.isFinite(stockQuantity) &&
+      stockQuantity < 1
+    ) {
       throw new Error(`Cannot add "${product.name}" to cart. Out of stock.`);
     }
 
@@ -186,6 +191,13 @@ export const CartProvider = ({ children }) => {
         return [...currentItems, { ...cartItem, quantity: 1 }];
       }
   
+      if (
+        Number.isFinite(stockQuantity) &&
+        existingItem.quantity >= stockQuantity
+      ) {
+        return currentItems;
+      }
+
       return currentItems.map((item) =>
         String(item.id) === String(cartItem.id)
           ? { ...item, quantity: item.quantity + 1 }

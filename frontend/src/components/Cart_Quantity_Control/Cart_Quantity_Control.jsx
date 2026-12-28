@@ -17,6 +17,12 @@ const Cart_Quantity_Control = ({
 }) => {
   const { items, addToCart, removeFromCart, changeQuantity } = useCart();
   const cartItem = items.find((item) => String(item.id) === String(product.id));
+  const stockQuantity = Number(product.stock);
+  const isOutOfStock =
+    product.stock !== undefined &&
+    product.stock !== null &&
+    Number.isFinite(stockQuantity) &&
+    stockQuantity < 1;
 
   if (!cartItem) {
     return (
@@ -24,6 +30,7 @@ const Cart_Quantity_Control = ({
         type="button"
         className={buttonClassName}
         aria-label={`Add ${product.name} to cart`}
+        disabled={isOutOfStock}
         onClick={() => addToCart(product)}
       >
         {children}
