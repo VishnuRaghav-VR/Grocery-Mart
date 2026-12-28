@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 from schemas.cart_quote import (
     CartQuoteResponse,
@@ -7,14 +7,18 @@ from schemas.cart_quote import (
 )
 from core.database import get_db
 from models.product import Product
+from core.limiter import limiter
+
 
 
 router = APIRouter(prefix="/api/cart/quote", tags=["Products_quote"])
 
 
 @router.post("", response_model=CartQuoteResponse, status_code=200)
+@limiter.limit("5/minute")
 def get_cart_quote(
     products: CartQuoteRequest,
+    request: Request = None,
     db: Session = Depends(get_db),
 ):
 

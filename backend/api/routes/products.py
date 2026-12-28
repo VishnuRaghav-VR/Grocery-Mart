@@ -1,21 +1,24 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from core.database import get_db
 from models.product import Product
 from schemas.product import ProductResponse
+from core.limiter import limiter
 
 router = APIRouter(prefix="/api/products", tags=["Products"])
 
 
 # Read product collections and individual product records.
 @router.get("", response_model=list[ProductResponse])
-def get_products(db: Session = Depends(get_db)):
+@limiter.limit("60/minute")
+def get_products(db: Session = Depends(get_db), request: Request = None):
     return db.query(Product).all()
 
 
 @router.get("/{product_id}", response_model=ProductResponse)
-def get_product(product_id: int, db: Session = Depends(get_db)):
+@limiter.limit("60/minute")
+def get_product(product_id: int, db: Session = Depends(get_db), request: Request = None):
     product = db.query(Product).filter(Product.id == product_id).first()
 
     if not product:
