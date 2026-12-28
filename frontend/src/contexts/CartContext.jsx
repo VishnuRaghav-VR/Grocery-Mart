@@ -92,16 +92,7 @@ export const CartProvider = ({ children }) => {
     );
   }, []);
 
-  const changeQuantity = useCallback((itemId, difference) => {
-    setItems((currentItems) =>
-      currentItems.map((item) =>
-        String(item.id) === String(itemId)
-          ? { ...item, quantity: Math.max(1, item.quantity + difference) }
-          : item,
-      ),
-    );
-  }, []);
-
+  
   // Cart quote state and effect
   const [cartQuote, setCartQuote] = useState(EMPTY_CART_QUOTE);
   const [quoteError, setQuoteError] = useState("");
@@ -171,6 +162,30 @@ export const CartProvider = ({ children }) => {
       }
     };
   }, [items, retryCount]);
+
+
+  const changeQuantity = useCallback((itemId, difference) => {
+    setItems((currentItems) =>
+      currentItems.map((item) => {
+        if (String(item.id) !== String(itemId)) return item;
+
+        const nextQuantity = item.quantity + difference;
+
+        if (nextQuantity < 1) return item;
+
+        const stockQuantity = Number(item.stock);
+        if (
+          difference > 0 &&
+          Number.isFinite(stockQuantity) &&
+          nextQuantity > stockQuantity
+        ) {
+          return item;
+        }
+
+        return { ...item, quantity: nextQuantity };
+      }),
+    );
+  }, []);
 
   const value = useMemo(
     () => ({
