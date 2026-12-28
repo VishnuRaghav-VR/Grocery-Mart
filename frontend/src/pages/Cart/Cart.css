@@ -251,10 +251,15 @@
 
 .cart-drawer__error {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   margin-top: var(--space-3);
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-card));
   color: var(--danger);
   font-size: var(--font-size-xs);
 }

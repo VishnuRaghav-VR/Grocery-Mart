@@ -116,6 +116,7 @@ export const CartProvider = ({ children }) => {
   useEffect(() => {
     // Step 1: Check karo cart empty toh nahi hai
     setQuoteLoading(true);
+    setQuoteError("");
     if (items.length === 0) {
       setCartQuote(EMPTY_CART_QUOTE);
       setQuoteError("");
@@ -127,7 +128,7 @@ export const CartProvider = ({ children }) => {
     let requestIsActive = true;
     
     // Step 3: Backend se cart quote mangwao
-    const timer = setTimeout(() => {
+    timerRef.current = setTimeout(() => {
     getCartQuote(items)
       .then((quote) => {
         // Step 4: Check karo request abhi active hai ya nahi
@@ -164,6 +165,10 @@ export const CartProvider = ({ children }) => {
     // Step 5: Cleanup
     return () => {
       requestIsActive = false;
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
     };
   }, [items, retryCount]);
 
