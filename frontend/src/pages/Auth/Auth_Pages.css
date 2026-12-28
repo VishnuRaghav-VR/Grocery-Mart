@@ -107,7 +107,7 @@
 
 .auth-form-card h1 {
   color: var(--text-primary);
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-3xl));
   line-height: 1.2;
 }
 

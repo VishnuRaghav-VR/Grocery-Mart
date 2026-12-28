@@ -20,7 +20,7 @@
 .help-page__header h1 {
   margin-top: var(--space-2);
   color: var(--text-primary);
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-3xl));
 }
 
 .help-page__header > span {

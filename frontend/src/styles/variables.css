@@ -46,6 +46,7 @@
   /* STATUS COLORS */
   --success: #16A34A;
   --danger: #DC2626;
+  --danger-bg: #FEF2F2;
   --warning: #F59E0B;
   --info: #2563EB;
 
@@ -64,6 +65,8 @@
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --skeleton-base: #E5E7EB;
+  --skeleton-shine: #F9FAFB;
 
   /* BORDER RADIUS */
   --radius-sm: 6px;
@@ -147,6 +150,7 @@
   /* BORDER COLORS */
   --border: #37463A;
   --border-light: #2D3A30;
+  --border-hover: #586A5B;
 
   /* INPUT & FORM COLORS */
   --input-bg: #1E2720;
@@ -163,6 +167,7 @@
   /* STATUS COLORS */
   --success: #4ADE80;
   --danger: #F87171;
+  --danger-bg: #3A2022;
   --warning: #FBBF24;
   --info: #60A5FA;
 
@@ -181,4 +186,25 @@
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --skeleton-base: #37463A;
+  --skeleton-shine: #46564A;
+
+  /* GLASS SURFACES */
+  --glass-surface: rgba(35, 47, 38, 0.72);
+  --glass-surface-strong: rgba(28, 40, 31, 0.88);
+  --glass-border: rgba(212, 236, 215, 0.15);
+  --glass-shadow: 0 14px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --glass-blur: 14px;
+}
+
+@media (max-width: 520px) {
+  :root {
+    --font-size-xs: 11px;
+    --font-size-sm: 12px;
+    --font-size-base: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 22px;
+    --font-size-3xl: 28px;
+  }
 }

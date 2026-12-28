@@ -3,15 +3,17 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoMdSearch } from "react-icons/io";
-import { FiHeart, FiPackage } from "react-icons/fi";
+import { FiHeart, FiMoon, FiPackage, FiSun } from "react-icons/fi";
 import DropDown_btn from "../Drop_Down_Buttons/DropDown_btn";
 import Input from "../Input/Input";
 import { memo, useState } from "react";
 
 // onOpenCart prop comes from App.jsx; App passes openCart().
-const Navbar = ({ onOpenCart }) => {
+const Navbar = ({ onOpenCart, theme, onToggleTheme }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
+  const ThemeIcon = theme === "dark" ? FiSun : FiMoon;
+  const themeAction = theme === "dark" ? "light" : "dark";
 
   const handleSearchChange = (event) => {
     setSearchQuery(event.target.value);
@@ -29,6 +31,15 @@ const Navbar = ({ onOpenCart }) => {
           <span className="logo">Subh-Mart</span>
         </NavLink>
         <div className="main-nav__mobile-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={`Switch to ${themeAction} mode`}
+            aria-pressed={theme === "dark"}
+            onClick={onToggleTheme}
+          >
+            <ThemeIcon size={20} aria-hidden="true" />
+          </button>
           <NavLink to="/account" aria-label="Account">
             <RiAccountCircleLine size={25} />
           </NavLink>
@@ -65,6 +76,15 @@ const Navbar = ({ onOpenCart }) => {
         </div>
 
         <div className="span-2-btn">
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={`Switch to ${themeAction} mode`}
+            aria-pressed={theme === "dark"}
+            onClick={onToggleTheme}
+          >
+            <ThemeIcon size={19} aria-hidden="true" />
+          </button>
           <NavLink to="/wishlist" aria-label="Wishlist">
             <FiHeart size={25} />
           </NavLink>

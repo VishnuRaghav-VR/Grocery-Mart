@@ -10,7 +10,7 @@ import "./App.css";
 import Top_Head from "./components/Top_Head/Top_Head";
 import Cart from "./pages/Cart/Cart";
 import Footer from "./components/Footer/Footer";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Order_Success from "./pages/Order_Success/Order_Success";
 import Orders from "./pages/Orders/Orders";
 import Order_Details from "./pages/Order_Details/Order_Details";
@@ -30,9 +30,21 @@ import {
   ResetPasswordPage,
 } from "./pages/Auth/Auth_Pages";
 
+const readStoredTheme = () => {
+  try {
+    return window.localStorage.getItem("subh-mart-theme") === "dark"
+      ? "dark"
+      : "light";
+  } catch (error) {
+    console.error("Could not load the saved theme from localStorage.", error);
+    return "light";
+  }
+};
+
 function App() {
   const { pathname } = useLocation();
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [theme, setTheme] = useState(readStoredTheme);
   const isAuthPage = [
     "/login",
     "/register",
@@ -47,6 +59,18 @@ function App() {
   const openCart = useCallback(() => {
     setIsCartOpen(true);
   }, []);
+  const toggleTheme = useCallback(() => {
+    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("subh-mart-theme", theme);
+    } catch (error) {
+      console.error("Could not save the selected theme to localStorage.", error);
+    }
+  }, [theme]);
 
   return (
     <>
@@ -57,7 +81,11 @@ function App() {
       )}
       {!isAuthPage && (
         /* onOpenCart: App callback openCart() sets isCartOpen to true */
-        <Navbar onOpenCart={openCart} />
+        <Navbar
+          onOpenCart={openCart}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
       )}
       {/* Page content is selected from the current URL */}
       <main>

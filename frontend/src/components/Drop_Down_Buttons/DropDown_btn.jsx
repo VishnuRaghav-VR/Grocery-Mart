@@ -1,11 +1,13 @@
 import { memo, useState } from "react";
 import { Link } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { categories, categoryPathFor } from "../../data/Data.js";
 import "./DropDown_btn.css";
 
 const DropDown_btn = ({ compact = false }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const visibleCategories = compact ? categories.slice(0, 6) : categories;
 
   return (
     <div
@@ -28,22 +30,31 @@ const DropDown_btn = ({ compact = false }) => {
       </button>
       {isOpen && (
         <div className="category-menu__panel">
-          <Link
-            className="category-menu__all"
-            to="/categories"
-            onClick={() => setIsOpen(false)}
-          >
-            View all categories
-          </Link>
+          <div className="category-menu__header">
+            <div>
+              <h2>Shop by category</h2>
+              <p>Explore fresh picks and everyday essentials</p>
+            </div>
+            <Link
+              className="category-menu__all"
+              to="/categories"
+              onClick={() => setIsOpen(false)}
+            >
+              All categories
+              <FiArrowRight aria-hidden="true" />
+            </Link>
+          </div>
           <div className="category-menu__grid">
-            {categories.map((category) => (
+            {visibleCategories.map((category) => (
               <Link
                 to={categoryPathFor(category.name)}
                 key={category.id}
                 onClick={() => setIsOpen(false)}
               >
-                <span aria-hidden="true">{category.icon}</span>
-                {category.name}
+                <span className="category-menu__image" aria-hidden="true">
+                  <img src={category.icon} alt="" loading="lazy" />
+                </span>
+                <span className="category-menu__name">{category.name}</span>
               </Link>
             ))}
           </div>

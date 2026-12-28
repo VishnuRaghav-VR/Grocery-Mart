@@ -114,6 +114,24 @@
   color: #667168;
 }
 
+html[data-theme="dark"] .shop-category-page__card {
+  border-color: var(--glass-border);
+  background: var(--glass-surface);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+html[data-theme="dark"] .shop-category-page__card p {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .shop-category-page__card-footer button {
+  border-color: var(--primary);
+  background: var(--glass-surface-strong);
+  color: var(--primary);
+}
+
 @media (max-width: 520px) {
   .shop-category-page {
     width: calc(100% - 28px);

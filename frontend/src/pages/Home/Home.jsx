@@ -60,8 +60,12 @@ const Home = () => {
         <section className="category-section" id="category-section">
           <div className="category__content">
             <h2>🌿 Shop by Category</h2>
-            <Link to="/categories" className="view-all-link">
-              View All →
+            <Link
+              to="/categories"
+              className="view-all-link"
+              aria-label="View all categories"
+            >
+              All categories →
             </Link>
           </div>
           <div className="category__container">

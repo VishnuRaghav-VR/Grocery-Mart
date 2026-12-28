@@ -21,7 +21,9 @@ const Categories = () => (
           to={categoryPathFor(category.name)}
           key={category.id}
         >
-          <span aria-hidden="true">{category.icon}</span>
+          <span className="categories-page__icon" aria-hidden="true">
+            <img src={category.icon} alt="" loading="lazy" />
+          </span>
           <strong>{category.name}</strong>
         </Link>
       ))}
