@@ -22,7 +22,7 @@ const Categories = () => (
           key={category.id}
         >
           <span className="categories-page__icon" aria-hidden="true">
-            <img src={category.icon} alt="" loading="lazy" />
+            <img src={category.image} alt="" loading="lazy" />
           </span>
           <strong>{category.name}</strong>
         </Link>

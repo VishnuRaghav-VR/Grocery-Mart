@@ -52,7 +52,7 @@ const DropDown_btn = ({ compact = false }) => {
                 onClick={() => setIsOpen(false)}
               >
                 <span className="category-menu__image" aria-hidden="true">
-                  <img src={category.icon} alt="" loading="lazy" />
+                  <img src={category.image} alt="" loading="lazy" />
                 </span>
                 <span className="category-menu__name">{category.name}</span>
               </Link>
