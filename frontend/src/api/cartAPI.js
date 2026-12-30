@@ -18,7 +18,7 @@ const response = await fetch(`${API_URL}/cart/quote`,{
 
 
     if (!response.ok) {
-        throw new Error(`Cart quote request failed with status ${response.status}`);
+        throw new Error(`Cart quote request failed with status ${response.status}, ${response.statusText}`);
     }
 
 

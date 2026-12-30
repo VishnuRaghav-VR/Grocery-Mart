@@ -111,7 +111,7 @@ export const CartProvider = ({ children }) => {
 
         // User ko error message dikhao
         setQuoteLoading(false);
-        setQuoteError("Could not update your cart total. Please try again.");
+        setQuoteError("Could not update your cart total. Please try again.: {" + error.message + "}");
       })
       .finally(() => {
         // Step 4: Check karo request abhi active hai ya nahi
