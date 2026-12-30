@@ -17,6 +17,7 @@ const Product_Detail = ({
   const location = useLocation();
   const { productId } = useParams();
   const [apiProducts, setApiProducts] = useState(null);
+  const { addToCart, items } = useCart();
 
   useEffect(() => {
     let isActive = true;
@@ -30,14 +31,14 @@ const Product_Detail = ({
         if (isActive) setApiProducts([]);
       });
 
-    return () => {
-      isActive = false;
-    };
-  }, []);
-  const routeProduct = (apiProducts || []).find(
-    (item) => String(item.id) === productId,
-  );
-  const selectedProduct =
+      return () => {
+        isActive = false;
+      };
+    }, []);
+    const routeProduct = (apiProducts || []).find(
+      (item) => String(item.id) === productId,
+    );
+    const selectedProduct =
     productProp || location.state?.product || routeProduct;
 
   if (!productProp && !location.state?.product && !routeProduct) {
@@ -71,7 +72,6 @@ const Product_Detail = ({
     .slice(0, 4);
 
   if (isLoading) return <LoadingSkeleton variant="product-detail" />;
-  const { addToCart, items } = useCart();
 
   return (
     <div className="product-detail">
